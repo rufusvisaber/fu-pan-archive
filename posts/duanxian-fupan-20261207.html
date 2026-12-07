@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短线交易复盘框架 · 2026.12.07（周一）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    padding: 24px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 32px 40px;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(230,57,70,0.15));
+  }
+  .header h1 { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 6px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .header .meta-item {
+    background: rgba(255,255,255,0.08);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #cbd5e0;
+  }
+  .header .meta-item span { color: #e63946; font-weight: 700; }
+  .header .meta-item span.green { color: #2ecc71; }
+
+  .section {
+    background: #fff;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .icon { font-size: 22px; }
+  .sh-0 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+  .sh-1 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .sh-2 { background: linear-gradient(135deg, #2c3e50, #34495e); }
+  .sh-3 { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+  .sh-4 { background: linear-gradient(135deg, #d35400, #e67e22); }
+  .sh-5 { background: linear-gradient(135deg, #16a085, #1abc9c); }
+  .sh-6 { background: linear-gradient(135deg, #2980b9, #3498db); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: #f8f9fa;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    border-bottom: 3px solid #e63946;
+    white-space: nowrap;
+    position: sticky; top: 0;
+  }
+  tbody td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eef0f3;
+    vertical-align: middle;
+  }
+  tbody tr:hover { background: #fff5f5; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  tbody tr:nth-child(even):hover { background: #fff5f5; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-red { background: #ffe0e0; color: #c0392b; }
+  .tag-green { background: #d5f5e3; color: #1e8449; }
+  .tag-orange { background: #fef5e7; color: #d35400; }
+  .tag-blue { background: #e8f0fe; color: #196f3d; }
+  .tag-purple { background: #f4ecf7; color: #7d3c98; }
+  .tag-gray { background: #eee; color: #666; }
+  .tag-dark { background: #2c3e50; color: #fff; }
+  .tag-danger { background: #c0392b; color: #fff; }
+  .tag-warning { background: #f39c12; color: #fff; }
+
+  .stock-name { font-weight: 700; color: #1a1a2e; }
+  .stock-code { font-size: 11px; color: #999; }
+  .signal-up { color: #e63946; font-weight: 700; }
+  .signal-down { color: #2ecc71; font-weight: 700; }
+
+  .logic-box { padding: 24px; background: #fff; }
+  .logic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .logic-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 4px solid #e63946;
+  }
+  .logic-card h4 {
+    font-size: 15px; font-weight: 700; color: #1a1a2e;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .logic-card p { font-size: 13px; color: #555; line-height: 1.7; }
+  .logic-card .key { color: #e63946; font-weight: 700; }
+  .logic-card.green-card { border-left-color: #1abc9c; }
+  .logic-card.green-card .key { color: #1abc9c; }
+  .logic-card.orange-card { border-left-color: #e67e22; }
+  .logic-card.orange-card .key { color: #e67e22; }
+  .logic-card.purple-card { border-left-color: #9b59b6; }
+  .logic-card.purple-card .key { color: #9b59b6; }
+
+  .sub-title {
+    font-size: 15px; font-weight: 700; color: #1a1a2e;
+    margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid #e63946;
+  }
+  .sub-note { font-size: 12.5px; color: #666; margin-bottom: 8px; }
+
+  .alert-box {
+    margin: 16px 24px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .alert-danger { background: #fff5f5; border: 1px solid #fab1a0; color: #c0392b; }
+  .alert-warning { background: #fef9e7; border: 1px solid #ffeaa7; color: #d35400; }
+  .alert-info { background: #eef7ff; border: 1px solid #74b9ff; color: #2c3e50; }
+  .alert-success { background: #eafaf1; border: 1px solid #2ecc71; color: #1e8449; }
+
+  .footer {
+    text-align: left;
+    padding: 24px 32px;
+    font-size: 12.5px;
+    color: #666;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    line-height: 1.9;
+  }
+  .footer .disc { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #ddd; color: #999; }
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .header { padding: 20px; }
+    .header h1 { font-size: 20px; }
+    .logic-grid { grid-template-columns: 1fr; }
+    table { font-size: 11px; }
+    thead th, tbody td { padding: 8px 4px; }
+  }
+
+  .text-left { text-align: left; }
+  .font-bold { font-weight: 700; }
+  .color-red { color: #e63946; }
+  .color-green { color: #2ecc71; }
+</style>
+</head>
+<body><div class="container">
+<div class="header">
+  <h1>短线交易复盘框架 · 2026.12.07（周一）</h1>
+  <div class="subtitle">缩量分化 · 情绪冰点修复（广度回升未达线 · 白酒消费接棒防御 · 量子算力缩圈 · 高位三连跌停未清）</div>
+  <div class="meta">
+    <div class="meta-item">📅 12.07 周一</div>
+    <div class="meta-item">涨停 <span>51</span>（剔 ST）／53（含 ST）</div>
+    <div class="meta-item">跌停 <span class="green">46</span>（剔 ST）／49（含 ST）</div>
+    <div class="meta-item">封板率 <span>69%</span>（炸板 23，破板率 31.08%）</div>
+    <div class="meta-item">成交 <span>1.57 万亿</span> 缩量 4489 亿</div>
+    <div class="meta-item">连板晋级 <span>50%</span>（另口径 66.7%）</div>
+    <div class="meta-item">连板 <span>10 只</span>（上日 10）</div>
+    <div class="meta-item">最高板 <span>4 板</span>（华映、格尔；天数 7 天 5 板）</div>
+    <div class="meta-item">涨跌 <span>1556</span>／<span class="green">3887</span></div>
+    <div class="meta-item">指数 沪 <span class="green">−0.50%</span>／创 <span class="green">−2.25%</span>／科综 <span class="green">−2.54%</span></div>
+    <div class="meta-item">情绪周期：<span>缩量分化 · 情绪冰点修复</span></div>
+  </div>
+</div>
+
+<div class="section-header sh-0"><span class="icon">✅</span> 〇、昨日（12/4 周五）清单验证：两✅两◐零❌，预期走 A 广度方向对但阈值未达——修复的"方向"与"幅度"第一次分离</div>
+<div class="sub-note">判定口径：①涨停家数按规则 171 写死剔 ST 口径 51 只（财联社不复盘图）、53 只（含 ST，中新经纬／东财）并列；②跌停 46 只（剔 ST，财联社）／49 只（含 ST，21 财经）并列；③广度＝上涨 1556／（1556＋3887）≈28.6%，另口径 1534／（1534＋3555）≈30.1%，均落 20—40% 中性带；④晋级率按规则 252／292 逐级记账并写死分母——公布 50%（财联社），另有"3 只 3 进 4 中 2 只晋级"约 66.7%，并列不统一；⑤两融按规则 171／270／291 写死可与上期基准衔接的交易所 T＋1 口径（12/7 披露 12/4 融资余额 21853.17 亿，较上期 21999.64 亿减少 146.47 亿，数字可衔接）；⑥P1-1 为结构记录、P2-1 为反向属性条目，均不计入命中率。上一交易日为 12/4，间隔周末 1 个交易日，做完整闭环。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:56px">优先级</th><th style="width:180px">上期判据</th><th style="width:360px">今日读数</th><th style="width:70px">结果</th><th>框架级规则修正</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-danger">P0-1</span><br><span style="color:#999">预期走 A</span></td><td class="text-left">出清止步：广度能否止跌回 40%（A ≥40%；B ＜20%；20—40% ◐）</td><td class="text-left">广度<span class="color-red">回升至 28.6%</span>（上涨 1556／下跌 3887，另口径 30.1%），较上日 8.3% <span class="color-red">＋20 个百分点</span>——方向由崩塌转为回升，但未达 40% A 线，落中性带。</td><td class="text-left"><span class="tag tag-warning">◐</span></td><td class="text-left">方向对、幅度不够——预期走 A 首次落中性带。<strong>规则 287</strong>：极低位（＜10%）广度的回升判据须用"相对回升幅度"而非固定绝对阈值；单日 ＋20 个百分点已构成方向拐点，用"≥40%"绝对阈值会误记为中性。落地：低位广度条目改看"较前日回升 ≥15个百分点 且离开 ＜10% 带"判拐点，连续两日站稳 ≥40% 才判修复确认。</td></tr>
+<tr><td><span class="tag tag-danger">P0-2</span></td><td class="text-left">退潮延续：老高位批量跌停是否收敛（A ≤2 只→止；B ≥5 只→退潮第 3 日；3—4 只 ◐）</td><td class="text-left">老高位三连跌停<span class="color-green">未清但也未扩散</span>：盛剑科技、克来机电、中京电子三只三连跌停（核心老高位 3 只），冰山冷热、北纬科技连续跌停；较上日 5 只（克来／盛剑／中京／天圣／文投）<span class="color-red">收敛</span>，无新增老高位跌停。跌停总数 46（剔 ST）较 58 回落。</td><td class="text-left"><span class="tag tag-warning">◐</span></td><td class="text-left"><strong>规则 288</strong>：老高位批量跌停"收敛"须按跌停天数分层记账，存量连续跌停与当日新增跌停不可混算。落地：拆"存量连续跌停家数"与"当日新增老高位跌停家数"两格，仅存量延续记"退潮衰减中"（◐），新增 ≥2 只才升级退潮第 N＋1 日。本日 3 只存量、零新增，判驻留。</td></tr>
+<tr><td><span class="tag tag-danger">P0-3</span></td><td class="text-left">主线持续性：量子／算力 2 板层能否守住（A ≥6 只且资金续流入；B ≤2 只或资金转出；3—5 只 ◐）</td><td class="text-left">最高板<span class="color-red">续晋</span>（格尔软件 6 天 5 板、神州信息 7 天 4 板、深圳华强 7 天 5 板反包），但腰部 2 板层<span class="color-green">未成组</span>（捷荣技术、华立股份等约 2—3 只），且行业资金<span class="color-green">大幅转出</span>：电子 −149.11 亿、通信 −72.21 亿（申万证券时报口径）。后排国盾量子、国仪公司、科大国创跌超 10%。</td><td class="text-left"><span class="tag tag-danger">✅ B</span></td><td class="text-left"><strong>规则 289</strong>：主线判定侧须看腰部 2 板层的资金方向而非最高板高度——最高板晋级与腰部资金转出并存时记"缩圈抱团·腰部瓦解"，主线不除名但不授权补涨。落地：高度类只作结构记录不计入，判定侧写死腰部 2 板家数＋行业资金方向。本日 B 的准确含义是"腰部瓦解＋塔尖缩圈"，非主线整体终结。</td></tr>
+<tr><td><span class="tag tag-warning">P1-1</span><br><span style="color:#999">结构记录</span></td><td class="text-left">高度锚：常山北明断板后能否反包（A 放量回封且封单 ≥亿级；B 续跌或低开炸板；横盘 ◐）</td><td class="text-left">常山北明<span style="color:#999">横盘微跌</span>：收 23.72 元 −1.94%，换手 20.59%、成交 77.2 亿，既未放量回封（封单 ≥亿级）也未续跌停，落横盘驻留。同链深圳华强涨停、华胜天成／拓维信息走弱，板块缩圈抱团。</td><td class="text-left"><span class="tag tag-warning">◐</span></td><td class="text-left">结构记录、不计入命中率。<strong>规则 292</strong>：温和断板后"横盘微跌"（不断板跌停也不回封、成交维持但无承接）是高度锚消散的第二形态，记结构记录。落地：反包判据须区分"放量回封／续跌炸板／横盘微跌"三态，横盘态不产生新高度锚、不授权外溢。</td></tr>
+<tr><td><span class="tag tag-warning">P1-2</span></td><td class="text-left">杠杆裁判：12/4 两融（12/7 披露）是否停止净偿还（A 融资续增且电子回正；B 融资净偿还或电子续流出；持平 ◐）</td><td class="text-left">融资余额<span class="color-green">转净偿还</span>：截至 12/4 两市融资 21853.17 亿，较上期 21999.64 亿<span class="color-green">减少 146.47 亿</span>（沪 −63.39 亿、深 −83.08 亿）；电子主力<span class="color-green">续流出 149.11 亿</span>。B 的"融资净偿还"与"电子续流出"两条均成立。</td><td class="text-left"><span class="tag tag-danger">✅ B</span></td><td class="text-left">规则 278"杠杆接盘确认"第三次实证。<strong>规则 291</strong>：两融 T＋1 逐期须做差衔接校验（21999.64−146.47＝21853.17 数字闭合），确认是连续序列非口径跳变；融资由增转偿还＋主力在电子续派发，电子维持冻结、不授予杠杆领先。</td></tr>
+<tr><td><span class="tag tag-blue">P2-1</span><br><span style="color:#999">反向不计入</span></td><td class="text-left">【反向属性条目】抱团避险是否升级为结构性切换（A 广度 ≥40%＋银行流出＋科技净流入；B 广度 ＜20%＋防御续红；驻留 ◐）</td><td class="text-left">广度 28.6% 落中性带（不满足 A 的 ≥40%、也不满足 B 的 ＜20%）；科技（电子 −149 亿、通信 −72 亿）大幅流出，防御端<span class="color-red">白酒／食品饮料 ＋2.73% 接棒</span>（银行未领涨），A、B 均不成立→驻留。</td><td class="text-left"><span class="tag tag-warning">◐</span></td><td class="text-left">反向不计入。<strong>规则 290／291</strong>：防御载体发生"银行→白酒"迁移须记录，但仅广度 ≥40% 时才升级为结构性切换（规则 268／286）。本日中性带＋防御续红＋科技流出＝驻留，"抱团载体迁移"记结构记录、不改变定性。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-info"><span>ℹ️</span><div><strong>闭环小结：两✅（P0-3／P1-2）两◐（P0-1／P0-2）零❌，P1-1 结构记录◐、P2-1 反向◐均不计入。</strong>计分四条未出现❌，但<span class="color-red">预期走 A 的 P0-1 首次落中性带——广度从 8.3% 回升到 28.6%，方向对、幅度不够</span>。两条✅（P0-3 资金转出、P1-2 融资净偿还）仍是单向可证伪的资金流类，两条◐（P0-1 广度、P0-2 老高位家数）仍是广度／家数总量类——<span class="color-red">10/15 元发现再次印证：框架对单向资金流判断力强，对广度拐点的幅度判断力弱</span>。本期新立规则 287—292（六条，定义见〇与四）。</div></div>
+
+<div class="section-header sh-1"><span class="icon">📊</span> 一、题材全景</div>
+<div class="sub-title">1.1 指数与量能：三大指数集体回调、双创跌逾 2%，沪指缩量险守 3600</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">指数</th><th style="width:110px">收盘</th><th style="width:100px">涨跌幅</th><th>形态与位置</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">上证指数</td><td>3600.62</td><td><span class="color-green">−0.50%（−18.07）</span></td><td class="text-left">开 3606.14、最高 3622.40、最低 3578.00，振幅 1.23%，尾盘险守 3600 整数关；沪市成交 7332.21 亿。</td></tr>
+<tr><td class="font-bold">深证成指</td><td>10599.24</td><td><span class="color-green">−0.95%（−101.82）</span></td><td class="text-left">成交约 8410.99 亿，明显弱于沪市。</td></tr>
+<tr><td class="font-bold">创业板指</td><td>2301.07</td><td><span class="color-green">−2.25%（−53.02）</span></td><td class="text-left">成交约 3820 亿，CPO／半导体拖累，双创为今日主要拖累。</td></tr>
+<tr><td class="font-bold">科创综指</td><td>1487.60</td><td><span class="color-green">−2.54%</span></td><td class="text-left">科创 50 盘中报 1352.65（午盘口径）；科创综指与科创 50 口径不同，勿混淆。科创板主力净流出 81.99 亿。</td></tr>
+<tr><td class="font-bold">沪深 300</td><td>—</td><td><span class="color-green">−0.29%</span></td><td class="text-left">成分股主力净流出 94.80 亿；收盘点位数据源未取得（见数据缺口）。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-danger"><span>⚠️</span><div><strong>量能：缩量普跌，非放量出清。</strong>沪深两市合计约 <span class="color-green">1.57 万亿（15743.19 亿）</span>，较上日<span class="color-green">缩量 4489 亿</span>；沪市 7332 亿、深市 8411 亿。<span class="color-red">与 12/4 的放量 3950 亿下跌性质相反</span>：12/4 是筹码集中卖出的出清，今日是交投萎缩下的弱势震荡，指数虽跌但卖压端（跌停 58→46）已收敛。主力资金全天净流出 321.33 亿，连续第 3 个交易日净流出。</div></div>
+
+<div class="sub-title">1.2 情绪全景：情绪指标全面修复，但指数缩量普跌、广度仍弱——"情绪修复"与"指数走弱"背离</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:170px">指标</th><th style="width:150px">今日（12/7）</th><th style="width:140px">上日（12/4）</th><th>解读</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">涨跌家数</td><td><span>1556 涨／3887 跌</span></td><td><span class="color-green">460 涨／5096 跌</span></td><td class="text-left">广度 28.6%（另口径 30.1%），较上日 8.3% 回升约 20 个百分点，但仍不足 40%；超 100 股跌超 9%。</td></tr>
+<tr><td class="font-bold">涨停／跌停（剔 ST）</td><td><span>51／46</span>（含 ST 53／49）</td><td><span class="color-green">37／58</span></td><td class="text-left">涨停回升、跌停回落，涨跌停比由 0.64 修复至 1.11；但高位股三连跌停显示亏钱效应未消。</td></tr>
+<tr><td class="font-bold">封板率／炸板</td><td><span>69%／炸板 23</span></td><td><span class="color-green">58%／炸板 27</span></td><td class="text-left">触及涨停 74 家、23 家破板，破板率 31.08%；午间封板率仅 47%（49 封／13 炸），下午修复明显（规则 276 双时点）。</td></tr>
+<tr><td class="font-bold">连板晋级率／连板数</td><td>50%（另 66.7%）／10 只</td><td>21.43%（3/14）／10 只</td><td class="text-left">晋级率大幅回升，连板数持平 10 只；三连板及以上 5 只。分母口径分歧（规则 292），按保守侧 50% 判档。</td></tr>
+<tr><td class="font-bold">昨日涨停股溢价</td><td><span class="color-red">＋1.65%</span>（另 −3.14%）</td><td><span class="color-green">−3.13%</span></td><td class="text-left">收盘回溯口径 ＋1.65%（高开率 59%、获利率 62%）；含亏损样本口径 −3.14%，午间由 −3.14% 转 ＋0.78%、昨连板由 ＋0.55% 升至 ＋3.38%——午后溢价明显修复，方向转正。两口径并列不统一。</td></tr>
+<tr><td class="font-bold">最高板</td><td>4 板（华映、格尔）；天数 7 天 5 板</td><td>3 板（常山北明断板）</td><td class="text-left">严格连续高度回升至 4 板；深圳华强 7 天 5 板、格尔 6 天 5 板属天数板（规则 168 不计严格高度）。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-warning"><span>🔶</span><div><strong>核心矛盾：情绪冰点修复（涨停 37→51、封板率 58%→69%、晋级率 21%→50%、溢价 −3.13%→＋1.65%）与指数缩量普跌（成交缩量 4489 亿、创业板 −2.25%、超百股跌超 9%）同时发生。</strong>这是<span class="color-red">结构性分化日</span>：资金在量子算力核心＋大消费防御两处抱团，而科技权重（电子／通信）持续失血拖累指数。按规则 249／269，卖压端（跌停收敛）与买盘端（广度仅 28.6%）是两个独立变量，不可因情绪指标修复就判指数见底。</div></div>
+<div class="sub-title">1.3 连板梯队（截至 12/7 收盘，按封板质量标注）</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:110px">高度</th><th style="width:230px">个股（代码）</th><th>题材／封板质量</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">7 天 5 板</td><td>深圳华强（000062）</td><td class="text-left">华为产业链／算力，反包涨停、振幅 11.25%、换手 14.62%、成交 43.55 亿；华为链低位补涨核心，天数板（规则 168）。</td></tr>
+<tr><td class="font-bold">6 天 5 板</td><td>格尔软件（603232）</td><td class="text-left">量子科技／抗量子密码，一字板（开＝高＝低＝收 21.31）、换手仅 2.30%、封单 4.63 亿（午盘口径），量子线最高标、缩圈抱团核心。</td></tr>
+<tr><td class="font-bold">6 天 4 板</td><td>电科网安（002268）</td><td class="text-left">量子科技／信息安全，涨停 +9.99%、换手 19.27%、成交 29.89 亿；龙虎榜净买 2.45 亿居首（营业部净买 2.63 亿、机构净卖 1748.92 万）。</td></tr>
+<tr><td class="font-bold">7 天 4 板</td><td>神州信息（000555）、新疆火炬</td><td class="text-left">IT 服务／抗量子密码；神州信息封单 1.67 亿、开板 0 次。天数板。</td></tr>
+<tr><td class="font-bold">4 连板</td><td>华映科技（000536）</td><td class="text-left">消费电子／光学光电，封单 0.77 亿、开板 3 次（封板质量弱），3 进 4 成功；华为链低价补涨加速品种。</td></tr>
+<tr><td class="font-bold">5 天 3 板</td><td>星光股份（002076）</td><td class="text-left">题材连板。</td></tr>
+<tr><td class="font-bold">3 连板</td><td>博菲电气（001255）</td><td class="text-left">塑料／电气材料，封单 2.85 亿、开板 2 次。</td></tr>
+<tr><td class="font-bold">2 连板</td><td>金徽酒（603919）、长虹美菱（000521）、捷荣技术（002855）、华立股份（603038）、合百集团</td><td class="text-left">大消费／白酒、家电、华为链；腰部 2 板层约 2—3 只成组不足（规则 289）。</td></tr>
+<tr><td class="font-bold">4 天 2 板</td><td>西安饮食（000721）、家家悦（603708）</td><td class="text-left">大消费／零售。</td></tr>
+<tr><td class="font-bold">3 天 2 板</td><td>昆船智能（301311，20cm）</td><td class="text-left">烟草／机器人，龙虎榜净买 8665.86 万。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-warning"><span>🔶</span><div><strong>高度结构：最高标续晋但腰部塌陷，"缩圈抱团"特征明确。</strong>量子线前排（格尔／神州／电科）连板晋级、后排（国盾量子／国仪／科大国创）跌超 10%；华为链（深圳华强反包、华映 4 板）低位补涨加速，但常山北明／拓维信息／华胜天成等前期核心走弱。<span class="color-red">按规则 289：主线判定侧看腰部 2 板层（约 2—3 只未成组）＋行业资金（电子 −149 亿／通信 −72 亿转出），判「腰部瓦解＋塔尖缩圈」，不授权补涨</span>。</div></div>
+
+<div class="sub-title">1.4 题材热点与催化：大消费政策驱动全面爆发，量子算力缩圈抱团，AI 硬件续跌</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:120px">方向</th><th style="width:90px">属性</th><th>催化与代表股</th></tr></thead>
+<tbody>
+<tr><td class="font-bold color-red">大消费／白酒</td><td><span class="tag tag-danger">当日最强</span></td><td class="text-left">政治局会议分析研究 2027 年经济工作，提出"培育和激发内需潜力、推动消费扩容提质"；四川 2026 川酒消费券平台遴选。食品饮料 +2.73% 居申万涨幅首位、主力净流入 16.35 亿；金徽酒 2 连板，古越龙山、百润股份、会稽山、西安饮食、丸美生物、中央商场、家家悦涨停，山西汾酒涨超 8%、贵州茅台／泸州老窖刷新阶段高点。白酒Ⅱ 主力净流入 15.88 亿、近 5 日 ＋33.75 亿。</td></tr>
+<tr><td class="font-bold color-red">量子科技／网络安全</td><td><span class="tag tag-warning">缩圈抱团</span></td><td class="text-left">12/5 OpenAI 与 Anthropic 联合声明将后量子密码（PQC）迁移时间表提前至 2027 年上半年。格尔软件 6 天 5 板、电科网安 6 天 4 板、神州信息 7 天 4 板晋级；但国盾量子／国仪公司／科大国创跌超 10%，前排强、后排弱。晚间集中澄清无实质收入（见第三节）。</td></tr>
+<tr><td class="font-bold color-red">华为算力／国产算力</td><td><span class="tag tag-warning">缩圈抱团</span></td><td class="text-left">中国电信发布基于昇腾超节点训练的千亿参数 MoE 大模型 Xing4.1-Preview；摩尔线程 MTTS5000 实现 2 万卡单体智算集群交付。深圳华强反包涨停、华映科技 4 板、捷荣技术／华立股份 2 板；但常山北明 −1.94%／华胜天成净流出 24.29 亿／拓维信息走弱，缩圈不利于向上拓展高度。</td></tr>
+<tr><td class="font-bold">脑机接口</td><td><span class="tag tag-orange">事件脉冲</span></td><td class="text-left">12/5 浦江创新论坛国家级脑机接口数据中心启动筹建。岩山科技、澳洋健康、创新医疗、麒盛科技涨停。板块体量小、容纳资金有限，属事件催化轮动支线（规则 283）。</td></tr>
+<tr><td class="font-bold">烟草／电子烟</td><td><span class="tag tag-orange">事件脉冲</span></td><td class="text-left">加热卷烟强制性国标起草催化，昆船智能 20cm 3 天 2 板、华宝股份、恒丰纸业涨停。</td></tr>
+<tr><td class="font-bold">房地产／建材</td><td><span class="tag tag-gray">冲高回落</span></td><td class="text-left">政治局会议提"稳住房地产市场"，万科A／华发股份／我爱我家盘中触涨停后集体炸板；伟星新材、三棵树、北新建材早盘封板。属超跌绩优修复，保壳压力仍构成负面。</td></tr>
+<tr><td class="font-bold">贵金属／黄金</td><td><span class="tag tag-warning">避险</span></td><td class="text-left">现货金逼近 3800 美元，中金黄金、株冶集团走强。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-danger"><span>⚠️</span><div><strong>弱势方向：AI 硬件延续全市场最大拖累。</strong>通信 −4.47%、国防军工 −3.64%、电子 −3.25% 领跌。CPO 概念东山精密触及跌停收 −9.59%（净流出 11.92 亿），新易盛、中际旭创、源杰科技下挫；半导体设备盛剑科技跌停，茂莱光学、波长光电、菲沃泰大跌；军工建设工业、成飞集成跌停；民爆保利联合、北化股份、江南化工跌停。光刻机、PCB、存储芯片、光通信、工业软件全线跌幅居前。</div></div>
+
+<div class="sub-title">1.5 资金面：主力净流出 321 亿，电子通信失血、食品饮料医药承接</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">维度</th><th style="width:200px">净流入前列</th><th>净流出前列</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">行业（申万主力，判定侧）</td><td>食品饮料 ＋16.35 亿、医药生物 ＋9.43 亿、交通运输 ＋5.39 亿（大秦铁路 ＋2.03 亿）</td><td class="text-left">电子 <span class="color-green">−149.11 亿</span>、通信 −72.21 亿、计算机 −49.26 亿、机械设备／国防军工居前；13 个行业净流入／18 个净流出。</td></tr>
+<tr><td class="font-bold">概念／题材（交易所口径）</td><td>电商概念 ＋19.49 亿、白酒 ＋16.28 亿、婴童 ＋14.40 亿、养老 ＋13.84 亿、新零售 ＋12.18 亿（5 个超 10 亿题材合计 76.19 亿，净流入最大股均五粮液／创新医疗）</td><td class="text-left">东方财富板块口径：半导体 −77.87 亿、通信设备、元件领跌；申万电子 −149.11 亿。</td></tr>
+<tr><td class="font-bold">个股净流入</td><td>五粮液 ＋7.05 亿（居首）、深圳华强 ＋7.28 亿、贵州茅台、香农芯创 ＋4.07 亿、创新医疗 ＋4.09 亿、岩山科技 ＋3.76 亿、伊利股份</td><td class="text-left">华胜天成 <span class="color-green">−24.29 亿</span>（居首，另口径 −25.06 亿）、中国长城 −9.87 亿、东山精密 −11.92 亿、新易盛、中际旭创、摩尔线程-U −8.48 亿、工业富联 −8.39 亿；净流出超 1 亿个股 110 只、净流入超 1 亿 57 只。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-info"><span>ℹ️</span><div><strong>全市场主力净流出 321.33 亿（证券时报口径），连续 3 日净流出。</strong>创业板 −127.02 亿、科创板 −81.99 亿、沪深300 成分 −94.80 亿。行业口径存在分歧：申万证券时报电子 −149.11 亿／通信 −72.21 亿（<span class="color-red">判定侧采用</span>），东财板块半导体 −77.87 亿；方向一致（钱从电子／通信流出进食品饮料／医药），金额并列不统一（规则 171）。白酒Ⅱ 主力净流入 15.88 亿（近 5 日 ＋33.75 亿、近 10 日 ＋31.89 亿），大消费广义概念当日 −9.71 亿——<span class="color-red">资金在消费内部向白酒集中，非全面买入（规则 291 载体迁移）</span>。</div></div>
+
+<div class="sub-title">1.6 龙虎榜与两融</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">项目</th><th>数据</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">龙虎榜净买入前三</td><td class="text-left">电科网安（002268）净买 2.45 亿（占成交 8.2%、涨 9.99%、换手 19.27%；营业部净买 2.63 亿、机构净卖 1748.92 万、深股通净卖 46.52 万）、北新建材（000786）、创新医疗（002173）。</td></tr>
+<tr><td class="font-bold">龙虎榜净卖出前三</td><td class="text-left">创意信息（300366）净卖 2.60 亿（占成交 18.43%、跌 9.42%、换手 36.64%）、中京电子（002579，三连跌停）、华胜天成（600410，净流出 24.29 亿）。</td></tr>
+<tr><td class="font-bold">昆船智能（301311）</td><td class="text-left">20cm 涨停，龙虎榜净买 8665.86 万；机构专用净卖 1564.59 万、深股通净买 1719.53 万，开源证券西安西大街营业部买入 7333 万居首。</td></tr>
+<tr><td class="font-bold">两融（T＋1，12/7 披露 12/4）</td><td class="text-left">两市融资余额合计 <span class="color-green">21853.17 亿（−146.47 亿）</span>：沪 11456.59 亿（−63.39 亿）、深 10396.58 亿（−83.08 亿）；沪深北两融合计 22230.29 亿（−150.72 亿），其中融资 21927.16 亿、融券 303.13 亿。<span class="color-red">与上期 21999.64 亿做差闭合（−146.47 亿），确认连续序列</span>（规则 291）。融资保证金比例 11/30 起由 100% 下调至 80%，制度红利仍在释放但本周杠杆转净偿还。</td></tr>
+</tbody>
+</table></div>
+
+<div class="section-header sh-2"><span class="icon">🎯</span> 二、个股定位</div>
+<div class="sub-title">2.1 焦点个股三档定位</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:150px">个股</th><th style="width:120px">档位</th><th>定位与操作含义</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">格尔软件（603232）</td><td><span class="tag tag-danger">量子最高标</span></td><td class="text-left">6 天 5 板一字，换手仅 2.30%、封单 4.63 亿（午盘），量子线唯一缩量核心。后排国盾量子等跌超 10%、晚间同板块集中澄清——<span class="color-red">规则 290：核心未澄清且继续晋级、澄清打的是后排，记「缩圈加速」不除名主线；但一字缩量无换手承接，按规则 251 质量存疑</span>。</td></tr>
+<tr><td class="font-bold">深圳华强（000062）</td><td><span class="tag tag-danger">算力反包核心</span></td><td class="text-left">7 天 5 板反包涨停，振幅 11.25%、换手 14.62%、成交 43.55 亿、主力净流入 7.28 亿。华为链低位补涨核心；同链常山北明／华胜天成／拓维信息走弱，板块缩圈。反包判据按规则 274 写死定义。</td></tr>
+<tr><td class="font-bold">电科网安（002268）</td><td><span class="tag tag-danger">龙虎榜净买首</span></td><td class="text-left">6 天 4 板，龙虎榜净买 2.45 亿居首（营业部主导、机构净卖）；量子信息安全新业务处布局培育期，已发澄清。机构与游资分歧明显。</td></tr>
+<tr><td class="font-bold">华胜天成（600410）</td><td><span class="tag tag-danger">派发居首</span></td><td class="text-left">主力净流出 24.29 亿（全市场居首）、龙虎榜净卖前三；算力容量核心高开低走留上影线。上期"杠杆接盘确认"主标的，今日续证电子冻结判断。</td></tr>
+<tr><td class="font-bold">盛剑科技／克来机电／中京电子</td><td><span class="tag tag-danger">三连跌停</span></td><td class="text-left">三只前期人气股连续 3 日报收跌停（克来 −9.97%、盛剑 −10.01%、中京 −9.99%），股价仍显著高于 20 日均线、补跌压力未完全释放。<span class="color-red">按规则 288 属存量连续跌停、零新增，记「退潮衰减中」而非升级退潮第 3 日</span>。</td></tr>
+<tr><td class="font-bold">常山北明（000158）</td><td><span class="tag tag-gray">横盘消散</span></td><td class="text-left">6 板断板后 −1.94% 横盘微跌，换手 20.59%、成交 77.2 亿，未回封也未跌停。按规则 292 记「高度锚消散第二形态」结构记录，不产生新高度锚、不授权外溢。</td></tr>
+<tr><td class="font-bold">金徽酒（603919）</td><td><span class="tag tag-warning">防御新载体</span></td><td class="text-left">白酒 2 连板，食品饮料 +2.73%／主力净流入 16.35 亿。白酒取代银行成为本轮抱团避险载体（规则 291）；但连板投机品种稀少、以趋势性修复主导，涨速过快小票回调风险需重视。</td></tr>
+<tr><td class="font-bold">贵州茅台／山西汾酒／泸州老窖</td><td><span class="tag tag-warning">机构回补</span></td><td class="text-left">刷新阶段反弹高点，白酒Ⅱ 近 5 日主力净流入 33.75 亿；季报显示公募对消费严重低配、近期回补仓位驱动趋势性修复（规则 290／291 载体迁移记录）。</td></tr>
+</tbody>
+</table></div>
+
+<div class="section-header sh-3"><span class="icon">🚨</span> 三、风险澄清／异动监控</div>
+<div class="sub-title">3.1 澄清、风险提示、立案与异动公告</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:150px">公司（代码）</th><th>公告要点与判定</th></tr></thead>
+<tbody>
+<tr><td class="font-bold color-red">抗量子密码概念（集中澄清）</td><td class="text-left">神州信息（6 天 3 板）：无抗量子密码相关收入；三未信安（5 天 3 板）：产品未规模化收入、前三季度仅百万级；电科网安：新业务处布局培育期；大唐电信（3 连板）：芯片处预研阶段；吉大正元、国芯科技（收入占比不足 1%）、兴图新科均无相关收入或占比极小。<span class="color-red">当日最大公告主题——按规则 290：澄清核心是后排与中位，格尔／深圳华强等核心连板未澄清且继续晋级，记「缩圈加速」；澄清标的次日向下风险集中</span>。</td></tr>
+<tr><td class="font-bold">华映科技（000536）</td><td class="text-left">3 连板澄清：无福建晋华借壳上市并购重组计划；前三季度亏损 6.83 亿、市净率 30.19。4 板封单仅 0.77 亿、开板 3 次，封板质量弱、基本面严重背离。</td></tr>
+<tr><td class="font-bold">康佳 B3（200016）</td><td class="text-left">12/7 公告收到证监会《立案告知书》，涉嫌信息披露违法违规被立案（立案日 11/25、告知书 12/4 送达）。立案禁入新增。</td></tr>
+<tr><td class="font-bold">三联虹普（300384）</td><td class="text-left">12/4 晚收到北京证监局警示函（财务核算不规范、关联交易未披露），12/7 跌超 9% 至 8.98 元；基本户被冻结 1161.41 万元（申请冻结额高达 8 亿）。</td></tr>
+<tr><td class="font-bold">豪威集团（603501）</td><td class="text-left">上交所就 84.29 亿收购镭芯光电 99.17% 股权下发监管问询函，12/7 跌 10.00%。</td></tr>
+<tr><td class="font-bold">海信家电（000921）／新华传媒（600825）</td><td class="text-left">海信家电收青岛证监局责令改正措施；新华传媒连续 3 日跌幅偏离累计超 20% 异动公告，并购重组审计评估未完成、存不确定性。</td></tr>
+<tr><td class="font-bold">*ST英飞／*ST清越</td><td class="text-left">*ST英飞提示重整失败将终止上市风险；*ST清越收到终止上市决定、12/11 摘牌。退市风险股一律禁入。</td></tr>
+<tr><td class="font-bold">兰石重装／东信和平／常山北明</td><td class="text-left">兰石重装澄清无可控核聚变商业业务；东信和平数字人民币营收占比不足 1‰；常山北明前三季度向华为采购昇腾服务器仅占采购总额 2.30%。</td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-danger"><span>⚠️</span><div><strong>风险总评：修复日／缩圈日的澄清潮属"监管降温＋资金借澄清派发"混合信号（规则 272 修复日分支）。</strong>抗量子密码概念近 8 家公司集中澄清无实质收入，是次日最大向下风险来源——<span class="color-red">但澄清打的是后排与中位，核心（格尔、深圳华强）未澄清且继续晋级，按规则 290 记「缩圈加速」而非主线终结；后排与澄清标的禁入</span>。老高位三连跌停＋超百股跌超 9%，高位人气股补跌风险仍高。</div></div>
+
+<div class="sub-title">3.2 异动监控清单（延续至下一交易日）</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:160px">监控对象</th><th style="width:120px">触发条件</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">抗量子密码后排</td><td>澄清后能否止跌</td><td class="text-left">神州信息／三未信安／大唐电信等澄清标的次日若低开低走，验证规则 290「后排禁入」；核心格尔软件一字转放量换手时的承接质量是关键（规则 251）。</td></tr>
+<tr><td class="font-bold">白酒／大消费新载体</td><td>广度能否上 40%</td><td class="text-left">白酒Ⅱ 近 5 日净流入 33.75 亿、机构低配回补驱动趋势修复（规则 291）。但广义大消费当日 −9.71 亿、近 5 日 −295 亿——资金只向白酒集中；广度不上 40% 则仍是抱团避险，不授予结构性切换。</td></tr>
+<tr><td class="font-bold">老高位三连跌停群</td><td>是否出现新增跌停</td><td class="text-left">盛剑／克来／中京三只存量三连跌停、零新增（规则 288）。若次日新增 ≥2 只老高位跌停，升级退潮第 4 日；若存量打开跌停且无新增，记退潮衰减完成。</td></tr>
+<tr><td class="font-bold">指数技术位</td><td>上证 3600／5 日线</td><td class="text-left">沪指缩量险守 3600、创业板 −2.25% 收在低位，双创跌破日线级别均线支撑；MACD 未死叉、5 日线未下穿 10 日线，仍处方向选择阶段。降档线（上证 ＜3500）远端 100 点。</td></tr>
+</tbody>
+</table></div>
+<div class="section-header sh-4"><span class="icon">🧠</span> 四、复盘核心逻辑框架</div>
+<div class="sub-title">① 今日定性：从「放量下跌 · 退潮第 2 日」切换到「缩量分化 · 情绪冰点修复（广度回升未达线 · 白酒消费接棒防御 · 量子算力缩圈 · 高位三连跌停未清）」</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">维度</th><th style="width:200px">12/4（上日）</th><th>12/7（今日）</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">退潮阶段</td><td>退潮第 2 日（广度崩塌 · 老高位批量跌停）</td><td class="text-left"><span class="color-red">退潮衰减中</span>：老高位三连跌停存量 3 只、零新增（规则 288），跌停 58→46 收敛；但亏钱效应未清、补跌压力未释放。</td></tr>
+<tr><td class="font-bold">广度</td><td><span class="color-green">8.3%（崩塌）</span></td><td class="text-left"><span class="color-red">28.6%（回升 ＋20个百分点）</span>，方向止跌但不足 40% A 线——「方向」与「幅度」分离（规则 287）。</td></tr>
+<tr><td class="font-bold">量能</td><td>2.02 万亿放量 3950 亿</td><td class="text-left"><span class="color-green">1.57 万亿缩量 4489 亿</span>，由放量出清转缩量分化；卖压端收敛、买盘端未起。</td></tr>
+<tr><td class="font-bold">主线</td><td>量子＋华为算力逆势抱团，AI 硬件塌陷</td><td class="text-left">量子算力<span class="color-red">缩圈抱团</span>（腰部瓦解＋塔尖缩圈，规则 289）；白酒／大消费政策驱动接棒防御新载体（规则 291）。</td></tr>
+<tr><td class="font-bold">仓位</td><td>贝塔 0 成（空仓）</td><td class="text-left"><span class="color-red">贝塔 0 成维持</span>：广度 28.6% 未达 P0-1 A 线 40%，空仓不重启；接力 0（冻结延至 12/10）、高标 0。</td></tr>
+</tbody>
+</table></div>
+<p>切换的物理成因是<b>三重错位</b>：其一，情绪层（涨停 37→51、封板率 58%→69%、晋级率 21%→50%、溢价 −3.13%→＋1.65%）在 12/4 冰点后自发修复；其二，指数层因科技权重（电子／通信）持续失血而缩量普跌，双创跌逾 2%——<span class="color-red">情绪修复与指数走弱背离，是典型结构性分化而非全面反攻</span>；其三，防御载体由银行切换为白酒／大消费（政策驱动＋机构低配回补），但广义广度仅 28.6%，仍属抱团避险（规则 290／291）。定性关键词是「冰点修复＋缩圈分化」，不是「见底反转」——真正的修复需要广度连续两日站稳 40% 且腰部接力梯队重建（规则 287）。</p>
+
+<div class="sub-title">② 结构诊断：广度回升、卖压收敛、主线缩圈、载体迁移——四维不同步</div>
+<div class="logic-grid">
+<div class="logic-card"><h4>广度维：止跌未达线</h4><p>上涨 1556／下跌 3887，广度 28.6%，较上日 8.3% 回升约 20 个百分点。<b>方向对、幅度不够</b>——按规则 287，低位广度看相对回升幅度（＋15个百分点 且离开 ＜10% 带判拐点），但修复确认需连续两日站稳 40%。超百股跌超 9% 说明买盘端仍弱。</p></div>
+<div class="logic-card"><h4>卖压维：衰减中未清</h4><p>跌停 58→46、涨停 37→51，盛剑／克来／中京三只老高位三连跌停。<b>退潮衰减中</b>（规则 288）——存量连续跌停与零新增分列记账；新增 ≥2 只才升级退潮第 4 日。卖压端独立于买盘端单独判档（规则 249）。</p></div>
+<div class="logic-card"><h4>主线维：缩圈抱团</h4><p>量子（格尔 6 天 5 板）＋算力（深圳华强反包）最高板续晋，但腰部 2 板层约 2—3 只未成组、电子 −149 亿／通信 −72 亿资金转出，后排批量跌超 10%。<b>腰部瓦解＋塔尖缩圈</b>（规则 289），主线不除名但不授权补涨。</p></div>
+<div class="logic-card"><h4>载体维：银行→白酒迁移</h4><p>白酒／食品饮料接棒防御（食品饮料 +2.73%、主力净流入 16.35 亿），银行未领涨。<b>抱团载体迁移</b>（规则 291）——白酒Ⅱ 近 5 日净流入 33.75 亿（机构低配回补），但广义大消费当日 −9.71 亿，资金只向白酒集中；广度不上 40% 仍是抱团避险、非结构性切换。</p></div>
+</div>
+
+<div class="sub-title">③ 资金诊断：主力净流出 321 亿与融资转偿还同向——杠杆退出确认，非接盘背离</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">读数</th><th style="width:180px">数值</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">全市场主力净额</td><td><span class="color-green">−321.33 亿（证券时报）</span>，连续 3 日净流出</td><td class="text-left">较 12/4 的 −646 亿收窄一半，与缩量下跌方向一致；派发强度减弱。</td></tr>
+<tr><td class="font-bold">行业资金</td><td>电子 −149.11 亿、通信 −72.21 亿、计算机 −49.26 亿</td><td class="text-left">AI 硬件链仍是最大失血源；仅 13 个行业净流入，食品饮料 ＋16.35 亿居首。</td></tr>
+<tr><td class="font-bold">杠杆（融资）</td><td><span class="color-green">−146.47 亿转净偿还</span>至 21853.17 亿</td><td class="text-left">与主力在电子净卖 149 亿方向<span class="color-red">同向</span>——规则 278 的背离消失，转为「杠杆退出确认」；电子维持冻结（规则 291 做差闭合）。</td></tr>
+<tr><td class="font-bold">承接方向</td><td>食品饮料／医药生物／交通运输／白酒</td><td class="text-left">消费＋防御承接，属缩量分化日抱团避险（规则 290／291），防御缓冲层不因之扩张。</td></tr>
+</tbody>
+</table></div>
+<p>资金结构较 12/4 的关键变化：<span class="color-red">「杠杆加仓 对 主力派发」的背离消失，转为「融资净偿还 ＋ 主力净流出」同向</span>。12/4 规则 278 第二次实证时融资 ＋51.74 亿而主力在电子派发 181 亿（接盘确认）；今日融资 −146.47 亿、主力净流出 321 亿、电子 −149 亿——杠杆与主力同向退出，P1-2 判 B 应验。这是退潮衰减期的典型资金形态：<span class="color-red">不是杠杆领先，而是杠杆与主力同步减仓，不授予任何加仓信号</span>。</p>
+
+<div class="sub-title">④ 情绪周期定位（最重要的一块）</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:80px">日期</th><th style="width:150px">定性</th><th style="width:120px">涨停／跌停</th><th style="width:120px">最高板</th><th style="width:120px">成交</th><th>关键读数</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">11/30（周一）</td><td class="font-bold color-red">放量续攻 · 增量确认</td><td><span class="signal-up">226（剔 ST）</span>／<span class="signal-up">0</span></td><td>5 板×2；克来断板</td><td><span class="signal-up">2.3237 万亿放量 3239.5 亿</span></td><td class="text-left">广度 90.4%；溢价 ＋8.73%；133 只 2 板史上最厚；主动盘 −66.11 亿暗礁</td></tr>
+<tr><td class="font-bold">12/01（周二）</td><td class="font-bold">缩量退潮 · 高低切换</td><td><span class="signal-up">65（剔 ST）</span>／<span class="signal-down">16</span></td><td>5 板×1（证通电子一字）</td><td><span class="signal-down">1.90 万亿缩量 4242 亿</span></td><td class="text-left">晋级率 34%→10.27%、2 板 135→7、腰部断层；半导体 −101.91 亿</td></tr>
+<tr><td class="font-bold">12/02（周三）</td><td class="font-bold">缩量修复 · 算力单极抱团</td><td><span class="signal-up">85（剔 ST）</span>／<span class="signal-up">1</span></td><td>6 板×1（证通电子，封单 605 万虚化）</td><td><span class="signal-down">1.82 万亿缩量 813 亿</span></td><td class="text-left">广度 28%→68.1%；2 板仍 6 只；计算机 ＋51.80 亿；融资正增 155.32 亿</td></tr>
+<tr><td class="font-bold">12/03（周四）</td><td class="font-bold">缩量分化 · 退潮第 1 日</td><td><span class="signal-up">88（剔 ST）</span>／<span class="signal-down">15</span></td><td>6 板×1（常山北明，炸板回封降档）</td><td><span class="signal-down">1.63 万亿缩量 1899 亿</span></td><td class="text-left">广度 63.37%；晋级率 16.67%；老高位七只批量跌停；化工接棒涨停 34 只</td></tr>
+<tr><td class="font-bold">12/04（周五）</td><td class="font-bold color-red">放量下跌 · 退潮第 2 日</td><td><span class="signal-down">37（剔 ST）</span>／<span class="signal-down">58</span></td><td>3 板×3（常山北明断板；*ST瑞茂连续天数 6 板）</td><td><span class="signal-up">2.02 万亿放量 3950 亿</span></td><td class="text-left">广度 8.3% 单日塌陷 55 个百分点；晋级率 21.43%（3/14）；溢价 −3.13%、获利率 28%；主力净流出 646.49 亿</td></tr>
+<tr><td class="font-bold color-red">12/07（周一）</td><td class="font-bold color-red">缩量分化 · 情绪冰点修复</td><td><span class="signal-up">51（剔 ST）</span>／<span class="signal-down">46</span></td><td>4 板×1（华映、格尔 4 板；天数深圳华强／格尔 7 天 5 板）</td><td><span class="signal-down">1.57 万亿缩量 4489 亿</span></td><td class="text-left">广度 28.6%（＋20个百分点 未达 40%）；晋级率 50%（另 66.7%）；溢价 ＋1.65%；白酒接棒防御；量子算力缩圈；主力净流出 321 亿；融资 −146.47 亿</td></tr>
+</tbody>
+</table></div>
+<p>周期位置：<span class="color-red">退潮衰减中的情绪冰点修复日（缩量分化 · 广度止跌未达线 · 主线缩圈 · 载体迁移）</span>。与 12/4「退潮第 2 日」的区别：12/4 是放量出清（广度 8.3%、放量 3950 亿、跌停 58），今日是<span class="color-red">缩量修复</span>（广度回升 28.6%、缩量 4489 亿、跌停 46、涨停 51）。<strong>这是「冰点后的第一日修复」而非「见底反转」——判据是广度单日 ＋20 个百分点但未站稳 40%（规则 287）、老高位三连跌停存量未清（规则 288）、腰部 2 板层未成组且资金转出（规则 289）</strong>。按历史规律，退潮衰减期的首日修复常伴随 1—2 日反复；当前支撑是白酒防御与量子算力两条缩圈主线，但其一是机构低配回补（规则 291、非投机主线），其二是事件驱动小容量（规则 283）。<span class="color-red">最大风险是把「情绪指标全面修复＋白酒批量新高」误读为「高低切换成功」——广度 28.6% 下的防御载体迁移仍是抱团避险（规则 290／291），真正切换需要广度 ≥40%＋科技资金回流双确认</span>。</p>
+
+<div class="sub-title">⑤ 框架瓶颈演进：从「全 B 单边日虚假精度」到「修复方向与幅度分离」</div>
+<div class="logic-grid">
+<div class="logic-card"><h4>已解决：全 B 虚假精度</h4><p>12/4 立规则 282（全 B 单边日须读反向条目）后，本日不再出现全向计分：P0-3／P1-2 走 B（资金转出／融资偿还），P0-1／P0-2 落中性带（广度／家数），方向分化。命中率 2✅／2◐ 恢复区分度——<b>判据不再同向打包</b>。</p></div>
+<div class="logic-card"><h4>新瓶颈：方向与幅度分离</h4><p>P0-1 广度从 8.3%→28.6%，方向判断正确（止跌回升）但绝对阈值 40% 未达，机械落中性带。<b>数值阈值型判据在极低位回升时会抹掉拐点信息</b>——规则 287 应运而生：低位广度看相对回升幅度，修复确认看连续两日站稳。</p></div>
+<div class="logic-card"><h4>独立否决读数</h4><p>反向条目 P2-1 落驻留（广度 28.6% 中性带、防御续红、科技流出），但记录到「银行→白酒」的防御载体迁移（规则 291）。<span class="color-red">这是独立数据源给出的新信息：抱团载体换了，但抱团性质没变——框架需跟踪"当期避险载体"而非写死银行</span>。</p></div>
+<div class="logic-card"><h4>下一阶段方向</h4><p>单边日后进入中性带修复段，须检验拐点传感器能否区分「冰点修复」与「见底反转」：广度相对回升幅度（规则 287）、老高位新增跌停（规则 288）、腰部资金方向（规则 289）、澄清潮分层（规则 290）是本期新增的四类传感器。五个交易日内检验其在转向确认日的读数。</p></div>
+</div>
+
+<div class="sub-title">⑥ 明日计划框架（详见第六节清单）</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:110px">框架层</th><th>明日安排</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">主轴</td><td class="text-left">退潮衰减期首日修复后，明日 P0 主轴判定「修复能否延续确认」——判定侧用广度能否连续两日站稳 40%（规则 287）、腰部 2 板层能否成组且资金回流（规则 289）、老高位是否出现新增跌停（规则 288）。全部为状态类单条件提问（规则 51／152）。</td></tr>
+<tr><td class="font-bold">仓位</td><td class="text-left">贝塔 0 成（空仓；广度 28.6% 未达 P0-1 A 线 40%，重启需连续两日站稳 40%＋腰部成组双确认）、接力 0 成（冻结延至 12/10）、高标 0；降档线（上证 ＜3500）远端 100 点，不作主动进攻依据。</td></tr>
+<tr><td class="font-bold">否决项</td><td class="text-left">独立否决指标 P2-1 反向条目保留（独立数据源：白酒／银行／黄金＋科技资金＋广度）；须跟踪当期避险载体（规则 291），若广度回升且白酒翻绿科技回流，才是真切换。</td></tr>
+<tr><td class="font-bold">数据补漏</td><td class="text-left">重点补：昨日涨停股平均溢价算术加权值、首板晋级合计口径、炸板 23 只逐股明细、两融 T＋1（12/7 披露 12/4 个股级）、ETF 分项净申赎、龙虎榜完整前 10、抗量子密码澄清标的次日承接、科创 50 收盘点位与沪深 300 收盘点位。</td></tr>
+</tbody>
+</table></div>
+<div class="section-header sh-5"><span class="icon">⚖️</span> 五、决策矩阵</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:110px">维度</th><th style="width:170px">读数</th><th>结论与行动</th></tr></thead>
+<tbody>
+<tr><td class="font-bold">大盘定性</td><td><span class="color-green">缩量分化 · 情绪冰点修复</span></td><td class="text-left">广度 28.6% 较上日回升 20 个百分点但未达 40% A 线（规则 287），缩量 4489 亿下跌；情绪指标全面修复而指数走弱——结构性分化，非见底反转。双创跌逾 2%、超百股跌超 9%，方向选择阶段。</td></tr>
+<tr><td class="font-bold">买盘端</td><td><span class="color-green">修复不足（广度 28.6%）</span></td><td class="text-left">上涨 1556／下跌 3887、超百股跌超 9%；涨停／跌停修复至 51／46。买盘端独立于卖压端单独判档（规则 249／269），本日部分修复、未确认。</td></tr>
+<tr><td class="font-bold">接力端</td><td><span class="tag tag-warning">腰部未成组（2—3 只）</span></td><td class="text-left">晋级率 50%（另口径 66.7%，规则 292 按保守侧），连板数持平 10 只、三连板以上 5 只；但腰部 2 板层约 2—3 只未成组、电子／通信资金转出（规则 289）。接力冻结延至 12/10。</td></tr>
+<tr><td class="font-bold">卖压端</td><td><span class="tag tag-warning">衰减中（跌停 46）</span></td><td class="text-left">跌停 58→46 收敛、老高位三连跌停存量 3 只零新增——按规则 288 记「退潮衰减中」，不升级退潮第 4 日；但补跌压力未完全释放。</td></tr>
+<tr><td class="font-bold">主线质量</td><td><span class="tag tag-warning">缩圈抱团＋防御载体迁移</span></td><td class="text-left">量子（格尔 6 天 5 板）＋算力（深圳华强反包）腰部瓦解、塔尖缩圈（规则 289）；白酒／大消费接棒防御（规则 291），近 5 日净流入 33.75 亿属机构低配回补、非投机主线。抗量子密码集中澄清（规则 290）。</td></tr>
+<tr><td class="font-bold color-red">仓位结论</td><td>贝塔 0 成 / 接力 0 成 / 高标 0</td><td class="text-left"><span class="color-red">贝塔 0 成维持（空仓）：广度 28.6% 未达 P0-1 A 线 40%，重启条件为连续两日站稳 40%＋腰部 2 板成组资金回流双确认（规则 287／289）；接力 0 成维持（冻结延至 12/10）；高标 0（常山横盘消散、无新高度锚）。降档线（上证 ＜3500）远端 100 点。额度是上限，不是指令</span>。</td></tr>
+</tbody>
+</table></div>
+
+<div class="section-header sh-6"><span class="icon">📋</span> 六、明日（12/8 周二）重点观察清单</div>
+<div class="sub-note">按规则 152 自检：6 条全部为状态类提问。按规则 51／252：每条单条件、逐级记账、不打包。按规则 224／277／287：广度止跌（P0-1）连续一日落中性带，升级为"连续两日站稳"确认式，仍作「预期走 A」对象——低位广度的载体类未冻结、符合规则 277。按规则 290／291：反向条目 P2-1 维持独立数据源，并新增"防御载体（银行→白酒）迁移"跟踪维度。按规则 118／282：中性带修复段须用独立否决指标校验，不因两条✅判框架变准。本期新立规则 287—292（六条，定义见〇与四）。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:56px">优先级</th><th style="width:210px">判据</th><th style="width:300px">为什么问这个问题</th><th>条件与行动</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-danger">P0-1</span><br><span style="color:#999">预期走 A</span></td><td class="text-left font-bold">修复延续：广度能否连续两日站稳 40%<br><span style="color:#999">A：连续两日 ≥40% → 修复确认；B：回落 ＜20% → 修复失败；单日 20—40% ◐</span></td><td class="text-left">今日广度 28.6%，较上日 8.3% 回升 20 个百分点（规则 287 方向拐点成立），但单日读数不足以确认修复。<span class="color-red">选它作「预期走 A」：广度是低位未冻结的载体类（规则 277）；真正修复须连续两日站稳 40%，单日 A 是"免费"读数（规则 231），本条特意设两日门槛</span>。</td><td class="text-left">A：连续两日 ≥40% → 记「修复确认」，贝塔可评估 0.1 成试仓<br>B：＜20% → 记「修复失败」，贝塔 0 成维持<br><span style="color:#999">单日 20—40% ◐ → 驻留，定性维持、不动仓位</span></td></tr>
+<tr><td><span class="tag tag-danger">P0-2</span></td><td class="text-left font-bold">退潮出清：老高位是否出现新增跌停<br><span style="color:#999">A：新增老高位跌停 ≤1 只且存量打开 → 退潮衰减完成；B：新增 ≥2 只 → 退潮第 4 日；存量维持无新增 ◐</span></td><td class="text-left">今日盛剑／克来／中京三只存量三连跌停、零新增，判「退潮衰减中」（规则 288）。<span class="color-red">判定侧写死"存量"与"新增"两格分列（规则 288）——新增才是升级信号，存量延续只记衰减。补跌压力未完全释放是本条的意义</span>。</td><td class="text-left">A：新增 ≤1 且存量打开 → 记「退潮衰减完成」<br>B：新增 ≥2 只 → 记「退潮第 4 日」，接力冻结延长<br><span style="color:#999">存量维持无新增 ◐ → 驻留计数，定性维持</span></td></tr>
+<tr><td><span class="tag tag-danger">P0-3</span></td><td class="text-left font-bold">主线重建：量子／算力腰部 2 板能否成组且资金回流<br><span style="color:#999">A：腰部 2 板 ≥3 只且电子／通信资金净流入 → 主线重启；B：腰部 ≤2 只且资金续流出 → 缩圈瓦解；3—5 只资金中性 ◐</span></td><td class="text-left">今日腰部 2 板约 2—3 只未成组、电子 −149 亿／通信 −72 亿转出，判「腰部瓦解＋塔尖缩圈」（规则 289）。<span class="color-red">主线判定侧写死腰部 2 板家数＋行业资金方向（不看最高板高度，规则 289）；补涨授权须双确认，晚间澄清潮是次日向下风险</span>。</td><td class="text-left">A：≥3 只＋资金回流 → 记「主线重启」，可观察低位补涨（不建仓）<br>B：≤2 只＋资金续流出 → 记「缩圈瓦解」，题材除名<br><span style="color:#999">3—5 只资金中性 ◐ → 驻留，不加仓</span></td></tr>
+<tr><td><span class="tag tag-warning">P1-1</span><br><span style="color:#999">结构记录</span></td><td class="text-left font-bold">澄清分化：抗量子密码后排能否止跌<br><span style="color:#999">A：澄清标的低开高走收红 → 情绪消化；B：低开低走或跌停 → 后排确认出清；横盘 ◐</span></td><td class="text-left">神州信息／三未信安／大唐电信等近 8 家集中澄清无实质收入（规则 290），今日澄清打的是后排与中位，核心格尔／深圳华强未澄清继续晋级。<span class="color-red">按规则 224 澄清分化只作结构记录、不计入命中率；观察的是后排是否出清、缩圈是否延续</span>。</td><td class="text-left">A：低开高走收红 → 记「情绪消化」<br>B：低开低走或跌停 → 记「后排出清」<br><span style="color:#999">横盘 ◐ → 驻留，只作结构记录</span></td></tr>
+<tr><td><span class="tag tag-warning">P1-2</span></td><td class="text-left font-bold">杠杆裁判：12/5 两融（12/8 披露）是否续净偿还<br><span style="color:#999">A：融资转增且电子主力回正 → 杠杆领先；B：融资续偿还或电子续流出 → 规则 278／291 退出确认；持平 ◐</span></td><td class="text-left">12/4 融资 −146.47 亿转净偿还、电子主力 −149.11 亿续流出，规则 278 背离消失转「杠杆退出确认」。<span class="color-red">两融 T＋1 须做差衔接校验（规则 291），12/8 披露的 12/5 两融是下一判点；电子冻结维持至方向回正</span>。</td><td class="text-left">A：融资转增＋电子回正 → 记「杠杆领先」，可评估电子解冻<br>B：融资续偿还或电子续流出 → 记「杠杆退出确认」，电子维持冻结<br><span style="color:#999">持平 ◐ → 驻留，不改判定</span></td></tr>
+<tr><td><span class="tag tag-blue">P2-1</span><br><span style="color:#999">反向不计入</span></td><td class="text-left font-bold">【反向属性条目】抱团载体迁移是否升级为结构性切换<br><span style="color:#999">A：广度 ≥40%＋白酒翻绿＋科技净流入 → 切换反转；B：广度 ＜20%＋白酒续红 → 抱团延续；驻留 ◐；不设失效线、不计入命中率</span></td><td class="text-left">今日防御载体由银行迁移至白酒／食品饮料（规则 291），广度 28.6% 落中性带、科技大幅流出，P2-1 驻留。<span class="color-red">数据源独立（白酒／银行／黄金＋科技资金＋广度），与主轴零重叠（规则 234）；跟踪当期避险载体而非写死银行，广度 ≥40%＋科技回流才是真切换</span>。</td><td class="text-left">A：广度 ≥40%＋白酒翻绿＋科技净流入 → 记「切换反转」，防御缓冲层解除<br>B：广度 ＜20%＋白酒续红 → 记「抱团延续」<br><span style="color:#999">驻留 ◐ → 计数，不证伪、不续证</span></td></tr>
+</tbody>
+</table></div>
+<div class="alert-box alert-success"><span>📌</span><div><strong>明日核心剧本：修复延续与否的分水岭是「广度能否连续两日站稳 40%」，须用腰部成组与老高位新增跌停双确认。</strong>今日两条✅（资金转出／融资偿还）是<span class="color-red">单向可证伪的资金流类，仍是框架强项；两条◐（广度／家数）是总量类，方向对但幅度不够</span>——<span class="color-red">真正的信息量在广度从 28.6% 能否续升站稳 40%、腰部 2 板能否成组</span>。<br><br><strong>剧本甲（修复确认、广度站稳，条件路径）</strong>：连续两日广度 ≥40%＋腰部 2 板 ≥3 只且资金回流＋老高位零新增跌停。此时定性改「缩量修复确认」，贝塔可由 0 成评估 0.1 成试仓（不因单日广度 A 直接加仓，规则 231／287）。<span class="color-red">剧本甲里最容易犯的错是「见白酒批量新高就追消费」——白酒是机构低配回补的趋势修复、非投机主线（规则 291），连板投机品种稀少，涨速过快小票回调风险高</span>。<br><br><strong>剧本乙（修复失败、退潮反复，默认路径）</strong>：广度回落 ＜20% 或老高位新增跌停 ≥2 只或量子／算力腰部资金续流出。此时记「修复失败／退潮第 4 日」、贝塔 0 成维持、接力冻结延长。<span class="color-red">剧本乙里最危险的读法是把「情绪指标修复＋指数超跌」当作见底——缩量普跌＋双创跌破均线＋超百股跌超 9% 指向方向未定，抗量子密码集中澄清是明确的向下风险</span>。<br><br><strong>仓位纪律：</strong><span class="color-red">贝塔 0 成（空仓；重启条件为连续两日广度 ≥40%＋腰部 2 板成组资金回流双确认，且仅 0.1 成试仓）；接力 0 成维持（冻结延至 12/10）；高标 0（常山横盘消散、无新高度锚）。降档线（上证 ＜3500）远端 100 点。硬锁维持：机器人评估重启（按 232 三条件逐条、禁入不自动解除）＋通信／达链事件驱动型＋AI 应用年底前不立项＋商业航天事件除名＋传媒除名至年底＋煤炭除名＋玄学观测终止＋美容护理／猪肉／家电／贵金属属性作废（白酒为本期新载体，仅作抱团避险记录、不重立投机属性）＋华胜天成澄清证伪除名＋歌尔股份派发新增禁入＋山鹰国际与 ST 及南卫股份永久排除＋天普股份／天阳科技／ST洲际／金科系／万辰集团／北纬科技及东方系三只禁入（天普立案未结）＋嘉和美康／科蓝软件（ST科蓝）／奥精医疗／五洲特纸／德力股份立案禁入新增＋晶华微立案进展风险提示禁入＋*ST亚士／ST欢瑞／ST沐邦／泛亚微透退市与异动风险禁入＋*ST瑞茂、*ST赛为、*ST开元等面值与财务双边缘股一律禁入＋九阳股份／真视通重点监控名单禁入＋鼎智科技与江苏雷利（立案连带，观察期至 12/9）＋安邦护卫／启明星辰／新亚制程异动风险提示禁入＋康佳 B3／三联虹普／豪威集团立案问询与警示函禁入新增＋抗量子密码澄清后排（神州信息／三未信安／大唐电信／吉大正元／国芯科技／兴图新科）禁入新增。杠杆开关：规则 278／291 退出确认成立，电子维持冻结（P1-2 下一判点 12/8 披露 12/5 两融）。额度是上限，不是指令。</span></div></div>
+
+<div class="footer">
+📅 复盘日期：2026 年 12 月 7 日（周一，A 股收盘后）｜ 数据时点：行情、资金、连板与公告为当日收盘后口径（17:30—18:30 区间取得），两融为 T＋1（12/4）官方披露数据 ｜ 数据来源：上海证券交易所 · 深圳证券交易所 · 财联社 · 证券时报·数据宝 · 21 财经 · 东方财富 · 中国金融信息网 · 中新经纬 · 新浪财经 · 网易财经 · 上海证券报 · 中国证券报 · 巨潮资讯网 · 上市公司公告 · 行情与资金数据接口（neodata／westock／Wind／Choice）<br>
+📊 口径说明：①<strong>涨停家数两口径</strong>——51 只（财联社涨停复盘图剔 ST、退市股，<span class="color-red">判定侧采用</span>）／53 只（含 ST，中新经纬／东财），方向一致；②<strong>跌停家数两口径</strong>——46 只（剔 ST，财联社）／49 只（含 ST，21 财经）；③<strong>成交额</strong>——15743.19 亿（沪深两市合计，缩量 4489.41 亿，<span class="color-red">判定侧采用</span>），"接近 1.6 万亿"为媒体约数；④<strong>封板率</strong>——收盘 69%（51 封／23 炸，破板率 31.08%），午间一度 47%（49 封／13 炸），日内修复（规则 276）；⑤<strong>晋级率多口径</strong>——公布 50%（财联社），另有"3 只 3 进 4 中 2 只晋级"约 66.7%，分母字段为逐只标记不可加总（规则 292），并列不统一、按保守侧判档；⑥<strong>广度</strong>——上涨 1556／下跌 3887，广度 28.6%（另口径 1534／3555≈30.1%），较上日 8.3% 回升约 20 个百分点；⑦<strong>资金口径</strong>——全市场主力净额 −321.33 亿（证券时报），行业电子 −149.11 亿／通信 −72.21 亿（申万证券时报，<span class="color-red">判定侧采用</span>），东财板块半导体 −77.87 亿，多口径方向一致、金额并列不统一（规则 171）；⑧<strong>两融判定侧</strong>——12/7 披露融资余额 21853.17 亿（−146.47 亿）、两融合计 22230.29 亿，可与上期 21999.64 亿做差闭合（规则 291）；T＋1 口径；⑨<strong>连板梯队</strong>——财联社"连板 10 只、三连板及以上 5 只"，天数板（深圳华强 7 天 5 板、格尔 6 天 5 板、神州信息 7 天 4 板）按规则 168 不计严格高度；⑩<strong>溢价判定</strong>——昨日涨停股平均溢价 ＋1.65%（收盘回溯、高开率 59%、获利率 62%）／另含亏损样本口径 −3.14%，午间由负转正，两口径并列、按规则 266 降级链用方向读数判档。<br>
+🔍 <strong>非一手来源标注</strong>：龙虎榜席位数据为交易所公开信息经媒体整理口径；游资／营业部席位归属为自媒体口径，仅作旁证；OpenAI 与 Anthropic 后量子密码迁移时间表、摩尔线程 2 万卡交付为公告／官微口径，仅作事件催化记录；白酒「机构低配回补」为机构研报解读，不作事实判定。<br>
+⚠️ <strong>数据缺口说明</strong>：①昨日涨停股平均溢价算术加权均值缺失（仅 ＋1.65%／−3.14% 两口径，按规则 266 降级判档）；②首板晋级率合计口径缺（按规则 252 逐级记账，首板数量约 40 家为估算）；③炸板 23 只逐股明细缺；④两融 T＋1（12/7 披露 12/4）个股级完整数据缺；⑤ETF 分项净申赎数据缺；⑥龙虎榜完整前 10 名单（仅净买／净卖前三＋重点个股，图片榜单未取）；⑦北交所涨跌停分层数据缺；⑧科创 50 与沪深 300 当日收盘点位精确值缺（仅涨跌幅 −2.54%／−0.29%）；⑨量化私募仓位日频数据缺；⑩全市场主力净额总量与分行业加总存在口径差（规则 117 第二十七期部分执行）。以上缺口均在正文相应位置显式标注，未凭记忆补白。<br>
+📌 <strong>本表不构成投资建议</strong>：本文为个人复盘框架记录，所有数据来自公开渠道，可能存在口径差异、时点偏差或遗漏。文中涉及的个股、板块、仓位与操作均为框架推演示例，不构成任何投资建议或买卖依据。股市有风险，投资需谨慎。读者据此操作，风险自担。
+</div>
+</div>
+</body>
+</html>
