@@ -85,6 +85,16 @@
 - `gh-pages/sync.py` 增强 `sync_rules()`：字节级复制 RULES.md → 仓库内 `RULES.md`（每次追加进 git 历史），解析两种规则格式并生成 `rules.html`（350 张卡片、编号/关键词搜索、正倒序、锚点）。`index.html` 由 `build_index(entries, rule_count)` 重建，顶部新增「复盘框架累积规则全表」入口 banner，header meta 显示规则条数。
 - 线上已验证 200：主页 `https://rufusvisaber.github.io/fu-pan-archive/`、规则页 `/rules.html`、源文件 `/RULES.md`。提交 `33369bf`、`db0dc98` 已推送，`git status` 干净。
 - `SETUP.md` 更新为当前目录说明（62 篇复盘 + 规则页 + 规则源文件）。
+
+## 知识库全面固定化（同日追加）
+- `gh-pages/sync.py` 扩展为知识库生成器，新增 7 类产物，全部自动重建并随复盘一起进 git：
+  - `sentiment.csv` + `data.html`：情绪周期表每期只保留 6—9 行滚动窗口且列结构演化过（4/5/6/7 列），按**表头映射**合并 62 期去重得 **70 期**完整时序（9/7—12/18）；广度/成交额/闭环计分有历史缺口，页面显式标注有效数据覆盖率；内联 SVG 折线图，无外部依赖。
+  - `findings.md/html`：MEMORY.md 第五节 33 条元发现时间线，含日期区间行 `10/26—29`，规则编号链接到规则页锚点。
+  - `rules-index.json`：350 节点 / 230 条引用；`rules.html` 内 `规则 N` 自动链接化（273 处互跳）。
+  - `notes/`（57 篇日志 .md 源 + .html 可读页）、`journal.html`、`RUNLOG.md`（52 次执行记忆）、`nodes.json`（52 个资料库节点）。
+  - `PLAYBOOK.md` + `playbook.html`（版式/定式/踩坑）、`templates/tpl_head.html` 与 `tpl_tail.html` 母本。
+- 首页顶部加 6 项统一导航；`.nojekyll` 禁用 Jekyll、`.gitignore` 排除 `__pycache__`。
+- 校验：12 页 HTML 闭合 0 错误，CSV 70 行，JSON 均有效；提交 `d5e4301` 等已推送。
 </pre></div>
     <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
   </div>
