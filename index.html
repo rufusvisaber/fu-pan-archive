@@ -29,8 +29,16 @@
   }
   .meta-item span { color: #e63946; font-weight: 700; }
 
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a {
+    padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+    color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+
   .rules-banner {
-    background: #fff; margin-top: 24px; padding: 18px 20px; border-radius: 12px;
+    background: #fff; margin-top: 16px; padding: 18px 20px; border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 18px;
     text-decoration: none; color: inherit; border-left: 4px solid #e63946;
     transition: transform .15s, box-shadow .15s;
@@ -117,12 +125,20 @@
         <div class="meta-item">共 <span>62</span> 篇</div>
         <div class="meta-item">规则 <span>350</span> 条</div>
         <div class="meta-item">跨度 <span>09.14 — 12.18</span></div>
-        <div class="meta-item">更新于 <span>2026-12-20 13:15</span></div>
+        <div class="meta-item">更新于 <span>2026-12-20 13:33</span></div>
       </div>
     </div>
   </div>
 
   <div class="container">
+    <div class="nav">
+      <a href="index.html" class="on">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html">日志索引</a>
+      <a href="playbook.html">执行手册</a>
+    </div>
     <a class="rules-banner" href="rules.html">
       <div class="rb-icon">R</div>
       <div class="rb-body">

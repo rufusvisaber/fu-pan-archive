@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-09-16</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-09-16</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-09-16</span></div>
+        <div class="meta-item">源 <span>2026-09-16.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-09-16（周三）
+
+## 短线复盘（第三期，新版版式）
+- 产出：`work/duanxian-fupan-20260916.html` → 资料库《短线交易复盘框架-2026.09.16（周三）》
+- 链接：https://www.workbuddy.cn/space/d/Dmhr7WqPwl8SwndOVe5Yie
+- 版式沿用 9/11 浅色皮肤 + 七段结构，无任何改动。
+
+### 今日行情要点
+- 放量 2264 亿至 1.84 万亿（沪深京 1.8525 万亿），结束连续缩量，站回 1.7 万亿上方。
+- 涨停 91（财联社口径 89）/ 跌停 4，上涨 4170 家占比 74%，封板率 89%，晋级率 42.85%。
+- 科创 50 +4.14% 全场最强；半导体 +4.82%、净流入 136.51 亿居首。
+- 连板梯队：闽东电力 6 板 / 澳弘电子 4 板 / 博汇科技 3 板；连板股 12 只，首板 77 只（84%）。
+
+### 昨日清单验证结果
+- ✅ 量能站回 1.7 万亿；✅ 跌停收敛至 4 只；✅ 半导体连续第 2 日净流入（44.61 亿 → 136.51 亿）。
+- ❌ 中新赛克 5 板（今日跌停）；❌ 风电走出连板龙头（净流出 6.75 亿）。
+- ◐ PCB 涨价链（澳弘 4 板达成，但主线被半导体抢走）；◐ 美联储议息（靴子未落地）。
+- 铁律「反推身位/高位妖股不接」连续第二日满分：桂林旅游、国芳集团 2 连跌停。
+
+### 本期新增框架规则（已写入页面，后续迭代沿用）
+1. **回封 ≠ 承接**：一字板首次打开后的回封，不许当日下结论，必须等次日开盘半小时验证；回封次日直接跌停 = 出货不是承接。（中新赛克案例，昨日误判为「承接质量好」）
+2. **辟谣三问法加第⑤问**：市场现在究竟在用哪个理由买它？——闽东电力澄清「无算电协同业务」后仍封 6 板，因叙事已切换为福建本地股；旧澄清作废，但风险转为「新叙事证伪时跌幅更急」。
+3. **「概念占比澄清」一票否决**：宏盛股份公告液冷收入占比不足 4%，而它恰在液冷概念里 → 澄清的正是市场买它的唯一理由。
+4. **资金属性决定打法**：机构主导（两融差额低于 20 日均值、连板高度低、首板占比高）用低吸持有；游资主导才用打板接力。
+5. **同一产业链上资金永远往更上游走**：跟涨跟最上游，不执着老龙头（PCB 高度从超声切至澳弘，且被更上游的半导体材料抢过主线）。
+
+### 落地链路复盘（可复用）
+- 数据：`agentic_search` 一次取全（指数/涨跌停/连板梯队/资金流/龙虎榜/消息面）。
+- 模板：直接读上一期本地 HTML 全文作基底重填，比从框架模板重画省事且版式零漂移。
+- 自检三步：①英文词组扫描（防生成时混入无意义英文串）②HTMLParser 标签闭合 ③图片外链 grep。本次三项全过。
+- 导入：`page/import_html.py --token-stdin`，token 需重新取（1800 秒过期）。
+
+## 定时任务（2026-09-17 建立）
+- 自动化 **「A股每交易日短线复盘」**，id `eb4cbfbb-92f9-4c69-bc57-e56030cdb0a2`，状态 ACTIVE。
+- 调度：**每工作日 17:30**（`FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=17;BYMINUTE=30`），工作目录 `C:\Users\LY\WorkBuddy\2026-09-14-19-55-09`。原定 16:30，2026-09-17 用户要求改为 17:30，目的是等龙虎榜与北向资金盘后完整披露。
+- prompt 六步：①查是否交易日，休市即跳过且不产出 ②agentic_search 取全量数据 ③读上一期本地 HTML 做闭环打勾 ④版式零漂移重填 ⑤英文串/标签闭合/图片外链三步自检 ⑥重新取 op token 后导入资料库 + present_files + 写记忆。
+- 休市策略为用户选定的「自动跳过」，不做顺延补记。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

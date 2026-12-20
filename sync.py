@@ -9,7 +9,9 @@
 规则全表以 ../.workbuddy/memory/RULES.md 为唯一权威源：
 每次运行复制为本站 RULES.md（进 git 历史），并生成 rules.html 供首页访问。
 """
+import csv
 import html
+import json
 import os
 import re
 import sys
@@ -19,16 +21,36 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORK = HERE.parent / "work"
+ROOT = HERE.parent
+WORK = ROOT / "work"
+MEM = ROOT / ".workbuddy" / "memory"
 POSTS = HERE / "posts"
+NOTES = HERE / "notes"
+TEMPLATES = HERE / "templates"
 INDEX = HERE / "index.html"
-RULES_SRC = HERE.parent / ".workbuddy" / "memory" / "RULES.md"
+MEMORY_SRC = MEM / "MEMORY.md"
+AUTO_LOG = MEM / "automations" / "eb4cbfbb-92f9-4c69-bc57-e56030cdb0a2" / "memory.md"
+RULES_SRC = MEM / "RULES.md"
 RULES_DST = HERE / "RULES.md"
 RULES_PAGE = HERE / "rules.html"
+SENTIMENT_CSV = HERE / "sentiment.csv"
+DATA_PAGE = HERE / "data.html"
+FINDINGS_MD = HERE / "findings.md"
+FINDINGS_PAGE = HERE / "findings.html"
+RULES_INDEX = HERE / "rules-index.json"
+RUNLOG = HERE / "RUNLOG.md"
+NODES_JSON = HERE / "nodes.json"
+JOURNAL_PAGE = HERE / "journal.html"
+PLAYBOOK_MD = HERE / "PLAYBOOK.md"
+PLAYBOOK_PAGE = HERE / "playbook.html"
 PATTERN = re.compile(r"^duanxian-fupan-(\d{8})\.html$")
+NOTE_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})\.md$")
 RULE_LINE = re.compile(r"^(?:(\d+)\.\s+)?\*\*(.+?)\*\*(.*)$")
 RULE_NUM = re.compile(r"^(\d+)（")
 RULE_DATE = re.compile(r"（(\d{1,2}/\d{1,2})")
+REF_PATTERN = re.compile(r"规则\s*(\d+)|被\s*(\d+)\s*(?:修正|细化|限定|推翻|推广)|细化\s*(\d+)")
+CLOSURE = re.compile(r"闭环\s*(\d+)✅\s*[／/]\s*(\d+)◐(?:\s*[／/]\s*(\d+)❌)?")
+SPACE_URL = re.compile(r"https://www\.workbuddy\.cn/space/d/([A-Za-z0-9]+)")
 WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
 
 PUSH = "--no-push" not in sys.argv
@@ -62,6 +84,11 @@ def copy_posts():
 
 def build_index(entries, rule_count=0):
     """entries: list of (date_str, path)；rule_count 用于首页规则入口的条数展示"""
+    nav = []
+    for href, label in NAV_ITEMS:
+        on = ' class="on"' if href == "index.html" else ""
+        nav.append(f'<a href="{href}"{on}>{label}</a>')
+    nav_html = "\n      ".join(nav)
     items = []
     for date_str, path in entries:
         try:
@@ -149,8 +176,16 @@ def build_index(entries, rule_count=0):
   }}
   .meta-item span {{ color: #e63946; font-weight: 700; }}
 
+  .nav {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }}
+  .nav a {{
+    padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+    color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none;
+  }}
+  .nav a:hover {{ border-color: #e63946; color: #e63946; }}
+  .nav a.on {{ background: #e63946; color: #fff; border-color: #e63946; }}
+
   .rules-banner {{
-    background: #fff; margin-top: 24px; padding: 18px 20px; border-radius: 12px;
+    background: #fff; margin-top: 16px; padding: 18px 20px; border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 18px;
     text-decoration: none; color: inherit; border-left: 4px solid #e63946;
     transition: transform .15s, box-shadow .15s;
@@ -243,6 +278,9 @@ def build_index(entries, rule_count=0):
   </div>
 
   <div class="container">
+    <div class="nav">
+      {nav_html}
+    </div>
     <a class="rules-banner" href="rules.html">
       <div class="rb-icon">R</div>
       <div class="rb-body">
@@ -340,9 +378,15 @@ def parse_rules(text):
     return rules
 
 
-def fmt(s):
+def fmt(s, nums=None):
     s = html.escape(s or "")
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    if nums:
+        def link(m):
+            n = int(m.group(1))
+            return f'<a href="#r{n}">规则 {n}</a>' if n in nums else m.group(0)
+        s = re.sub(r"规则\s*(\d+)", link, s)
+    return s
 
 
 RULES_PAGE_TPL = r'''<!DOCTYPE html>
@@ -482,10 +526,11 @@ def sync_rules():
         shutil.copy2(RULES_SRC, RULES_DST)
 
     rules = parse_rules(text)
+    nums = build_rules_index(rules)
     cards = []
     for r in rules:
-        title = fmt(r["title"])
-        body = fmt(r["body"]) or '<span style="color:#a0aec0">（见规则名）</span>'
+        title = fmt(r["title"], nums)
+        body = fmt(r["body"], nums) or '<span style="color:#a0aec0">（见规则名）</span>'
         date = html.escape(r["date"])
         cards.append(f'''      <div class="rule" id="r{r['num']}">
         <div class="rule-num">{r['num']}</div>
@@ -507,6 +552,530 @@ def sync_rules():
     return len(rules)
 
 
+PAGE_TPL = r'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>__HEADING__</h1>
+      <div class="subtitle">__SUBTITLE__</div>
+      <div class="meta">__META__</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav">__NAV__</div>
+__BODY__
+    <div class="footer">__FOOTER__</div>
+  </div>
+__SCRIPT__
+</body>
+</html>
+'''
+
+NAV_ITEMS = [
+    ("index.html", "复盘归档"),
+    ("rules.html", "规则全表"),
+    ("data.html", "时序数据"),
+    ("findings.html", "元发现"),
+    ("journal.html", "日志索引"),
+    ("playbook.html", "执行手册"),
+]
+
+FOOTER_TEXT = "短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议"
+
+
+def render_page(title, heading, subtitle, meta, body, current, script="", footer=FOOTER_TEXT):
+    nav_list = []
+    for href, label in NAV_ITEMS:
+        on = ' class="on"' if href == current else ""
+        nav_list.append(f'<a href="{href}"{on}>{label}</a>')
+    nav = "\n      ".join(nav_list)
+    meta_html = "\n        ".join(f'<div class="meta-item">{k} <span>{v}</span></div>' for k, v in meta)
+    out = (PAGE_TPL.replace("__TITLE__", title)
+           .replace("__HEADING__", heading)
+           .replace("__SUBTITLE__", subtitle)
+           .replace("__META__", meta_html)
+           .replace("__NAV__", nav)
+           .replace("__BODY__", body)
+           .replace("__FOOTER__", footer)
+           .replace("__SCRIPT__", script))
+    return out
+
+
+def line_chart(labels, series, height=210):
+    """series: list of (name, color, values)；生成无外部依赖的内联 SVG 折线图"""
+    w, pad_l, pad_r, pad_t, pad_b = 920, 52, 14, 18, 34
+    h = height
+    vals = [v for _, _, vs in series for v in vs if v is not None]
+    if not vals:
+        return ""
+    lo, hi = min(vals), max(vals)
+    if hi == lo:
+        hi = lo + 1
+    span = hi - lo
+    lo -= span * 0.08
+    hi += span * 0.08
+    def xy(i, v):
+        x = pad_l + (w - pad_l - pad_r) * (i / max(1, len(labels) - 1))
+        y = pad_t + (h - pad_t - pad_b) * (1 - (v - lo) / (hi - lo))
+        return x, y
+    parts = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4
+        y = pad_t + (h - pad_t - pad_b) * (1 - k / 4)
+        parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w-pad_r}" y2="{y:.1f}" stroke="#eef0f3" stroke-width="1"/>')
+        parts.append(f'<text x="{pad_l-8}" y="{y+4:.1f}" text-anchor="end" font-size="11" fill="#a0aec0">{v:.1f}</text>')
+    for name, color, vs in series:
+        pts = " ".join(f"{xy(i,v)[0]:.1f},{xy(i,v)[1]:.1f}" for i, v in enumerate(vs) if v is not None)
+        parts.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.2" stroke-linejoin="round"/>')
+        for i, v in enumerate(vs):
+            if v is not None and len(vs) <= 40:
+                x, y = xy(i, v)
+                parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{color}"/>')
+    if labels:
+        parts.append(f'<text x="{pad_l}" y="{h-8}" font-size="11" fill="#a0aec0">{html.escape(str(labels[0]))}</text>')
+        parts.append(f'<text x="{w-pad_r}" y="{h-8}" text-anchor="end" font-size="11" fill="#a0aec0">{html.escape(str(labels[-1]))}</text>')
+    svg = f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="趋势图">' + "".join(parts) + "</svg>"
+    legend = " · ".join(f'<span style="color:{c}">━</span> {html.escape(n)}' for n, c, _ in series)
+    return f'<div class="chart">{svg}<div class="legend">{legend}</div></div>'
+
+
+def clean_cell(c):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+
+
+def first_num(s):
+    x = re.search(r"[\d.]+", s or "")
+    return float(x.group()) if x else None
+
+
+def to_trillion(s):
+    v = first_num(s)
+    if v is None:
+        return None
+    if "万亿" in (s or ""):
+        return v
+    if "亿" in (s or ""):
+        return round(v / 10000, 4)
+    return v
+
+
+def table_rows(table_html):
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S):
+        out.append([clean_cell(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)])
+    return out
+
+
+def map_header(header):
+    """表头随时间演化（4/5/6/7 列），按列名映射而不是写死列序"""
+    idx = {}
+    for i, h in enumerate(header):
+        h = h.strip()
+        if "日期" in h:
+            idx["date"] = i
+        elif "涨停／跌停" in h or "涨停/跌停" in h:
+            idx["pair"] = i
+        elif h.startswith("涨停"):
+            idx["zt"] = i
+        elif h.startswith("跌停"):
+            idx["dt"] = i
+        elif "最高板" in h or "高度" in h or "最高" in h:
+            idx["height"] = i
+        elif "广度" in h or "上涨占比" in h:
+            idx["breadth"] = i
+        elif "成交" in h or "量能" in h:
+            idx["amount"] = i
+        elif "关键读数" in h or "备注" in h or "读数" in h:
+            idx["note"] = i
+        elif "定性" in h or "特征" in h or "周期" in h:
+            idx.setdefault("label", i)
+    return idx
+
+
+def cell(cells, idx, key):
+    i = idx.get(key)
+    return cells[i] if i is not None and i < len(cells) else ""
+
+
+def extract_sentiment():
+    """情绪周期表每期只保留滚动窗口且列结构有演化，需合并全部期次并按表头对齐去重"""
+    merged = {}
+    for p in sorted(WORK.glob("duanxian-fupan-*.html")):
+        m = PATTERN.match(p.name)
+        if not m:
+            continue
+        fdate = datetime.strptime(m.group(1), "%Y%m%d")
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        tm = re.search(r"④ 情绪周期定位.*?<table[^>]*>(.*?)</table>", text, re.S)
+        if not tm:
+            continue
+        rows = table_rows(tm.group(1))
+        if not rows:
+            continue
+        idx = map_header(rows[0])
+        if "date" not in idx:
+            continue
+        for cells in rows[1:]:
+            dm = re.match(r"^(\d{1,2})/(\d{1,2})", cell(cells, idx, "date"))
+            if not dm:
+                continue
+            mm, dd = int(dm.group(1)), int(dm.group(2))
+            year = fdate.year - (1 if mm > fdate.month else 0)
+            try:
+                date = f"{year}-{mm:02d}-{dd:02d}"
+                dt_obj = datetime.strptime(date, "%Y-%m-%d")
+            except ValueError:
+                continue
+            pair = re.match(r"(\d+)\s*[／/]\s*(\d+)", cell(cells, idx, "pair"))
+            zt = pair.group(1) if pair else cell(cells, idx, "zt")
+            dt = pair.group(2) if pair else cell(cells, idx, "dt")
+            note = cell(cells, idx, "note")
+            cm = CLOSURE.search(note)
+            zt_num, dt_num = first_num(zt), first_num(dt)
+            merged[date] = {
+                "date": date,
+                "weekday": WEEKDAYS[dt_obj.weekday()],
+                "label": cell(cells, idx, "label"),
+                "zt": int(zt_num) if zt_num is not None else "",
+                "dt": int(dt_num) if dt_num is not None else "",
+                "height": first_num(cell(cells, idx, "height")),
+                "breadth": first_num(cell(cells, idx, "breadth")),
+                "amount": to_trillion(cell(cells, idx, "amount")),
+                "note": note,
+                "ok": int(cm.group(1)) if cm else "",
+                "partial": int(cm.group(2)) if cm else "",
+                "miss": int(cm.group(3)) if cm and cm.group(3) else "",
+                "source": p.name,
+            }
+    return [merged[k] for k in sorted(merged)]
+
+
+def build_sentiment():
+    rows = extract_sentiment()
+    if not rows:
+        print("[sync] 警告：未抽到情绪周期数据")
+        return 0
+    fields = ["date", "weekday", "label", "zt", "dt", "height", "breadth", "amount",
+              "ok", "partial", "miss", "note", "source"]
+    with SENTIMENT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+    labels = [r["date"][5:] for r in rows]
+    breadth = [r["breadth"] for r in rows]
+    amount = [r["amount"] for r in rows]
+    zt = [float(r["zt"]) if r["zt"] else None for r in rows]
+    dt = [float(r["dt"]) if r["dt"] else None for r in rows]
+    hit = []
+    for r in rows:
+        tot = sum(x for x in (r["ok"], r["partial"], r["miss"]) if isinstance(x, int))
+        hit.append(round(100 * r["ok"] / tot, 1) if tot and isinstance(r["ok"], int) else None)
+    valid_hit = [v for v in hit if v is not None]
+
+    def chart_card(title, series, count):
+        return (f'<div class="card"><h2>{title}</h2>'
+                f'<div class="legend">有效数据 {count} / {len(rows)} 期 · 缺口来自早期表格列结构尚未引入该字段</div>'
+                + line_chart(labels, series) + '</div>')
+
+    body = []
+    body.append(chart_card("市场广度（上涨占比 %）", [("广度", "#e63946", breadth)],
+                           sum(1 for v in breadth if v is not None)))
+    body.append(chart_card("涨停 / 跌停家数", [("涨停", "#e63946", zt), ("跌停", "#2ecc71", dt)],
+                           sum(1 for v in zt if v is not None)))
+    body.append(chart_card("两市成交额（万亿）", [("成交额", "#185fa5", amount)],
+                           sum(1 for v in amount if v is not None)))
+    if valid_hit:
+        body.append(chart_card("闭环清单命中率（✅ / 计分条目，%）", [("命中率", "#ba7517", hit)],
+                               len(valid_hit)))
+    trs = []
+    for r in reversed(rows):
+        trs.append("<tr>" + "".join(
+            f"<td>{html.escape(str(r[k]) if r[k] is not None else '')}</td>"
+            for k in ("date", "label", "zt", "dt", "breadth", "amount", "ok", "partial")) + "</tr>")
+    body.append('<div class="card"><h2>全量时序表（' + str(len(rows)) + ' 期）</h2>'
+                '<div style="overflow-x:auto"><table><thead><tr>'
+                '<th>日期</th><th>定性</th><th>涨停</th><th>跌停</th><th>广度%</th><th>成交</th><th>✅</th><th>◐</th>'
+                '</tr></thead><tbody>' + "".join(trs) + '</tbody></table></div></div>')
+    page = render_page(
+        title="情绪周期时序库 · 短线交易复盘",
+        heading="情绪周期时序库",
+        subtitle="由 62 期复盘第 ④ 节滚动表格合并去重而成，每次同步自动重建",
+        meta=[("共", f"{len(rows)} 期"), ("跨度", f"{rows[0]['date']} — {rows[-1]['date']}"),
+              ("最新广度", f"{rows[-1]['breadth']}%"), ("更新于", datetime.now().strftime("%Y-%m-%d %H:%M"))],
+        body="\n    ".join(body), current="data.html",
+        footer="数据源：sentiment.csv · 由 gh-pages/sync.py 自动重建 · 不构成任何投资建议")
+    DATA_PAGE.write_text(page, encoding="utf-8")
+    print(f"[sync] 时序库：{len(rows)} 期 -> {SENTIMENT_CSV} / {DATA_PAGE}")
+    return len(rows)
+
+
+def build_rules_index(rules):
+    """从规则正文抽「规则 N」「被 N 修正」「细化 N」等互引，生成可检索的引用网络"""
+    nums = {r["num"] for r in rules}
+    refs = {}
+    for r in rules:
+        found = set()
+        for m in REF_PATTERN.finditer(r["title"] + " " + r["body"]):
+            n = next((int(g) for g in m.groups() if g), None)
+            if n and n in nums and n != r["num"]:
+                found.add(n)
+        refs[r["num"]] = sorted(found)
+    ref_by = {n: [] for n in nums}
+    for n, rs in refs.items():
+        for t in rs:
+            ref_by[t].append(n)
+    data = {
+        "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "total": len(rules),
+        "source": ".workbuddy/memory/RULES.md",
+        "rules": [{"num": r["num"], "date": r["date"], "title": r["title"],
+                   "refs": refs[r["num"]], "ref_by": sorted(ref_by[r["num"]])}
+                  for r in sorted(rules, key=lambda x: x["num"])],
+    }
+    RULES_INDEX.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[sync] 引用网络：{len(rules)} 节点 / {sum(len(v) for v in refs.values())} 条引用 -> {RULES_INDEX.name}")
+    return nums
+
+
+def build_findings():
+    """MEMORY.md 第五节「元发现」→ 独立时间线文件与可检索页面"""
+    if not MEMORY_SRC.exists():
+        return 0
+    text = MEMORY_SRC.read_text(encoding="utf-8")
+    sec = re.search(r"^## 五、元发现.*?$", text, re.M)
+    block = text[sec.end():] if sec else ""
+    nums = {r["num"] for r in parse_rules(RULES_DST.read_text(encoding="utf-8"))} if RULES_DST.exists() else set()
+    entries = []
+    for line in block.splitlines():
+        m = re.match(r"^- ([\d/—\-]+)：(.+)$", line.strip())
+        if not m:
+            continue
+        raw, body = m.group(1), m.group(2).strip()
+        dm = re.match(r"(\d{1,2})/(\d{1,2})", raw)
+        if not dm:
+            continue
+        mm, dd = int(dm.group(1)), int(dm.group(2))
+        date = f"2026-{mm:02d}-{dd:02d}"
+        display = date if raw == f"{mm}/{dd}" else f"{date}（{raw}）"
+        entries.append({"date": date, "display": display, "text": body})
+    entries.sort(key=lambda x: x["date"])
+    if not entries:
+        return 0
+
+    md = ["# 元发现时间线（跨期 · 每行一句结论）", "",
+          f"> 源：`.workbuddy/memory/MEMORY.md` 第五节；共 {len(entries)} 条，由 sync.py 自动重建并同步到 git。", ""]
+    for e in entries:
+        md += [f"## {e['display']}", "", f"- {e['text']}", ""]
+    FINDINGS_MD.write_text("\n".join(md), encoding="utf-8")
+
+    def link_nums(s):
+        def rep(m):
+            n = int(m.group(1))
+            return f'<a href="rules.html#r{n}">（{n}）</a>' if n in nums else m.group(0)
+        return re.sub(r"（(\d{1,3})）", rep, html.escape(s))
+    items = []
+    for e in entries:
+        items.append(f'<div class="item"><div class="item-date">{e["display"]}</div>'
+                     f'<div class="item-text">{link_nums(e["text"])}</div></div>')
+    body = ('<div class="toolbar"><input class="search" id="q" type="text" '
+            'placeholder="搜索结论或规则编号…"></div>'
+            '<div class="items" id="items">' + "\n      ".join(items) + '</div>'
+            '<div class="card" id="empty" style="display:none">没有匹配的元发现</div>')
+    script = '''<script>
+(function(){ var q=document.getElementById('q'), items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(), n=0;
+    items.forEach(function(c){ var ok=!v||c.textContent.toLowerCase().indexOf(v)!==-1;
+      c.style.display=ok?'':'none'; if(ok)n++; });
+    document.getElementById('empty').style.display=n?'none':'block'; }); })();
+</script>'''
+    page = render_page(
+        title="元发现时间线 · 短线交易复盘",
+        heading="元发现时间线",
+        subtitle="跨期结论：框架为什么演化，是规则全表的解释层",
+        meta=[("共", f"{len(entries)} 条"), ("跨度", f"{entries[0]['date']} — {entries[-1]['date']}"),
+              ("源", "MEMORY.md 五")],
+        body=body, current="findings.html", script=script)
+    FINDINGS_PAGE.write_text(page, encoding="utf-8")
+    print(f"[sync] 元发现：{len(entries)} 条 -> {FINDINGS_MD.name} / {FINDINGS_PAGE.name}")
+    return len(entries)
+
+
+def readable_md(title, heading, subtitle, meta, text, current):
+    body = '<div class="card"><pre>' + html.escape(text) + '</pre></div>'
+    return render_page(title, heading, subtitle, meta, body, current)
+
+
+def archive_notes():
+    """57 篇当日日志全文进 git，并生成可读页与时间线索引"""
+    NOTES.mkdir(parents=True, exist_ok=True)
+    files = []
+    for src in sorted(MEM.glob("????-??-??.md")):
+        m = NOTE_PATTERN.match(src.name)
+        if not m:
+            continue
+        date = m.group(1)
+        dst_md = NOTES / src.name
+        if not dst_md.exists() or dst_md.read_bytes() != src.read_bytes():
+            shutil.copy2(src, dst_md)
+        text = src.read_text(encoding="utf-8")
+        page = readable_md(
+            title=f"复盘日志 {date}", heading=f"复盘日志 · {date}",
+            subtitle="当日行情要点、闭环验证、新增规则与数据缺口",
+            meta=[("日期", date), ("源", src.name)],
+            text=text, current="journal.html")
+        (NOTES / f"{date}.html").write_text(page, encoding="utf-8")
+        files.append(date)
+    files.sort(reverse=True)
+    items = []
+    for d in files:
+        items.append(f'<div class="item"><div class="item-date">{d}</div>'
+                     f'<div class="item-text"><a href="notes/{d}.html">查看当日日志</a> · '
+                     f'<a href="notes/{d}.md">Markdown 源</a></div></div>')
+    body = ('<div class="toolbar"><input class="search" id="q" type="text" placeholder="搜索日期…"></div>'
+            '<div class="items" id="items">' + "\n      ".join(items) + '</div>')
+    script = '''<script>
+(function(){ var q=document.getElementById('q'), items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  q.addEventListener('input',function(){ var v=q.value.trim();
+    items.forEach(function(c){ c.style.display=!v||c.textContent.indexOf(v)!==-1?'':'none'; }); }); })();
+</script>'''
+    page = render_page(
+        title="复盘日志索引 · 短线交易复盘",
+        heading="复盘日志索引",
+        subtitle="每日日志全文归档，含行情要点、闭环计分、新增规则与数据缺口",
+        meta=[("共", f"{len(files)} 篇"), ("跨度", f"{files[-1] if files else '-'} — {files[0] if files else '-'}")],
+        body=body, current="journal.html", script=script)
+    JOURNAL_PAGE.write_text(page, encoding="utf-8")
+    print(f"[sync] 日志归档：{len(files)} 篇 -> notes/ + {JOURNAL_PAGE.name}")
+    return len(files)
+
+
+def build_runlog():
+    """52 次自动化执行记忆全文入库，供运维追溯"""
+    if not AUTO_LOG.exists():
+        return 0
+    text = AUTO_LOG.read_text(encoding="utf-8")
+    head = ("# 自动化执行记忆（RUNLOG）\n\n"
+            "> 源：`.workbuddy/memory/automations/eb4cbfbb-.../memory.md`；"
+            "记录每次运行的数据甄别、自检、导入节点与新增规则编号。由 sync.py 自动重建。\n\n---\n\n")
+    content = head + text.removeprefix("# 自动化执行记忆：每日 A 股收盘短线复盘\n").lstrip("\n")
+    RUNLOG.write_text(content, encoding="utf-8")
+    n = len(re.findall(r"^## 20\d\d-", text, re.M))
+    print(f"[sync] 执行记忆：{n} 次运行 -> {RUNLOG.name}")
+    return n
+
+
+def build_nodes():
+    """资料库协作态节点 URL 与日期的映射"""
+    if not AUTO_LOG.exists():
+        return 0
+    text = AUTO_LOG.read_text(encoding="utf-8")
+    parts = re.split(r"^## (20\d\d-\d\d-\d\d).*$", text, flags=re.M)
+    seen = set()
+    nodes = []
+    for i in range(1, len(parts), 2):
+        date, block = parts[i], parts[i + 1]
+        for m in SPACE_URL.finditer(block):
+            nid = m.group(1)
+            if (date, nid) in seen:
+                continue
+            seen.add((date, nid))
+            nodes.append({"date": date, "node_id": nid, "url": m.group(0)})
+    nodes.sort(key=lambda x: x["date"])
+    data = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "total": len(nodes), "source": "自动化执行记忆中的资料库导入记录", "nodes": nodes}
+    NODES_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[sync] 资料库节点：{len(nodes)} 个 -> {NODES_JSON.name}")
+    return len(nodes)
+
+
+def build_playbook():
+    """版式铁律 / 执行定式 / 踩坑清单固化成手册，版式母本一并入库"""
+    if not MEMORY_SRC.exists():
+        return False
+    text = MEMORY_SRC.read_text(encoding="utf-8")
+    cut = re.search(r"^## 四、", text, re.M)
+    core = text[:cut.start()].rstrip() if cut else text
+    content = ("# 复盘执行手册（PLAYBOOK）\n\n"
+               "> 源：`.workbuddy/memory/MEMORY.md` 第一至三节；由 sync.py 自动重建并同步到 git。\n"
+               "> 规则正文不在此处，规则全表见 `RULES.md`。\n\n---\n\n" + core + "\n")
+    PLAYBOOK_MD.write_text(content, encoding="utf-8")
+    page = readable_md(
+        title="复盘执行手册 · 短线交易复盘",
+        heading="复盘执行手册",
+        subtitle="版式铁律、执行定式、已踩过的坑与定时任务配置",
+        meta=[("源", "MEMORY.md 一~三节"), ("更新于", datetime.now().strftime("%Y-%m-%d"))],
+        text=core, current="playbook.html")
+    PLAYBOOK_PAGE.write_text(page, encoding="utf-8")
+
+    TEMPLATES.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for name in ("tpl_head.html", "tpl_tail.html"):
+        src = WORK / name
+        if src.exists():
+            dst = TEMPLATES / name
+            if not dst.exists() or dst.read_bytes() != src.read_bytes():
+                shutil.copy2(src, dst)
+            copied += 1
+    print(f"[sync] 执行手册 + {copied} 份版式母本 -> {PLAYBOOK_MD.name} / templates/")
+    return True
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=HERE, check=True,
                           capture_output=True, text=True).stdout.strip()
@@ -514,10 +1083,22 @@ def git(*args):
 
 def main():
     POSTS.mkdir(parents=True, exist_ok=True)
+    (HERE / ".nojekyll").touch(exist_ok=True)
+    gi = HERE / ".gitignore"
+    if not gi.exists() or "__pycache__" not in gi.read_text(encoding="utf-8"):
+        gi.write_text("__pycache__/\n*.pyc\n", encoding="utf-8")
     entries = copy_posts()
     rule_count = sync_rules()
+    sentiment_count = build_sentiment()
+    finding_count = build_findings()
+    note_count = archive_notes()
+    run_count = build_runlog()
+    node_count = build_nodes()
+    build_playbook()
     build_index(entries, rule_count)
-    print(f"[sync] 站点已更新：{len(entries)} 篇复盘 / {rule_count} 条规则 -> {INDEX}")
+    print(f"[sync] 站点已更新：{len(entries)} 篇复盘 / {rule_count} 条规则 / "
+          f"{sentiment_count} 期时序 / {finding_count} 条元发现 / {note_count} 篇日志 / "
+          f"{run_count} 次运行 / {node_count} 个节点 -> {INDEX}")
 
     if not PUSH:
         print("[sync] --no-push，跳过 git 操作")

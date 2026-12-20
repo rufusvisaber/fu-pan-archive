@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-10-14</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-10-14</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-10-14</span></div>
+        <div class="meta-item">源 <span>2026-10-14.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-10-14（周三）短线复盘
+
+## 行情要点
+- 交易日确认：是（neodata 统一交易日历，上交所「开市」）。
+- 指数：上证 3767.23 / −0.88%（失守 3800）；深成 12110.59 / −1.97%；创业板 2866.76 / −3.10%；科创50 1380.26 / −3.29%；沪深300 4217.68 / −1.36%；北证50 −0.66%。
+- 成交：两市 1.4144 万亿，缩量 2615.26 亿（节后新低）。全市场主力净流出约 409 亿（财联社口径）。
+- 广度：上涨 979（17%）/ 下跌 4496 / 平 99；涨停 39（财联社 36、盘中 60）；跌停 11—13；封板率 60%、炸板 24 只、炸板率 40%。
+- 连板：连板股 15 只、首板约 21 只；最高板由 3 板回升至 4 板（慈文传媒、新经典、百洋股份 4 板，掌阅 7 天 4 板，德才 6 天 4 板）；新华文轩 13 天 9 板；晋级率 19.4%（另口径 40%）。昨日涨停 72 只今日仅 37.5% 上涨、均收益 +0.04%。
+- 涨停／上涨 ＝ 3.98%（昨 2.41%），分子分母同时收缩。
+- 资金（申万）：传媒 +24.76 亿第一、公用 +11.11、石油石化 +11.05、军工 +3.88、电子 +3.31、煤炭 +3.29；流出电力设备 −21.16、通信 −16.67、建材 −10.06、汽车 −9.02、有色 −6.99、银行 −6.26。财联社口径电子 −51.85 亿（与申万差 55 亿）。
+- 个股：郑州煤电 +3.86 亿两市第一；新易盛 −6~7 亿、中际旭创 −4.98 亿（另口径 −13.5 亿）、天孚 −4.26 亿、宁德 −4.22 亿。
+- 两融（T−1 10/13）：25458.45 亿，减 91.70 亿，三连降合计 283.14 亿；电子融资 −126.12 亿，传媒／石油石化逆势增。
+- 风险：信宇人立案（−16.4% 跌幅第一）、*ST纳川、*ST卓然可能强制退市、祥源文旅／交建股份实控人立案、信邦制药罚金 2300 万；龙版传媒、澳弘电子仅发风险提示（未停牌）。
+- 定性：广度塌陷 · 存量避险型收缩。
+
+## 昨日（10/13）清单验证：8 条 = 3 ✅ / 2 ◐ / 3 ❌
+- ❌ P0 通信／电子第二日续流入 → 通信 +73 亿转 −16.67 亿；电子口径打架但权重股全线流出。（规则 25 再次生效）
+- ❌ P0 连板晋级率回 40% → 19.4%，炸板率升至 40%。
+- ✅ P0 断层日高度重建 → 3 板梯队集体晋级 4 板，最高板 3→4。
+- ◐ P1 新华传媒停牌后续 → 仍停牌、无第二家停牌；但两家高标只发风险提示。
+- ❌ P1 传媒资金继续衰减 → 反向！9.74 亿 → 24.76 亿（+154%）重回第一（新催化）。
+- ✅ P1 银行跑赢沪深300 → −0.12% vs −1.36%，跑赢 1.24pct；但主力仍 −6.26 亿。
+- ✅ P2 两融三连降 → 成立（合计 −283.14 亿）。
+- ◐ P2 冰雪／染料第二日 → 梯队成立（醋化 3 板、亚邦 7 天 4 板、冰山冷热／龙江交通 2 板），但冰雪板块 −0.68%、主力 −3.75 亿。
+
+## 本期新增框架规则（64—71，已同步 MEMORY.md）
+- 64 降温手段分两级：停牌核查＝终点（规则57），风险提示＝减速带（龙版深 V −3.32%、澳弘仍 2 板）。
+- 65 资金金额衰减降级（规则51）须叠加「有无新增催化」；有则不降档。
+- 66 板块资金方向优先于个股梯队，推广到所有支线（规则61 的推广）。
+- 67 修正 10/13 元发现：无新催化的延续性判据才系统性偏乐观。
+- 68 红利「资金流出 + 相对收益跑赢」＝被动抗跌，留底仓不加仓。
+- 69 极值反转次日验证改用板块内前三大权重个股资金，不看行业汇总。
+- 70 涨停／上涨比重上升分分子扩张（抱团）与分母收缩（衰退），后者应整体降仓。
+- 71 缩量日不适用规则33 的进攻／分歧二分，一律按降温日；成交额环比 −10% 且上涨占比 ＜25% → 不做接力、仓位 ≤1 成。
+
+## 产出
+- 本地 `work/duanxian-fupan-20261014.html`（57.5 KB）；资料库节点 `wVLkvMNLiEPgHP5QDDtuQy`；链接 https://www.workbuddy.cn/space/d/wVLkvMNLiEPgHP5QDDtuQy
+- 三步自检：英文串 PASS / 标签闭合 PASS（0 error、7 段 + 6 sub-title 齐全）/ img 外链 PASS（0 个）。
+- 本轮唯一问题：`tpl_head.html` 本次切出来只到 `&lt;body&gt;`，`&lt;div class=&quot;container&quot;&gt;` 不在 head 里，需在 p1 开头补写（与 10/13 记忆相反，切完模板必须核对 head 末尾）。
+- MEMORY.md 已按系统要求做整合压缩（21.4 KB → 精简版），并补入规则 64—71。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

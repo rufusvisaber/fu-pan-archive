@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-10-22</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-10-22</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-10-22</span></div>
+        <div class="meta-item">源 <span>2026-10-22.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-10-22（周四）A 股短线复盘
+
+## 行情要点
+- 交易日确认：是。上证 3658.03（−1.48%，失守 3700，创 2025/8 以来新低）、深成指 11357.32（−2.96%）、创业板指 2576.90（−4.37%，失守 2600，较 6 月高点回撤 ＞40%）、科创50 1305.87（−2.78%）、科创综指 1549.49（−3.32%）、沪深300 4036.30（−1.84%）、北证50 966.74（−0.93%）。
+- 成交 15287.08 亿，放量 993.60 亿（＋6.95%）。上涨 535／下跌 4999，上涨占比 9%。
+- 涨停 33、跌停 55—62（**首次反超涨停**）、封板率 55.9%—59%、炸板 23—26。情绪温度计 27.0（冰点）。
+- 连板 9 只（昨 15），三板以上 4 只；晋级率 25%（新低）；首板 24 只（昨 34）；1 进 2 约 14.71%（分母收缩型）。
+- 海洋王（002724）、大业股份（603278）双双 5 连板；东安动力跌停。有效高度 4 → 5 板。
+- 昨日涨停股今日 −1.69%、仅 33.33% 上涨（昨 ＋0.72%／69.64%，完全反转）。
+- 全市场主力 −632.52 亿；申万一级仅美容护理 ＋3.81 亿、家用电器 ＋1.19 亿净流入。电子 −157.84 亿、通信 −96.58 亿。
+- 唯一逆势主线：人形机器人（占涨停约 45%），四重催化（特斯拉 Optimus 量产、英伟达 Isaac 升级、宇树物理 AI 大会、6 项国标）。华天科技 ＋11.40 亿列个股流入第一；新易盛 −25.96 亿列流出第一。
+- 国有大行 ＋0.71%，工行建行双创历史新高（逆势）。两融九连降（截至 10/21，24423.95 亿，−9.61 亿）。
+- 定性：**放量普跌 · 二次出清（冰点）**。仓位：规则 72 与规则 82 取严 → 0.5 成硬上限，明日不新开仓、不做 2 板以上接力。
+
+## 昨日（10/21）清单验证：5 应验 / 2 部分兑现 / 1 未兑现
+| # | 项 | 判定 |
+|---|---|---|
+| 1 | 数据要素第二日资金 | ◐（资金 −55.15 亿转负撤销；但海量数据 2 连板＝条件 C 成立） |
+| 2 | 广度二次塌陷（规则 102 首验） | ✅（9% 与 55—62 家，A／B 极端成立） |
+| 3 | 接力三指标方向变动 | ✅（A 回升、B 萎缩、C 下降，两条分支同时命中） |
+| 4 | 有效高度守住 4 板 | ✅（两只晋级 5 板，B／C 不成立） |
+| 5 | 宁德与锂电止跌 | ◐（C 成立，但宁德 −2.64%／−3.29% 口径分歧；B 反向扩大至 −45.65 亿，证伪「一次性杀跌」） |
+| 6 | 消费电子第三日资金 | ✅（−3.05%／−20.53 亿转负，规则 98 第二次生效） |
+| 7 | 两融第九日 | ✅（九连降成立；沪市收窄 C 成立；深市未转正 B 不成立） |
+| 8 | 白酒与大行规则 100 第二日 | ❌（大行逆势涨、工行建行创新高，A／B／C 全不成立） |
+
+## 本期新增框架规则（已追加至 RULES.md 第 104—111 条）
+- 104 涨停家数 ＜40 只时主线占比门槛上抬至 45% 且须 ≥2 只连板
+- 105 跌停反超涨停＝独立定性升级信号（退潮确认）
+- 106 跌停反超时有效高度上升不解锁接力（高度是分子，跌停是分母质量刻度）
+- 107 全面失血日（净流入行业 ≤3 个）不授予板块级确认，只记相对抗跌
+- 108 **延续类判据只在趋势斜率被确认后启用**（量能 ≥±5% 且广度 ＜25% 或 ＞70%）
+- 109 新股上市首日不计入情绪指标
+- 110 方向性判据必须双向可触发（反向路径＋正向动作）
+- 111 普跌日权重创新高＝资金避险确认，计时清零并计入底仓候选加分项
+
+## 元发现（第六块）
+10/21 判定「延续类提问命中率低」，本期同样 5 条延续类却拿到 5✅／2◐／1❌。**差别不在提问方式，在当日趋势斜率**——10/21 是缩量震荡日（成交 −1.8%、方向未定、跌停 5 家），本期是放量单边日（＋6.95%、广度 9%、跌停反超涨停）。这是对 10/16 元发现的**限定条件补充**而非推翻 → 规则 108。
+
+## 产出
+- `work/duanxian-fupan-20261022.html`（71.9 KB）
+- 资料库节点 `pcgOfAfIaBAprJOufg2WMZ`，链接 https://www.workbuddy.cn/space/d/pcgOfAfIaBAprJOufg2WMZ
+- 三步自检：英文串 PASS／标签闭合 0 error 0 unclosed／img 0 个。本次踩坑：`span` 用 `&lt;/b&gt;` 收尾 2 处（第 7 次同款），已修；另 `vs` 1 处已改为「对」。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

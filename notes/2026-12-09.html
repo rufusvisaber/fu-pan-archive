@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-12-09</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-12-09</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-12-09</span></div>
+        <div class="meta-item">源 <span>2026-12-09.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-12-09（周三）A股短线复盘
+
+## 行情要点
+- 交易日确认：是。上证 3635.07／−0.12%（−4.52 点），深成 −0.94%、创业板 −1.35%、科创50 +1.09% 独红、沪深300 −0.45%。成交 1.4218 万亿缩量 1359.19 亿（−8.73%），连续三日 ＜1.5 万亿。
+- 广度 18.35%（涨 1024／跌 4463），较上日 93.8% 单日塌陷 75.45 个百分点。涨停 53（剔 ST）／55（含 ST）腰斩，跌停 11／12 翻倍，封板率 72%、炸板率 29.49%。连板 15 只（上日 13）、晋级率 38.46%、首板 1 进 2 仅 6.4%（6/94）。昨日涨停股溢价 +0.78%—+0.85%、获利率 44%。
+- 定性：「缩量普涨 · 政策驱动广度极值修复」→「缩量普跌 · 修复失败退潮（广度极值塌陷 · 避险抱团独撑 · 高度虚化 · 杠杆单日回摆）」。仓位贝塔 0 成、接力 0（冻结至 12/10）、高标 0、主线 0、防御缓冲层维持解除。
+- 题材：量子科技 12 只涨停 +38.70 亿（电科网安 5 板 8 天 6 板，但封成比 1.66%、换手 21.82%、开板 6 次＝虚化高度）；半导体/光刻机叙事脉冲（Terafab 100 台 EUV + MATCH 法案，宽度不足）；旅游酒店政策+雪假三连放量；泛消费见光死、华为链高位批量跌停。
+- 资金三层分判（规则 304）：申万电子行业（聚源）−55.95 亿（上日 +126.32 亿，买盘撤退），Wind 口径却 +30 亿；半导体/量子概念 +64/+48 亿；融资 12/9 披露 12/8 +73.42 亿转增（12/7 为 −46.99 亿）。杠杆电子净买居首 vs 主力电子流出＝杠杆接盘（规则 278）。两融 21879.61 亿。
+- 数据校验：申万电子 Wind(+30 亿) 与聚源(−55.95 亿) 方向冲突，按规则 304 并列不统一；首板 1 进 2 6.4% 对连板晋级 38.46% 分母不同不可混用。
+
+## 昨日清单验证（12/8 → 12/9）
+计分四条 = 4✅／0◐／0❌（P1-1 结构记录、P2-1 反向不计入）：
+- P0-1 ✅ B：电子流入额 1349.21 亿＜1489.18 亿，抛压枯竭坐实（判据有效命中 B、不换对象）。
+- P0-2 ✅ B：广度 18.35%＜20%，上期「确认待续」次日直接塌陷。
+- P0-3 ✅ B：1 进 2 6.4%＜16%，平铺试错坐实。
+- P1-2 ✅ A：12/9 披露 12/8 融资 +73.42 亿转增（单日首次，规则 305 不确认）。
+- P1-1 ◐：电科网安走出 5 板但质量降档（不建仓）；P2-1 ◐：白酒翻红但主力 −4.48 亿散户接盘。
+
+## 本期新增框架规则（已追加 RULES.md 至 305 条）
+- 300：确认待续须写死撤销条款，次日跌破 B 线直接记「修复失败」，不进中性带。
+- 301：预期走 A 首次走 B 若为轴塌陷同步确认＝判据有效、保留对象不换（规则 285 限定）。
+- 302：题材强势拆「载体端 A／市场端 B」两读，禁止外推市场修复；价格翻红但主力流出记散户接盘型翻红。
+- 303：虚化高度封板质量三件套（封成比/换手率/开板次数）写入否决项，封成比 ≥5% 且换手 ＜15% 才记质量转实。
+- 304：同一标签下行业级/概念级/杠杆级三向并存按层级分判，不跨层合成单一结论。
+- 305：判定侧由 B 转 A 第一日只记单日反向、连续两日才确认，不立即撤销前状态。
+
+## 元发现（第三十一块）
+四条✅全是单向可证伪类（电子流入额、广度、1 进 2、融资转增）——10/15 元发现第五次印证。塌陷日「判据有效命中 B」与「对象失灵」须区分（规则 301）。真信息量在「确认待续次日塌陷」，逼出撤销条款规则 300。
+
+## 产出
+- 本地：work/duanxian-fupan-20261209.html（83865 字节）；三步自检 PASS（英文串仅合理缩写、0 error/0 unclosed、img 0、div 95/95）。
+- 资料库节点 STVeWCECtUUfkEBQWGfkZA，https://www.workbuddy.cn/space/d/STVeWCECtUUfkEBQWGfkZA
+- 明日 P0：广度止跌回 40%／跌停不扩至 ≥20／12/10 披露融资续增。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

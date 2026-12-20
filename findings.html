@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元发现时间线 · 短线交易复盘</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>元发现时间线</h1>
+      <div class="subtitle">跨期结论：框架为什么演化，是规则全表的解释层</div>
+      <div class="meta"><div class="meta-item">共 <span>33 条</span></div>
+        <div class="meta-item">跨度 <span>2026-10-15 — 2026-12-18</span></div>
+        <div class="meta-item">源 <span>MEMORY.md 五</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html" class="on">元发现</a>
+      <a href="journal.html">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="toolbar"><input class="search" id="q" type="text" placeholder="搜索结论或规则编号…"></div><div class="items" id="items"><div class="item"><div class="item-date">2026-10-15</div><div class="item-text">未兑现全是广度/总量类，应验全是单向可证伪资金流类。</div></div>
+      <div class="item"><div class="item-date">2026-10-16</div><div class="item-text">应验=单向可证伪，未兑现=需连续两天同向→趋势判据一律连续两日同向<a href="rules.html#r81">（81）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-19</div><div class="item-text">应验=单条件可观测，未兑现=复合条件打包→清单触发条件拆单条件链<a href="rules.html#r51">（51）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-20</div><div class="item-text">5✅/3◐/0❌，单条件链首次自验证→下一阶段把数值阈值升级为方向变动型<a href="rules.html#r97">（97）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-21</div><div class="item-text">命中率由提问类型决定（状态类 vs 延续类）→延续类改写状态类或强制补失效线<a href="rules.html#r103">（103）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-22</div><div class="item-text">命中率决定因素是当日趋势斜率，非提问方式<a href="rules.html#r108">（108）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-23</div><div class="item-text">7✅是 8 条装同一方向轴→高命中率须配独立否决指标<a href="rules.html#r118">（118）</a>；失效线勿设在同向加速处<a href="rules.html#r112">（112）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-26（10/26—29）</div><div class="item-text">主轴与趋势同向；行动伴随条件未进分母<a href="rules.html#r132">（132）</a>；反转日双向状态提问最稳<a href="rules.html#r131">（131）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-10-30</div><div class="item-text">清单须固定保留与主轴反向的标的群（118 落地）；判对方向但仓位传导断裂<a href="rules.html#r144">（144）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-02</div><div class="item-text">零未兑现病灶=阈值太低<a href="rules.html#r152">（152）</a>，清单 8→6 条。</div></div>
+      <div class="item"><div class="item-date">2026-11-04</div><div class="item-text">瓶颈=形式跟不上形态（换手代跌/一天反转/十倍量级切换）（154/155/158）；失效线在防误撤上是负贡献，须留不设失效线的双向属性条目≥1:2<a href="rules.html#r161">（161）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-06</div><div class="item-text">瓶颈=口径即判据，阈值判据不写死口径=没有判据<a href="rules.html#r171">（171）</a>；成对读数显式规定判定侧（170/171）。</div></div>
+      <div class="item"><div class="item-date">2026-11-09</div><div class="item-text">电子三日双向摆动，冻结遇资金回正不回溯解冻<a href="rules.html#r174">（174）</a>；玄学化=主线真空<a href="rules.html#r173">（173）</a>；行业资金写死 westock 申万口径。</div></div>
+      <div class="item"><div class="item-date">2026-11-10</div><div class="item-text">两日程序性确认拐点段偏强、延续段偏弱；零未兑现≠健康度；口径即判据升级为判据存在前提。</div></div>
+      <div class="item"><div class="item-date">2026-11-13</div><div class="item-text">方向正确率≠量级准确率（200/201）；传感器同轴正解=反向条目换数据源；判据与行动分离时听行动条款（冷静时写下）。</div></div>
+      <div class="item"><div class="item-date">2026-11-17</div><div class="item-text">双分支穷尽使命中率失去区分度，全 B=单边市→强制保留预期走 A 条目单独读分支。</div></div>
+      <div class="item"><div class="item-date">2026-11-20</div><div class="item-text">预期走 A 都是高度类=选错对象→只能选广度/载体类<a href="rules.html#r224">（224）</a>；指数失真度＞3 逐出判据<a href="rules.html#r221">（221）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-23</div><div class="item-text">全 A 命中与全 B 同构=单边日数学必然<a href="rules.html#r231">（231）</a>；天量是意愿非弹药<a href="rules.html#r222">（222）</a>；跌停拆新增/残余<a href="rules.html#r233">（233）</a>；机器人解禁评估三条件<a href="rules.html#r232">（232）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-25</div><div class="item-text">瓶颈=维度不足，标量判据失真（单值掩盖结构/分层/相对位置）→每条主判据指定分层维度（241/242/246）；降档线到期无条件执行<a href="rules.html#r144">（144）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-26</div><div class="item-text">卖压端与买盘端是两个变量，清算由跌停+封板率定义、修复由广度单独定义<a href="rules.html#r249">（249）</a>；升档三件套重配两买盘+一卖压；高度判定写死数值 or 标的<a href="rules.html#r250">（250）</a>；一字转放量换手记质量降档<a href="rules.html#r251">（251）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-11-30</div><div class="item-text">标量失真扩展到普涨日口径层（260/261）；规则 144 第三次走通。</div></div>
+      <div class="item"><div class="item-date">2026-12-01</div><div class="item-text">中性带聚集两成因（分化日设计输出 vs 转向初日情景不覆盖）<a href="rules.html#r262">（262）</a>→补方向变动型第三档（263—267）；反向条目是主轴失声时唯一有效判读（118 镜像）。</div></div>
+      <div class="item"><div class="item-date">2026-12-02</div><div class="item-text">广度修复与接力重建是两个变量，分离判档独立授予额度<a href="rules.html#r269">（269）</a>；融资正增二次证伪死亡交叉；修复日澄清含义与退潮日相反<a href="rules.html#r272">（272）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-04</div><div class="item-text">单边日全 B 命中是数学必然非框架变准<a href="rules.html#r282">（282）</a>→须独立否决指标；广度单日塌陷 55pct＋放量＝出清型退潮升级<a href="rules.html#r281">（281）</a>；普跌日逆势题材＝避险抱团非切换<a href="rules.html#r283">（283）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-07</div><div class="item-text">修复的「方向」与「幅度」第一次分离（预期走 A 广度方向对但 28.6% 未达 40% 阈值落◐）→低位广度看相对幅度、修复确认看连续两日站稳<a href="rules.html#r287">（287）</a>；老高位跌停拆存量/新增两格<a href="rules.html#r288">（288）</a>；主线判定侧看腰部资金不看最高板<a href="rules.html#r289">（289）</a>；澄清潮先分核心是否澄清<a href="rules.html#r290">（290）</a>；反向条目跟踪当期避险载体银行→白酒迁移<a href="rules.html#r291">（291）</a>。✅仍是单向资金流类、◐仍是广度/家数总量类（10/15 元发现三次印证）。</div></div>
+      <div class="item"><div class="item-date">2026-12-08</div><div class="item-text">「方向—幅度—连续性」三维首次全分离（12/7 方向对幅度不够、12/8 幅度 93.8% 极端但「连续两日」未成立）→确认式判据补「第一日达标＝确认待续」格<a href="rules.html#r293">（293）</a>；三类复合判据（确认式/且式/或式）同日被单侧读数劫持＝转向日系统性失真（293/295/296）；行业资金由负转正须拆流入/流出/近5日，抛压枯竭型回补≠增量进攻<a href="rules.html#r294">（294）</a>；广度 ≥90% 须配深度三件套否决读数<a href="rules.html#r299">（299）</a>；反向条目 P2-1 首次走 A（切换反转）独力给出当日最关键定性，再证「传感器同轴正解＝换数据源」。2✅仍是单向可证伪类、2◐仍是复合/总量类（10/15 第四次印证）。</div></div>
+      <div class="item"><div class="item-date">2026-12-10</div><div class="item-text">塌陷次日即极值修复（广度 18.35%→85.6%）→修复首日缺对称升档条款<a href="rules.html#r306">（306）</a>；三条✅全单向可证伪类、唯一◐复合两读，10/15 元发现第六次印证且首次在修复日复现——命中率由判据可证伪性决定、与涨跌方向无关；放量普涨须读权重层（上证50收绿＝高低切换非主升，307）；ETF天量+核心长上影＝兑现型天量<a href="rules.html#r308">（308）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-11</div><div class="item-text">广度走 A 但三大指数全绿首次同框→修复确认的是个股不是指数，须拆个股层／指数层两读<a href="rules.html#r313">（313）</a>；两条✅仍是单向可证伪类、两◐仍是复合/区间类（10/15 第七次印证，首次在指数绿个股红分化日复现）；芯片链单日反转290亿触发概念端与行业端分别冻结<a href="rules.html#r314">（314）</a>；一字缩高挂首次放量分歧观察<a href="rules.html#r315">（315）</a>；融资增速回升但主力流出＝杠杆独进<a href="rules.html#r316">（316）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-14</div><div class="item-text">三✅全走 B（量能、融资、芯片链）、唯一◐是「方向达成幅度未达」的且式判据（10/15 第八次印证）；修复须拆三层取最低层定档<a href="rules.html#r320">（320）</a>；方向与幅度不得捆在同一 A 档<a href="rules.html#r321">（321）</a>；缩量一字转巨量换手回封＝换手型回封、高度不转实<a href="rules.html#r322">（322）</a>；融资反转 ≥1 倍＝杠杆动能反转<a href="rules.html#r323">（323）</a>；低位板块涨幅 ＜2% 而涨停 ≥5＝低价扩散型接棒、不授主线<a href="rules.html#r324">（324）</a>；高位跌停 ≥3 时广度 ≥60% 不作修复延续证据<a href="rules.html#r325">（325）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-15</div><div class="item-text">唯一✅是量能跌破 1.4 万亿、三条◐全是区间驻留/结构类（10/15 第九次印证）；退潮须分型——跌停反超涨停＋高度腰斩＋晋级率＜10%＝接力链断裂型<a href="rules.html#r326">（326）</a>，区别于普跌出清型；换手型回封次日确认<a href="rules.html#r327">（327）</a>、孤苗不作主线证据<a href="rules.html#r328">（328）</a>；主线切换日新线只记候选接棒须连续两日成组<a href="rules.html#r329">（329）</a>；溢价指数与等权反向＝指数失真型<a href="rules.html#r330">（330）</a>；中性带多数日不逐条升格<a href="rules.html#r331">（331）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-16</div><div class="item-text">两条✅全是收缩侧单向可证伪类且都走 B、两条◐全是且式一侧未达/噪声带（10/15 第十次印证）；指数红个股绿与 12/15 指数绿个股红构成规则 313 镜像→广度＜30%＋倒挂＋涨停新低时指数红不判修复<a href="rules.html#r334">（334）</a>；晋级率温度回升而一进二厚度降＝「温度回升厚度未复」需拆格<a href="rules.html#r333">（333）</a>；成组须数量＋核心封板质量两维缺一即虚化<a href="rules.html#r335">（335）</a>；单一订单驱动权重红不授主线<a href="rules.html#r337">（337）</a>；融资＜5 亿噪声带不读方向<a href="rules.html#r332">（332）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-17</div><div class="item-text">「预期走 A」首次两条同日走 A（广度见底＋权重扩散）、全单向可证伪状态类，两◐全厚度/成组未达线（10/15 第十一次印证）；风格由指数红个股绿翻为指数绿个股红（313 再转向）；涨跌停翻正＋广度+21.8pct＋连板扩容＝退潮衰减但缩量下一进二未达线只记修复待续<a href="rules.html#r338">（338）</a>；广度≥45%＋驱动转多线→事件驱动型指数红改判多线扩散、但主线额度仍 0<a href="rules.html#r339">（339）</a>；温度厚度双升未达线不解冻<a href="rules.html#r340">（340）</a>；风险提示伴随高度只作结构记录<a href="rules.html#r341">（341）</a>；反抽成功/失败拆两格<a href="rules.html#r342">（342）</a>。</div></div>
+      <div class="item"><div class="item-date">2026-12-18</div><div class="item-text">「预期走 A」方向锚首次整体失效（上期两条走 A 次日双回吐）→ 错在方向不在判据；唯一✅单向可证伪类、三◐厚度/切换/缺口类（10/15 第十三次印证）；规则 306 确认待续首次走完「达标→塌陷→判一日游」全链，确认待续≠延续；卖压端改善（跌停收敛）与买盘端塌陷（广度 −19.7pct）首次反向分离，须两变量单独定档<a href="rules.html#r348">（348）</a>；沪指权重红对超 3700 只下跌＝指数个股两读再转向<a href="rules.html#r313">（313）</a>；主线切换日广度降而涨停持平背离<a href="rules.html#r346">（346）</a>；风险提示高标首开次日断板实证<a href="rules.html#r347">（347）</a>。</div></div></div><div class="card" id="empty" style="display:none">没有匹配的元发现</div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+<script>
+(function(){ var q=document.getElementById('q'), items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(), n=0;
+    items.forEach(function(c){ var ok=!v||c.textContent.toLowerCase().indexOf(v)!==-1;
+      c.style.display=ok?'':'none'; if(ok)n++; });
+    document.getElementById('empty').style.display=n?'none':'block'; }); })();
+</script>
+</body>
+</html>

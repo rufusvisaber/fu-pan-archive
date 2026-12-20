@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-12-07</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-12-07</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-12-07</span></div>
+        <div class="meta-item">源 <span>2026-12-07.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-12-07（周一）A股短线复盘 · 执行记忆
+
+## 交易日与行情要点
+- 交易日确认：是（domain_search，上证收 3600.62／−0.50% 险守 3600，深成 10599.24／−0.95%、创业板 2301.07／−2.25%、科创综指 1487.60／−2.54%、沪深300 −0.29%）。上一交易日 12/4，间隔周末 1 个交易日，完整闭环。
+- 定性：「放量下跌 · 退潮第 2 日」→「缩量分化 · 情绪冰点修复（广度回升未达线 · 白酒消费接棒防御 · 量子算力缩圈 · 高位三连跌停未清）」。
+- 成交 1.57 万亿（15743.19 亿）缩量 4489 亿；涨停 51（剔 ST）／53（含 ST）、跌停 46／49；封板率 69%（炸板 23，破板率 31.08%，午间仅 47%）；广度 28.6%（另 30.1%），较上日 8.3% 回升 20 个百分点但未达 40%；晋级率 50%（另 66.7%，规则 292 按保守侧）；溢价 ＋1.65%（另 −3.14%）；连板 10 只、三连板以上 5 只、最高 4 板（华映、格尔，天数深圳华强/格尔 7 天 5 板）。
+- 资金：主力净流出 321.33 亿（连续 3 日），电子 −149.11 亿、通信 −72.21 亿、计算机 −49.26 亿；食品饮料 ＋16.35 亿、医药 ＋9.43 亿承接。两融（12/7 披露 12/4）融资 21853.17 亿、−146.47 亿转净偿还。龙虎榜净买电科网安 2.45 亿、净卖创意信息 2.60 亿。
+- 题材：大消费/白酒政策驱动全面爆发（食品饮料 +2.73%、白酒Ⅱ 主力近 5 日 +33.75 亿、金徽酒 2 板，防御载体由银行迁移至白酒）；量子算力缩圈抱团（格尔 6 天 5 板、深圳华强反包，腰部 2 板 2—3 只未成组、电子通信资金转出、后排国盾量子跌超 10%）；抗量子密码近 8 家集中澄清无收入；盛剑/克来/中京三只三连跌停。
+- 仓位：贝塔 0 成维持、接力 0（冻结延至 12/10）、高标 0。
+
+## 昨日（12/4）清单验证结果
+- 计分四条 = 2✅／2◐／0❌；P1-1 结构记录◐、P2-1 反向◐均不计入。
+- P0-1 广度止跌回 40% → ◐（方向对、28.6% 未达 40% 阈值）；P0-2 老高位批量跌停是否收敛 → ◐（三只存量三连跌停、零新增、收敛未清）；P0-3 量子算力腰部 2 板 → ✅B（腰部未成组＋资金转出）；P1-1 常山北明反包 → ◐ 结构记录（横盘微跌 −1.94%）；P1-2 两融 → ✅B（融资净偿还 146.47 亿＋电子续流出）；P2-1 反向 → ◐ 驻留（载体迁移银行→白酒）。
+- 元发现（第二十九块）：预期走 A 的 P0-1 首次落中性带——「修复的方向」与「修复的幅度」第一次分离；两条✅仍是单向可证伪的资金流类、两条◐仍是广度/家数总量类，10/15 元发现再次印证。
+
+## 本期新增框架规则（已追加 RULES.md 末尾，编号顺延至 292）
+- 287 极低位广度回升看相对幅度（＋15pct 且离开 &lt;10% 带判拐点），修复确认须连续两日站稳 40%。
+- 288 老高位跌停拆存量/新增两格，仅新增 ≥2 只升级退潮第 N+1 日。
+- 289 主线判定侧看腰部 2 板层＋行业资金方向，不看最高板高度；缩圈时记腰部瓦解＋塔尖缩圈。
+- 290 澄清潮先分核心连板是否澄清：核心未澄清＋后排澄清记「缩圈加速」，后排禁入。
+- 291 反向条目跟踪当期避险载体（银行→白酒迁移记结构记录、不改定性，广度 ≥40% 才升级切换）；两融做差闭合校验。
+- 292 晋级率写死分母口径，逐只标记列不可加总，分歧 &gt;10pct 按保守侧判档。
+
+## 产出与交付
+- 本地：work/duanxian-fupan-20261207.html（44235 字符）；tpl_head 止于 &lt;body&gt;、p1 自带 container、4 段 Write 无截断；三步自检一次过（修 pct→个百分点 4 处、vs→对 1 处后，可见英文串仅合理缩写；0 error/0 unclosed；7 段 sh-0~sh-6 + 15 sub-title + 11 meta；div 82/82；img 0）；规则编号唯一性 grep 通过。
+- 资料库节点 bg4mvQ6YpJ5txldgxMIgfs，https://www.workbuddy.cn/space/d/bg4mvQ6YpJ5txldgxMIgfs （默认不发布）。导入一次成功无 NETWORK_ERROR。
+- GitHub 同步成功（53 篇），https://rufusvisaber.github.io/fu-pan-archive/
+- 数据缺口：溢价算术加权均值、首板晋级合计口径、炸板 23 只明细、两融个股级、ETF 分项、龙虎榜完整前 10、科创50/沪深300 收盘点位、北交所分层、全市场净额总量（规则 117 第二十七期部分执行）。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

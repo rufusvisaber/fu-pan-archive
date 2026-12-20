@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-11-26</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-11-26</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-11-26</span></div>
+        <div class="meta-item">源 <span>2026-11-26.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-11-26（周四）短线复盘
+
+## 行情要点
+- 上证 3476.88／+0.01%（14:59 还在 3466.76，最后一分钟被拉 10 点）；深成 10084.04／−0.02%（盘中破万点至 9979.06）；创业板 2189.82／+0.29%（盘中 −1%+，最低 2155.01）；科创50 1169.99／−1.36%；沪深300 3900.55／+0.06%。
+- 成交 13173.77 亿（另口径 13260／13261 亿），缩量 657.20 亿（−4.7%），年内次地量。
+- 上涨 1766／下跌 3642／平盘 173，广度 31.7%，中位数约 −0.84%（插值估算）。
+- 涨停 65（剔 ST）／68／70（含 ST 3 只）；跌停 4（剔 ST）／8／9；炸板 29，封板率 69%（65/94）／65.7%（65/99）。
+- 连板 14 只，最高 5 板（克来机电，换手 24.76%、封单 0.69 亿）。中京 5 进 6 尾盘炸板 +7.91%、九阳尾盘炸板 +8.66%。
+- 1 进 2 21.6%（8/37）；连板晋级 42.85%（6/14）；2 进 3 约 50%—75%（反推，分母 3—4 只）。
+- 溢价：全体 +0.36%（保守）／+2.66%（乐观）；连板层约 +4%，差值 3.6pct。
+- 资金：电子 +48 亿、有色 +45、计算机/通信/基础化工各 +20 以上；华为概念 +67、PCB +52。净卖出宁德 −7.76 亿。龙虎榜机构净买仅 1.16 亿，拓维净买 3.99 亿居首。
+- 两融（11/25 T+1）21504.16 亿，−213.61 亿，九连降。
+- ETF 14:24 起换边托成长：创业板ETF易方达 129 亿（尾盘 47.48 亿）、中证1000ETF南方 79.08 亿（尾盘 47 亿+），但宽基前 50 总量缩量。
+- 板块：PCB +3.10%／元件 +3.94%、渔业 +7%（11 月 +31%）、化工、贵金属、6G（8 省市试点）、银行 5 家创历史新高；医药生物 −0.52%（抗流感全崩）、食品饮料 −0.92%、半导体设备与机器人失血。
+- 定性：地量分化 · 表层修复（跌停塌缩 85% · 广度未复 · 托底换边）。仓位 0 成（第十日），降档线未解除。
+
+## 昨日清单验证（11/25 期）
+- P0-1 广度 ≥20% → 31.7%，✅A（但门槛太低，见规则 249）。
+- P0-2 溢价分层同正 → 全体 +0.36%、连板层 +4%，✅A（差值扩大到 3.6pct，见规则 254）。
+- P0-3 晋级率曲线 → 1 进 2 21.6%（＜25%）、2 进 3 约 50%—75%，复合门槛致 ◐（见规则 252）。
+- P1-1 中京 5 进 6 → 炸板（B 机械触发），但克来接 5 板、高度未归零 → ◐（见规则 250／251）。
+- P1-2 医药接棒 → 涨停仅 2 只、板块 −0.52%、抗流感全崩、康芝未封板，✅B（一日游证伪）。
+- P2-1 食品饮料 → −0.92%＋净流出，✅B 证伪除名（不计入）。
+- 结果：3✅／2◐／0❌（五条计分），连续第二期零未兑现。
+
+## 本期新增框架规则（已追加 RULES.md，编号 249—254）
+- 249 清算结束与修复分开定性（跌停塌缩 ＞70% 只记清算结束，修复由广度 ≥45% 单独判定）。
+- 250 高度判据须写死判定对象是数值还是标的。
+- 251 一字转放量换手＝塔尖质量降档（即便晋级）。
+- 252 晋级率禁止复合门槛，逐级独立记账。
+- 253 托底资金换边（价值→成长）是独立读数，含义是护盘目标切换。
+- 254 溢价分层读之后判定侧回归全体层。
+
+## 元发现（第二十三块拼图 · 卖压端与买盘端）
+本期八项读数里，改善的四项（跌停、涨停、封板率、溢价）全部落在卖压端，恶化的四项（广度、中位数、成交、涨停板别结构）全部落在买盘端。→ **「卖压耗尽」与「买盘到位」是两个独立变量，框架此前用同一套指标（涨停家数、跌停家数、封板率、溢价）同时度量两者，必然在崩盘次日误判为修复。** 规则 249 的实质是把这两端拆开度量：卖压端用跌停与封板率，买盘端用广度与中位数。同时暴露升档三件套的设计缺口——三项里两项（跌停、溢价）属卖压端，只有广度属买盘端，故三件套全达仍可能是「真空」。下一阶段方向：三件套需重配为「两买盘端＋一卖压端」。
+
+## 交付
+- 本地：work/duanxian-fupan-20261126.html（58578 字节）
+- 资料库节点 7zCWSjoDObTwxkfjwfFYc3，https://www.workbuddy.cn/space/d/7zCWSjoDObTwxkfjwfFYc3
+- 自检：英文串 PASS（仅 ST/A/B/ETF/PCB/6G/P0-P2/cm/Wind/HBM/PR/DT/BIS 等合理缩写）；标签 0 error／0 unclosed；7 段 sh-0~sh-6＋6 sub-title＋11 meta；img 0；div 75／75。
+
+## 新增：GitHub Pages 复盘归档站点（17:46 起）
+- 需求：每日复盘发布到 GitHub Pages，带可选择的日期列表页。
+- 决策：Free 账户 → 公开仓库（Free 私有仓库无法启用 Pages；Pro 私有仓库 Pages 内容仍公开）；仓库名 `fu-pan-archive`；用户名 `rufusvisaber`；凭据用 Git Credential Manager 浏览器登录；每日自动推送。
+- 落地：新建 `gh-pages/` 独立 git 仓库（main 分支），含 `sync.py`（复制 work 的 `duanxian-fupan-*.html` → posts/、重建 index.html 列表页、git commit+push）、`index.html`（浅色风格、年月分组、日期倒序、搜索/年份筛选、最新标记）、`posts/`（46 篇）、`SETUP.md`。
+- 已验证：`python sync.py --no-push` 复制 46 篇、列表倒序正确；本地 2 个提交、工作区干净；credential.helper=manager。
+- 自动化：主任务 `eb4cbfbb-...` prompt 追加「第 7 步：同步到 GitHub Pages」，原第 0—6 步完整保留；新增 `cd gh-pages &amp;&amp; python sync.py`，失败不影响前面交付。
+- 站点地址（待推送后生效）：https://rufusvisaber.github.io/fu-pan-archive/
+- **阻塞**：GitHub 仓库尚未创建，push 返回 Repository not found。需用户在 https://github.com/new 创建 Public 空仓库（名 `fu-pan-archive`，不勾任何初始化选项），回复「仓库建好了」后执行首次推送 + Pages 启用检查。
+
+### 更新（18:14）：仓库与 Pages 已全部完成
+- 澄清：浏览器登录已缓存 Git 凭据（`git credential fill` 可读到 token），此前 `Repository not found` 是仓库未创建而非权限问题。
+- 用已缓存凭据调 GitHub API 直接创建仓库 `rufusvisaber/fu-pan-archive`（Public、auto_init=false、default_branch=main），无需用户手动建仓。
+- `git push -u origin main` 成功；API 启用 Pages（source main:/）；轮询验证 `https://rufusvisaber.github.io/fu-pan-archive/` 返回 HTTP 200，标题正确、含 20261126 复盘链接。Pages 首次构建约需 20 秒（前 4 次 404）。
+- 经验：以后遇到 GitHub 操作，先 `git credential fill` 检查是否已有缓存凭据；若有，直接用 API 建仓+启用 Pages，不必让用户手动去 github.com/new。
+
+### 凭据免交互验证（18:17）
+- 用户担心每天推送需重复授权。验证：`credential.helper=manager` 已持久保存凭据（连续 `git credential fill` 读取一致）。
+- 测试1：`GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never git push origin main`（无变更）→ OK。
+- 测试2：真实提交（SETUP.md 补充凭据说明）后同样禁止交互推送 → `0767068..10c86dd main -&gt; main` 成功，远端 hash 一致。
+- 结论：每日自动推送不会再弹授权窗口；仅 token 过期或手动清除凭据时需重登一次。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

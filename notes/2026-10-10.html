@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-10-10</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-10-10</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-10-10</span></div>
+        <div class="meta-item">源 <span>2026-10-10.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-10-10（周六）
+
+## 本次任务：手工补产出 10/8、10/9 两期复盘
+
+### 背景发现（重要）
+- 用户反馈「前几天的都没有执行」。核查后确认：**自动化自 2026-09-22 起未再执行过**——`work/` 目录最后一个文件是 `duanxian-fupan-20260922.html`（9/22 17:53），主任务名称仍停在 `复-2026.09.22`（前置「标题更新」任务也没跑）。两个自动化在列表里都是 ACTIVE 状态，因此不是被停用，更像宿主程序未运行/未触发。
+- 缺口清单：**9/23、9/24、9/25、9/28、9/29、9/30 六个交易日 + 10/8、10/9 两个交易日**，共 8 个交易日缺失。本次只补了用户指定的 10/8、10/9；9/23—9/30 待用户决定是否回补（数据越久越难取，且期间刚好跨国庆长假）。
+
+### 本次产出
+- 10/8（周四）：`work/duanxian-fupan-20261008.html`（51 KB），节点 `QLBaBFTs8IGCUjDJPKFhsM`，https://www.workbuddy.cn/space/d/QLBaBFTs8IGCUjDJPKFhsM
+- 10/9（周五）：`work/duanxian-fupan-20261009.html`（52 KB），节点 `CHKp4Hp9eGGHU0UEZUEWXA`，https://www.workbuddy.cn/space/d/CHKp4Hp9eGGHU0UEZUEWXA
+- 三步自检两期均 PASS：7 段 / 6 小节 / 10 表 / 91 行，无未闭合标签、无 mismatch、无第三方域 img；英文串仅 AI/CPO/PCB/MLCC/DRAM/ST/GWh/UPS/cm/neodata/westock/Choice/Vidu Q 等合理项。
+- 导入：connect_open_platform(skill_id=library) 取票→printf 管道，两次均一次成功，无 NETWORK_ERROR。
+
+### 行情要点（存档）
+- **10/8（节后首日，周四）**：上证 3811.90 −0.79%｜深成指 12620.90 −2.07%（年内新低）｜创业板指 3036.66 −3.15%（年内新低）｜科创50 1456.32 −4.82%。成交 1.6821 万亿、放量 2441 亿。涨停 45／跌停 16，封板率 53.57%、炸板率 42%。上涨 1698（30.56%）／下跌 3748。最高板新华传媒 8 连板（一字、封单 17.76 亿、累计涨幅偏离 117.06%、PE 253.42）。连板晋级率 58.33%（7/12）。固态电池为唯一完整梯队（时代万恒 4 板＋三只 3 板）；电子 −4.25% 居末、净流出 204.37 亿居首，CPO/光芯片 20cm 跌停，长鑫科技 −7.79% 创上市最大跌幅。资金转向石油石化（+2.46% 居首）／公用／煤炭／银行等防御方向。定性：**放量分化 · 指数杀跌型冰点边缘**。
+- **10/9（周五）**：上证 3813.79 +0.05%｜深成指 12641.86 +0.17%｜创业板指 3043.33 +0.22%｜科创50 1457.27 +0.06%（另有个别口径记 −1.82%，已在页内标注分歧）｜北证50 +2.49%。成交 1.9006 万亿、放量 2184 亿。涨停 72／跌停 10，封板率 78.26%。上涨 3297（59.2%）／下跌 2145。早盘深挫（创业板指跌破 3000 点、4300 只飘绿），午后券商＋传媒带动 V 型翻红。最高板新华传媒 9 连板（一字、封单 14.21 亿，**但成交额由 6432 万放大至 6.26 亿，锁仓松动**）。连板晋级率 40%，**首板晋级率仅 23.5%、断板 31 家**。传媒 +5.28% 居首、行业净流入 30.67 亿居首、15 只涨停；宁德时代净流入 26.10 亿居全市场首位。监管立案 3 起（交建股份、祥源文旅、*ST纳川）。定性：**切换型修复 · 高标孤岛**。
+
+### 本期新增框架规则（编号 42—49，已写入 MEMORY.md）
+1. **42 长假打断的是指数与权重板块的连续性，不必然打断题材连板的连续性**：9/30 的 12 只连板股节后首日晋级 7 只（58.33%），同期 AI 硬件权重集体崩塌。两条线分开看，且跨长假晋级率不可与常规隔日晋级率直接比较。
+2. **43 放量下跌的次日验证**（10/8 预告 → 10/9 立规）：次日「放量收涨 + 上涨占比回到 50% 以上」＝首日属一次性宣泄；缩量反弹或再放量下跌＝退潮中继。边界：指数涨幅极小（+0.05%、假阳线）时只能算「弱反转」，仓位恢复要打折。
+3. **44 跌停家数的结构比数量更重要**：10/8 跌停 16 只但几乎全部集中在前期人气科技股 → 属「旧周期屠杀／换血」，不是普跌退潮；散到多个板块才是真退潮。这是规则 2 的结构化版本。
+4. **45 规则 6 的适用边界**：概念占比澄清＝一票否决，**仅适用于「市场买入理由＝公司自身该业务占比」**；若市场买的是产业政策方向／行业时点（固态电池的 2030 年规模化目标），公司澄清业务占比不构成否证，此时改看「政策是否有明确产业时点 + 板块梯队是否完整」。
+5. **46 公司主动预告停牌核查＝自我宣告的天花板**：比监管工作函更早出现，对高标杀伤力即时生效，此类标的次日的一字板不具可交易性。补充判据：**一字板在封单仍在的情况下成交额突然放大（10/9 新华传媒 6432 万→6.26 亿，约 9.7 倍）＝锁仓松动的前置信号，比开板更早**。
+6. **47 连板晋级率与首板晋级率背离＝高标孤岛**：10/9 连板晋级率 40% 但首板晋级率仅 23.5%、断板 31 家、首板占 82.6% → 修复只覆盖高标与首板，未扩散。**修复成立需 连板晋级率 ≥ 40% 且 首板晋级率 ≥ 30% 且 上涨占比 ≥ 55%**；首板晋级率跌破 25% 时「只做首板与低吸，不做 2 板以上接力」。
+7. **48 深 V 反转的定性看领涨方向**：由原主线领涨＝超跌反抽；由新方向领涨＝切换型修复（10/9 由传媒/券商领涨，属切换型）。
+8. **49 防御板块单日资金第一只能作避险信号**：油气／银行／公用／煤炭没有产业催化，承接的是指数杀跌时的避险资金，**次日必换手**（10/8 石油石化 +2.46% 居首 → 10/9 银行 −1.07% 领跌）。
+
+### 执行经验（可复用）
+- **本次用了新的高效生成法**：`python3` 从上一期 HTML 中切出 `&lt;head&gt;…&lt;body&gt;` 的 `tpl_head.html`（含全部 CSS）与 `tpl_tail.html`，正文分 4 段用 Write 写成 `p1~p4_YYYYMMDD.html`，再用 python 拼接 + 正则改 `&lt;title&gt;`。**CSS 字节级复用＝版式真零漂移，且省掉重复输出**。单段 20—25 KB 未触发截断，两期都是一次性拼接成功。
+- `agentic_search` 查询里显式写「是否开市 + 三个指数 + 涨停跌停 + 连板梯队 + 昨日涨停股表现 + 晋级率 + 板块题材 + 资金流向 + 龙虎榜 + 两融 + 公告」，一次即可覆盖全量，两天各一次够用（本次未再拆分）。
+- 本次 `agentic_search` 未混入上年同月同日旧数据（对照 9/22 那次踩坑），但 10/9 的科创50 涨跌幅、连板晋级率、机构龙虎榜方向、两融余额四项均存在跨来源口径冲突，一律在页脚「口径说明」并列标注、不做统一。
+
+---
+
+## 追加任务：回补 9/23—9/30 缺口（同日完成）
+
+### 关键结论：9/25 休市
+- 经查 **2026-09-25（周五）为中秋节法定休市**（9/25—9/27 休市，9/28 复市）。因此原定 6 个交易日实际只有 **5 个交易日**需补：9/23、9/24、9/28、9/29、9/30。此项已按「自动跳过」处理，不产出页面。
+
+### 本次产出（5 期，均为 `work/duanxian-fupan-YYYYMMDD.html`）
+| 日期 | 星期 | 节点 ID | 字数 | 当日定性 |
+|---|---|---|---|---|
+| 2026.09.23 | 周三 | `i8ZveKAmsumdWPMWcuVKpN` | 66 KB | 修复中继（结构与 9/22 同源） |
+| 2026.09.24 | 周四 | `w1HZNO9rqcl1fFwsJ7JP7M` | 69 KB | 节前缩容抱团 · 指数失守 3900 |
+| 2026.09.28 | 周一 | `AMSviWYLv5g2PP7LKt4Bny` | 73 KB | 放量普跌 · 跌停反超涨停（冰点） |
+| 2026.09.29 | 周二 | `wCoAKPb2ncpXHATApti028` | 74 KB | 地量弱修复 |
+| 2026.09.30 | 周三 | `NpOBB5EF1VhtIse35FlCmj` | 77 KB | 沪指独红 · 个股普绿（节前收官） |
+
+链接格式统一为 `https://www.workbuddy.cn/space/d/&lt;节点ID&gt;`。
+
+### 闭环处理方式（重要）
+- 9/23 接 9/22、9/24 接 9/23、9/28 接 9/24（跨中秋假期 3 天）、9/29 接 9/28、9/30 接 9/29——**逐期做了当日闭环打勾**，未降级为跨期结构验证（间隔均为 1 个交易日，仅 9/28 跨假期，已在页内显式说明）。
+- 9/30 的「六 明日清单」是写给节后首日（10/8）的，与 10/8 那期的「〇 昨日验证」构成闭环，链条现已接上。
+
+### 生成与自检
+- 5 期均沿用「`tpl_head.html`（含全部 CSS）+ `p1~p4_YYYYMMDD.html` + `tpl_tail.html` 拼接 + 正则改 title」定式，CSS 字节级复用，版式与 9/22 完全一致。
+- 5 期三步自检全部 PASS：7 段 / 6 小节 / 10 表，无未闭合标签、无 mismatch、无第三方域 img。
+- **踩坑记录**：9/30 首轮自检报 `expected span got strong`。定位到 p3_0930.html 中 `&lt;strong&gt;标题：&lt;span class=&quot;color-red&quot;&gt;正文&lt;/strong&gt;` —— 缺 `&lt;/span&gt;`，且 `&lt;strong&gt;` 的开闭位置本身也写错了。正确写法是 `&lt;strong&gt;标题：&lt;/strong&gt;&lt;span class=&quot;color-red&quot;&gt;正文&lt;/span&gt;`。**再次印证「生成后必须跑 HTMLParser 自检」这条纪律的必要性**（这是同类问题第三次出现）。
+
+### 导入踩坑（新增，务必注意）
+- 首次导入 9/23、9/24、9/30 时，用 bash `for` 循环拼接 `--file-name`，路径参数展开出错，导致文件名变成 `短线交易复盘框架-2026.09.23.23（周三）.html`（日期重复）。
+- 修复方式：用 `space.workspace.rename-node --node-id &lt;id&gt; --title &quot;&lt;正确名&gt;&quot;` 逐个改名，3 次均成功。
+- **教训：`--file-name` 不要用 shell 变量拼接，直接写死字面量**。批量导入时逐条命令执行，不要循环。
+
+### 遗留（需用户在前端处理）
+- 资料库里仍有一个早期误导入的节点 `duanxian-fupan-20260917`（节点 ID `pA9XYbj85wU57zezu9m0oY`），文件名是原始英文，应为 9/17 那期自动任务导入时未传 `--file-name` 所致。**资料库无删除接口**，可由用户在网页端删除或改名。
+- 旧的深色版 `短线复盘-2026.09.14`（节点 `RFkS69jKAYSRaK1qFxQli9`）同样仍在库中。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日志 2026-10-20</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding-bottom: 60px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; padding: 36px; border-radius: 0 0 20px 20px; }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 8px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.08); padding: 6px 16px;
+               border-radius: 20px; font-size: 13px; color: #cbd5e0; }
+  .meta-item span { color: #e63946; font-weight: 700; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .nav a { padding: 8px 15px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px;
+           color: #4a5568; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav a:hover { border-color: #e63946; color: #e63946; }
+  .nav a.on { background: #e63946; color: #fff; border-color: #e63946; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 18px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { font-size: 12px; color: #718096; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c0392b; color: #fff; padding: 9px 8px; text-align: left;
+       border-bottom: 3px solid #e63946; white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #eef0f3; color: #4a5568; }
+  tr:hover td { background: #fafbfc; }
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 10px; padding: 14px 18px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #e63946; }
+  .item-date { font-size: 12px; color: #e63946; font-weight: 700; margin-bottom: 4px; }
+  .item-text { font-size: 13px; color: #4a5568; }
+  .item-text a { color: #185fa5; }
+  .toolbar { margin: 18px 0 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 220px; padding: 10px 16px; border: 2px solid #eef0f3;
+            border-radius: 10px; font-size: 14px; outline: none; }
+  .search:focus { border-color: #e63946; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px; color: #4a5568; line-height: 1.8; }
+  .footer { text-align: center; color: #a0aec0; font-size: 12px; margin-top: 36px; line-height: 1.9; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px;
+         font-weight: 600; background: #c0392b; color: #fff; }
+  @media (max-width: 640px) {
+    .header { padding: 26px 20px; border-radius: 0 0 16px 16px; }
+    .header h1 { font-size: 21px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="container" style="padding:0">
+      <h1>复盘日志 · 2026-10-20</h1>
+      <div class="subtitle">当日行情要点、闭环验证、新增规则与数据缺口</div>
+      <div class="meta"><div class="meta-item">日期 <span>2026-10-20</span></div>
+        <div class="meta-item">源 <span>2026-10-20.md</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="nav"><a href="index.html">复盘归档</a>
+      <a href="rules.html">规则全表</a>
+      <a href="data.html">时序数据</a>
+      <a href="findings.html">元发现</a>
+      <a href="journal.html" class="on">日志索引</a>
+      <a href="playbook.html">执行手册</a></div>
+<div class="card"><pre># 2026-10-20（周二）A股短线复盘
+
+## 行情要点
+- 上证 3735.37 ＋0.12%（三连红）／深成指 −0.14%／创业板指 −0.26%／科创50 ＋1.00%／北证50 ＋3.88%／沪深300 −0.54%。
+- 成交 14561.07 亿（1.4561 万亿），放量 185.95 亿，缩量三日后首次放量。
+- 上涨 3778／下跌 1668，占比 67.85%；涨停 54（财联社）—56—57（含 ST）三口径，跌停 7 家（昨日 25—27）。
+- 封板率 65%、炸板 29 只（昨日 70%／20 只）；连板 14 只；连板晋级率 54.54%；**1 进 2 仅 20.0%**。
+- 最高板 4 板（吉大正元，换手板）；九阳股份 12 天 7 板、百洋股份 8 天 6 板（玄学）。
+- 主线：人形机器人 ＋3.12%／＋57.82 亿，**连续第二日资金为正 → 规则 20 确认成立**；新方向消费电子 ＋3.07%／＋28.29 亿（仅「发现」）。
+- 流出端：有色 −27.07 亿、非银 −28.16 亿、电力设备 −35.56 亿、高股息精选 −27.91 亿；低空经济 −10.37 亿（除名期第 2 日）。
+- 两融：10/19 融资余额 24454.96 亿（−62.60 亿，**七连降**，沪 ＋7.98／深 −70.58 首次分化）。
+- **当日异常波动与澄清公告 9 份 → 规则 86 批次降温首次触发**（大业股份、京城股份、长春一东、浙江荣泰、福莱新材降档）。
+
+## 上一期（10/19）8 条清单验证
+✅ 5 / ◐ 3 / ❌ 0 —— 本框架 9 月以来命中率最高的一期。
+- ✅ 机器人第二日资金（A＋B 成立）｜✅ 有效高度回升 3→4 板｜✅ 跌停收敛至 7 家（规则 72 三项复位）｜✅ 新华传媒 −2.50%（规则 87 第二例）｜✅ 两融七连降＋尾盘 ETF 放量＋广度 ＞50%
+- ◐ 炸板 29 只（阈值 30，差 1）｜◐ 白酒资金 −1.52 亿转负（国有大行仍正）｜◐ 昨日涨停股 50.00%（达标）但首板晋级率仅 20% 未过规则 47 闸门
+
+## 定性
+放量普涨 · 主线再确立（进攻型放量）。规则 33／59 三条件首次全中、规则 20 首次确认、规则 72 首次复位——但 4 条硬约束使定性不能兑仓位：量能未回 1.7 万亿、1 进 2 仅 20%、规则 86 降档、规则 82 封顶 1 成。
+
+## 本期新增框架规则（已写入 RULES.md，91—97）
+91 规则 90 双向化｜92 形态定性取决于广度（新，修正 76 的认识）｜93 首板晋级率是修复最后一道闸门（细化 47）｜94 概念嵌套取子概念口径｜95 规则 81 分别计时（细化 81）｜96 定性／仓位解耦（资金总量规则上位优先于量能性质规则）｜97 规则 77／84 改用方向变动型判据（修正阈值型写法）
+
+## 第四块元发现（本期自验证）
+10/19 的元发现（拆成单条件链）**第一次通过实战回测**：单条件写法 5✅／3◐／0❌，上一期复合条件写法 3✅／4◐／1❌；部分兑现的 3 条各自独立失败，未污染其他条件。**下一阶段方向已明确：不是继续拆条件，而是把「数值阈值型」条件升级为「方向变动型」条件**（规则 97 即此产物）。
+
+## 产出
+- 本地：work/duanxian-fupan-20261020.html（107 KB）
+- 资料库节点：Fb5G3i0F5uXB5Dtau55cjS ／ https://www.workbuddy.cn/space/d/Fb5G3i0F5uXB5Dtau55cjS
+
+## 踩坑
+- span 用 &amp;lt;/b&amp;gt; 收尾再现（第 6 次）；另有 9 处我自己注入的乱码英文串（tactic-wise／opera／MSOP／jeweller／prelim／tf／团购／DELTA／GROUP 等），生成后必须跑英文串扫描。
+- 本次未见旧期数据混入，但发现多源尾盘数据不全，所有指数读数已与 neodata 统一行情接口交叉核对。
+
+## 前置动作
+- MEMORY.md 因超过注入上限被截断，本期已将「四、复盘框架累积规则」整节迁出到同目录 **RULES.md**（1—97 条），MEMORY.md 第四节改为指针（新增规则一律追加到 RULES.md 末尾）。主文件由 19.6 KB 降至 5.4 KB。
+</pre></div>
+    <div class="footer">短线交易复盘框架 · 由 gh-pages/sync.py 自动重建并同步到 git · 不构成任何投资建议</div>
+  </div>
+
+</body>
+</html>
