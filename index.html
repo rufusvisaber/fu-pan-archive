@@ -29,8 +29,23 @@
   }
   .meta-item span { color: #e63946; font-weight: 700; }
 
+  .rules-banner {
+    background: #fff; margin-top: 24px; padding: 18px 20px; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 18px;
+    text-decoration: none; color: inherit; border-left: 4px solid #e63946;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .rules-banner:hover { transform: translateX(4px); box-shadow: 0 4px 18px rgba(230,57,70,0.15); }
+  .rb-icon {
+    min-width: 46px; height: 46px; border-radius: 10px; background: #e63946; color: #fff;
+    font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .rb-body { flex: 1; min-width: 0; }
+  .rb-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 3px; }
+  .rb-sub { font-size: 12px; color: #718096; }
+
   .toolbar {
-    background: #fff; margin: 24px 0 8px; padding: 16px 20px; border-radius: 12px;
+    background: #fff; margin: 12px 0 8px; padding: 16px 20px; border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; gap: 14px;
     align-items: center; flex-wrap: wrap;
   }
@@ -100,13 +115,22 @@
       <div class="subtitle">每日复盘按日期归档，点击任意一条查看完整内容</div>
       <div class="meta">
         <div class="meta-item">共 <span>62</span> 篇</div>
+        <div class="meta-item">规则 <span>350</span> 条</div>
         <div class="meta-item">跨度 <span>09.14 — 12.18</span></div>
-        <div class="meta-item">更新于 <span>2026-12-18 17:36</span></div>
+        <div class="meta-item">更新于 <span>2026-12-20 13:13</span></div>
       </div>
     </div>
   </div>
 
   <div class="container">
+    <a class="rules-banner" href="rules.html">
+      <div class="rb-icon">R</div>
+      <div class="rb-body">
+        <div class="rb-title">复盘框架累积规则全表 <span class="tag tag-danger">持续迭代</span></div>
+        <div class="rb-sub">共 350 条 · 每日闭环验证后按编号追加 · 可按编号与关键词检索</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
     <div class="toolbar">
       <input class="search" id="search" type="text" placeholder="搜索日期或关键词，如 2026.11.26 或 机器人…">
       <div class="filter-btns">
