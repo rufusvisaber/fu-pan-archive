@@ -812,10 +812,13 @@ def build_sentiment():
         return 0
     fields = ["date", "weekday", "label", "zt", "dt", "height", "breadth", "amount",
               "ok", "partial", "miss", "note", "source"]
-    with SENTIMENT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
+    try:
+        with SENTIMENT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+    except PermissionError:
+        print(f"[sync] 警告：{SENTIMENT_CSV.name} 被其他进程占用（共享读锁），本次跳过 CSV 磁盘写入，内存数据继续生成 data.html")
 
     labels = [r["date"][5:] for r in rows]
     breadth = [r["breadth"] for r in rows]
