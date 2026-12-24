@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短线交易复盘框架 · 2026.12.24（周四）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    padding: 24px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 32px 40px;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(230,57,70,0.15));
+  }
+  .header h1 { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; color: #a0aec0; margin-top: 6px; }
+  .header .meta { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .header .meta-item {
+    background: rgba(255,255,255,0.08);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #cbd5e0;
+  }
+  .header .meta-item span { color: #e63946; font-weight: 700; }
+  .header .meta-item span.green { color: #2ecc71; }
+
+  .section {
+    background: #fff;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .icon { font-size: 22px; }
+  .sh-0 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+  .sh-1 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .sh-2 { background: linear-gradient(135deg, #2c3e50, #34495e); }
+  .sh-3 { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+  .sh-4 { background: linear-gradient(135deg, #d35400, #e67e22); }
+  .sh-5 { background: linear-gradient(135deg, #16a085, #1abc9c); }
+  .sh-6 { background: linear-gradient(135deg, #2980b9, #3498db); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: #f8f9fa;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    border-bottom: 3px solid #e63946;
+    white-space: nowrap;
+    position: sticky; top: 0;
+  }
+  tbody td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eef0f3;
+    vertical-align: middle;
+  }
+  tbody tr:hover { background: #fff5f5; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  tbody tr:nth-child(even):hover { background: #fff5f5; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-red { background: #ffe0e0; color: #c0392b; }
+  .tag-green { background: #d5f5e3; color: #1e8449; }
+  .tag-orange { background: #fef5e7; color: #d35400; }
+  .tag-blue { background: #e8f0fe; color: #196f3d; }
+  .tag-purple { background: #f4ecf7; color: #7d3c98; }
+  .tag-gray { background: #eee; color: #666; }
+  .tag-dark { background: #2c3e50; color: #fff; }
+  .tag-danger { background: #c0392b; color: #fff; }
+  .tag-warning { background: #f39c12; color: #fff; }
+
+  .stock-name { font-weight: 700; color: #1a1a2e; }
+  .stock-code { font-size: 11px; color: #999; }
+  .signal-up { color: #e63946; font-weight: 700; }
+  .signal-down { color: #2ecc71; font-weight: 700; }
+
+  .logic-box { padding: 24px; background: #fff; }
+  .logic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .logic-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 4px solid #e63946;
+  }
+  .logic-card h4 {
+    font-size: 15px; font-weight: 700; color: #1a1a2e;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .logic-card p { font-size: 13px; color: #555; line-height: 1.7; }
+  .logic-card .key { color: #e63946; font-weight: 700; }
+  .logic-card.green-card { border-left-color: #1abc9c; }
+  .logic-card.green-card .key { color: #1abc9c; }
+  .logic-card.orange-card { border-left-color: #e67e22; }
+  .logic-card.orange-card .key { color: #e67e22; }
+  .logic-card.purple-card { border-left-color: #9b59b6; }
+  .logic-card.purple-card .key { color: #9b59b6; }
+
+  .sub-title {
+    font-size: 15px; font-weight: 700; color: #1a1a2e;
+    margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid #e63946;
+  }
+  .sub-note { font-size: 12.5px; color: #666; margin-bottom: 8px; }
+
+  .alert-box {
+    margin: 16px 24px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .alert-danger { background: #fff5f5; border: 1px solid #fab1a0; color: #c0392b; }
+  .alert-warning { background: #fef9e7; border: 1px solid #ffeaa7; color: #d35400; }
+  .alert-info { background: #eef7ff; border: 1px solid #74b9ff; color: #2c3e50; }
+  .alert-success { background: #eafaf1; border: 1px solid #2ecc71; color: #1e8449; }
+
+  .footer {
+    text-align: left;
+    padding: 24px 32px;
+    font-size: 12.5px;
+    color: #666;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    line-height: 1.9;
+  }
+  .footer .disc { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #ddd; color: #999; }
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .header { padding: 20px; }
+    .header h1 { font-size: 20px; }
+    .logic-grid { grid-template-columns: 1fr; }
+    table { font-size: 11px; }
+    thead th, tbody td { padding: 8px 4px; }
+  }
+
+  .text-left { text-align: left; }
+  .font-bold { font-weight: 700; }
+  .color-red { color: #e63946; }
+  .color-green { color: #2ecc71; }
+</style>
+</head>
+<body><div class="container">
+<div class="header">
+  <h1>短线交易复盘框架 · 2026.12.24（周四）</h1>
+  <div class="subtitle">地量弱修复 · 机器人主线候选爆发（广度 V 型反弹 · 防御撤离高低切 · 高度受限 · 两融旧数据再剔除）</div>
+  <div class="meta">
+    <div class="meta-item">📅 12.24 周四</div>
+    <div class="meta-item">涨停 <span>66</span>（含 ST；剔 ST 62）</div>
+    <div class="meta-item">跌停 <span class="green">31</span></div>
+    <div class="meta-item">封板率 <span>58.93%</span>（炸板 27；剔 ST 73%）</div>
+    <div class="meta-item">成交 <span>1.20 万亿</span> 缩量 1127 亿</div>
+    <div class="meta-item">连板晋级 <span>20%</span>（3 板以上口径）</div>
+    <div class="meta-item">连板 <span>8 只</span>（三连板以上 1）</div>
+    <div class="meta-item">最高板 <span>3 板</span>（广东鸿图；粤宏远 A 炸板）</div>
+    <div class="meta-item">涨跌 <span>2943</span>／<span class="green">2383</span>（广度 52%）</div>
+    <div class="meta-item">指数 沪 <span class="red">+0.14%</span>／深 <span class="red">+0.39%</span>／创 <span class="red">+0.48%</span>／科50 <span class="red">+1.35%</span></div>
+    <div class="meta-item">情绪周期：<span>地量弱修复 · 机器人主线候选爆发</span></div>
+  </div>
+</div>
+
+<div class="section-header sh-0"><span class="icon">✅</span> 〇、昨日（12/23 周三）清单验证：二✅一◐零❌，两条✅全单向可证伪且预期走 A 方向锚重走 A，10/15 元发现第十七次印证</div>
+<div class="sub-note">判定口径：①涨停 <span class="color-red">66 只</span>（westock changedist 含 ST 口径，<span class="color-red">判定侧采用</span>）／69 只（交易所口径）／65 只（东财）／63 只（金融界）／62 只（财联社剔 ST 退市），并列不统一；②跌停 31 只（westock／金融界）／30 只（东财），并列；③封板率 58.93%、炸板 27 只、炸板率 24.11%（含 ST 口径，<span class="color-red">判定侧采用</span>）／封板率 73%、62 股涨停、23 股封板未遂（财联社剔 ST 退市），并列；④广度＝上涨 2943／（2943＋2383＋258）≈<span class="color-red">52.6%</span>（westock upRatio 记 52%，<span class="color-red">判定侧采用</span>），较上日 12.8% <span class="color-red">回升约 39.8 个百分点</span>、上涨家数 717→2943；⑤晋级率按规则 252／292／353／365／370 写死分母——连板股晋级率 <span class="color-red">20%</span>（不含 ST 退市，昨日 5 只连板仅广东鸿图 1 只晋级、3 板以上口径），一进二官方分母未取得（数据缺口），两口径不可混用；⑥昨日涨停股今日平均 +1.60%、高开率 50%、获利率 59%（单源，按规则 357 三源交叉验证不足，只作定性、不判回暖）；⑦两融：<strong>「截至 12/24 两融余额 25416.83 亿创历史新高、+101.20 亿、连续 4 日增加累计 +423.17 亿」经核为 2025 年同月同日旧数据序列</strong>——其 25416.83 亿恰等于上期整源剔除的 2025/12/23「两融 25315.63 亿」＋101.20 亿，且与已确认的 2026/12/22 两市融资 21868.57 亿量级差逾 3300 亿，<span class="color-green">整源剔除、列数据缺口、不判杠杆方向（规则 368 第二次实证）</span>；⑧主力资金按规则 304／355 写死申万一级盘后口径，全市场主力净额 -9.98 亿（东财）／-7.94 亿（全市场明细）／-12.91 亿（申万合计）并列，规则 117 部分执行；⑨P1-1、P1-2 为结构记录、P2-1 为反向属性条目，均不计入命中率。上一交易日为 12/23，间隔 1 个交易日，做完整闭环。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:56px">优先级</th><th style="width:180px">上期判据</th><th style="width:360px">今日读数</th><th style="width:80px">结果</th><th>框架级规则修正</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-danger">P0-1</span><br><span style="color:#999">预期走 A</span></td><td class="text-left"><strong>广度止跌回稳：</strong>上涨 ≥1500 且广度 ≥25% → 止跌待续 A；上涨 ＜1000 或广度 ＜15% → 退潮深化 B；中间 ◐</td><td class="text-left">上涨 <span class="color-red">2943</span> ≥1500、广度 <span class="color-red">52%</span> ≥25%，两项 A 条件大幅达标；较上日 12.8% 回升约 39.8 个百分点、上涨 717→2943，指数全部收红。但成交 1.20 万亿续创年内新低、封板率仅 58.93%、昨日涨停股平均仅 +1.60%。</td><td class="text-left"><span class="tag tag-red">✅ A</span></td><td class="text-left">二次探底次日广度 V 型反弹、方向锚在修复日重走 A（规则 352 再实证）→ 立<strong>规则 371</strong>：广度单日大幅反弹但量能续创地量＋封板率 ＜60%＋昨日涨停溢价 ＜2%＋高度下移记「地量弱修复（无增量）」，单日方向达标不自动升档、贝塔仍 0 成，须连续两日站稳＋量能回补＋权重确认。</td></tr>
+<tr><td><span class="tag tag-danger">P0-2</span></td><td class="text-left"><strong>防御端资金真伪：</strong>银行或食品饮料单日主力净流入 ≥5 亿且科技端续流出 → A（防御真回流）；银行／食品饮料转流出且科技端转净流入 → B（高低切回摆）；其余 ◐</td><td class="text-left">申万一级银行 <span class="color-green">−9.90 亿</span>、食品饮料 <span class="color-green">−10.05 亿</span>、家用电器 −20.17 亿全面转净流出，大消费领跌；成长端机械设备 <span class="color-red">+42.06 亿</span>、汽车 +30.57 亿、人形机器人概念 +91.01 亿大额承接，B 两项达标。</td><td class="text-left"><span class="tag tag-red">✅ B</span></td><td class="text-left">防御撤离与成长低位承接同步发生，但流入集中在机器人新载体而非前期冻结的光模块机构票 → 立<strong>规则 372</strong>：高低切回摆须拆「新载体承接」与「原冻结链解冻」两格，仅新载体承接不得据以解冻电子／通信概念端与行业端（规则 361／367 落地）。</td></tr>
+<tr><td><span class="tag tag-danger">P0-3</span></td><td class="text-left"><strong>算力硬件止跌：</strong>光模块三剑客＋长鑫科技止跌且电子／通信单日净流出收窄至 ＜50 亿或转正 → A；续净流出 ≥80 亿且科创50 收绿 → B；其余 ◐</td><td class="text-left">科创50 <span class="color-red">+1.35%</span> 收红终结日线五连阴（B 的「科创50 收绿」不成立）；光模块「易中天」早盘集体下跌，天孚通信跌近 4%、新易盛跌超 2%、中际旭创小幅跟跌但主力 +5.03 亿居首；电子／通信一级资金精确值未取得，A 的「硬件止跌＋流出收窄」无法确认 → ◐。</td><td class="text-left"><span class="tag tag-orange">◐ 缺口</span></td><td class="text-left">指数层企稳与拥挤机构票层失血首次分离，中际旭创资金流入居首却股价未转强；按规则 314／361／372 冻结期内单日资金回流只作结构记录，须连续两日＋电子／通信一级资金转正才评估解冻，不因科创50 翻红提前解冻。</td></tr>
+<tr><td><span class="tag tag-blue">P1-1</span><br><span style="color:#999">结构记录</span></td><td class="text-left"><strong>权重与均线修复：</strong>沪深300 收复 4000＋上证收复 5、10 日均线 → A；三大权重全绿或上证失守 3568 → B；其余 ◐</td><td class="text-left">沪深300 <span class="color-red">3929.50／+0.00%</span> 未收复 4000、上证 <span class="color-red">3583.72／+0.14%</span> 最低 3568.09 精准守住 3568 观察位；上证50 −0.20% 收绿、深成／创业板／科创50 收红，非「三大权重全绿」且未失守 3568，A、B 两侧均未达 → ◐（结构记录不计入）。</td><td class="text-left"><span class="tag tag-gray">◐ 结构</span></td><td class="text-left">上证精准守住 3568 观察位、权重层上证50 仍收绿，构成规则 351「个股普涨·权重缺席」与规则 362「ETF 尾盘放量只记承接」组合；升档仍须权重层确认，沪深300 4000 与上证 3600 为下一观察位。</td></tr>
+<tr><td><span class="tag tag-blue">P1-2</span><br><span style="color:#999">结构记录</span></td><td class="text-left"><strong>接力厚度：</strong>连板股总数 ≥8 且一进二 ≥25%（写死分母）＋最高板 ≥5 → A；连板股总数 ≤5 或连板晋级率 ＜10% → B；其余 ◐</td><td class="text-left">连板股总数 <span class="color-red">5→8 只</span>、连板晋级率 <span class="color-red">9.09%→20%</span> 修复，但剔 ST 最高板由 5 板降至 <span class="color-green">3 板</span>（广东鸿图；粤宏远 A 尾盘炸板止步 5 连板，收 +9.04%、盘中炸板 34 次、换手 38.06%）；一进二官方分母缺失，A、B 均未达 → ◐（结构记录不计入）。</td><td class="text-left"><span class="tag tag-gray">◐ 结构</span></td><td class="text-left">连板总数与晋级率回升但高度塌陷 → 立<strong>规则 373</strong>：记「厚度修复高度下移」，不作接力企稳证据；高换手博弈型最高标（炸板 ≥10 次＋换手 ＞30%＋龙虎榜机构与营业部方向背离）次日按断板概率处理（规则 356／365／370 高度端补全）。</td></tr>
+<tr><td><span class="tag tag-gray">P2-1</span><br><span style="color:#999">反向不计入</span></td><td class="text-left"><strong>反向属性·风险偏好回摆：</strong>玄学载体降温＋机器人／光刻机／水产 2 板同线 ≥3 只且核心封成比 ≥5% → A（投机回摆）；玄学继续活跃＋主线真空 → B；驻留 ◐</td><td class="text-left">玄学「羊字辈」分化：东方海洋 2 连板（人气榜第一）、海洋王 6 天 4 板仍活跃，但情绪风向标九阳股份午后封死跌停（主力 −21.24 亿、龙虎榜净卖 7.7 亿）；机器人端 33 只封板、2 板同线广东鸿图／铁流股份／宇环数控／联域股份／中重科技 ≥3 只成组，机械设备＋汽车资金双正。玄学未整体降温、机器人属主线候选首日，驻留 ◐ 偏 A。</td><td class="text-left"><span class="tag tag-orange">◐ 反向</span></td><td class="text-left">规则 363「主线真空双确认」出现松动：防御端全面撤离、玄学风向标跌停、机器人首日成组，主线状态由「双确认真空」转为「机器人候选主线首日」；按规则 354 事件／产业催化首日只记候选，须连续两日成组＋核心封板质量达标才授额度（规则 118 镜像）。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-danger"><strong>📌 闭环定性：</strong>计分三条＝<span class="color-red">2✅／1◐／0❌</span>（P1-1 结构 ◐、P1-2 结构 ◐、P2-1 反向 ◐ 均不计入）。两条 ✅ 为 P0-1 广度止跌 A、P0-2 防御撤离＋成长承接 B，唯一 ◐ 是算力硬件端需多源判定的 P0-3。<span class="color-red">10/15 元发现第十七次印证</span>——两条 ✅ 全是单向可证伪状态类（上涨家数＋广度、银行／食品饮料资金转流出＋机械／汽车转流入），唯一 ◐ 是需多格／缺口判定的复合类，与历史十六次一致；P0-1「预期走 A」在二次探底次日兑现，证明规则 352 方向锚在修复日重走 A，但单日极值不自动升档（规则 359／371）。上期按规则 359／366／368 维持贝塔 0 成与两融旧数据剔除，今日广度 12.8%→52%、完整回避误判杠杆方向。</div>
+
+<div class="section-header sh-1"><span class="icon">📊</span> 一、题材全景：人形机器人／减速器／汽配全线爆发成唯一主线，网安量子第二梯队，消费与有色钨领跌，粤宏远 A 高换手炸板</div>
+<div class="sub-note">指数与成交：上证 <span class="color-red">3583.72／+0.14%</span>（+5.09 点，成交 5403.69 亿）、深成 <span class="color-red">10478.06／+0.39%</span>（6579 亿）、创业板 <span class="color-red">2238.04／+0.48%</span>（3001 亿）、科创50 <span class="color-red">1263.06／+1.35%</span>（终结日线五连阴）、科创综指 +1.62%、北证50 <span class="color-red">796.15／+1.83%</span>、沪深300 <span class="color-red">3929.50／+0.00%</span>（+0.05 点）、上证50 <span class="color-green">−0.20%</span>。沪深两市成交 <span class="color-green">11982.70 亿</span>（1.20 万亿），较前日 13110.17 亿缩量 1127.47 亿（−8.60%），刷新 11/19 创下的年内地量纪录、为 2025 年 6 月 18 日以来最低，较 1/14 历史天量 39414.84 亿萎缩近七成；沪深北三市 12058 亿。上涨 2943／下跌 2383／平盘 258，广度约 <span class="color-red">52%</span>。收盘涨停 66（含 ST）／62（剔 ST）、跌停 31、封板率 58.93%、炸板 27。尾盘宽基 ETF 集中放量：科创50ETF 易方达 108.9 亿、科创50ETF 华夏 80.18 亿、沪深300ETF 华泰柏瑞 83.35 亿（前日近 200 亿大幅回落）、中证1000ETF 华夏 45.85 亿换手 58.72%。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">方向</th><th style="width:96px">强度</th><th>核心表现与催化</th><th style="width:210px">框架定性</th></tr></thead>
+<tbody>
+<tr><td><strong>人形机器人／减速器／汽配</strong></td><td><span class="tag tag-red">唯一主线</span></td><td class="text-left">机器人标签 33 只封板、近 60 股涨停或涨超 10%；斯菱智驱／恒工精密／翔楼新材／正强股份 20CM 涨停，铁流股份 8 天 4 板、广东鸿图 3 连板、宇环数控／联域股份／中重科技 4 天 2 板，秦川机床／双环传动／光洋股份／文灿股份／银轮股份／模塑科技／征和工业／北特科技／雷赛智能封板，绿的谐波 +13.53%。催化：宇树科技 G1-D 双臂部署汽配工厂、Figure 推出「The Loop」部署 400 台 Figure 03、九部门《国家人形机器人产业标准体系建设指南（2026 版）》、GB 4094—2026 汽车操纵件强制国标。</td><td class="text-left">人形机器人主力 <span class="color-red">+91.01 亿</span>、机器人概念 +54.40 亿、减速器 +34.87 亿；机械设备 +42.06 亿／汽车 +30.57 亿居申万一级前二。按规则 354 首日只记<strong>候选主线</strong>，须连续两日成组＋核心封板质量达标才授额度。</td></tr>
+<tr><td><strong>网络安全／量子科技／电子身份证</strong></td><td><span class="tag tag-orange">第二梯队</span></td><td class="text-left">恒宝股份 4 天 3 板、东信和平 5 天 3 板、天融信 4 天 2 板、信雅达 4 天 2 板，楚天龙／电科数字／智微智能涨停，宇信科技 +15.52%、国盾量子 +4.94%。催化：2026 量子产业大会提出超算、智算、量算「三算融合」，派拓网络 Unit 42 预警全年事件响应案例量有望增超 30%。</td><td class="text-left">人工智能／量子科技概念主力均超 +26 亿，计算机跻身申万一级领涨前三；但 12/22 网安已按规则 360 事件证伪除名，本轮只记反复活跃、不授额度。</td></tr>
+<tr><td><strong>玄学「羊字辈」与高位分歧</strong></td><td><span class="tag tag-orange">分化</span></td><td class="text-left">东方海洋 2 连板再创阶段新高（同花顺人气榜第一）、海洋王 6 天 4 板、澳洋健康／光洋股份涨停；但前期情绪风向标九阳股份午后封死跌停（主力 −21.24 亿），粤宏远 A 盘中反复炸板 34 次、收 +9.04% 止步 5 连板（公司 12/23 澄清机器人相关供货占收入不足 1%）。</td><td class="text-left">玄学端仍充当场内看空期权但风向标跌停＝分化信号；粤宏远 A 属规则 356／347 高换手博弈型＋澄清次日断板实证，只作情绪温度计。</td></tr>
+<tr><td><strong>3D 打印／工业母机</strong></td><td><span class="tag tag-orange">局部脉冲</span></td><td class="text-left">东睦股份涨停、华曙高科 +17.68%；秦川机床、宇环数控、国茂股份、柯力传感等通用设备方向同步活跃，板块涨 2.67%。</td><td class="text-left">与机器人零部件高度重叠的扩散分支，仅作主线内部结构记录，不单独授额度。</td></tr>
+<tr><td><strong>大消费／白酒／海南／油气</strong></td><td><span class="tag tag-green">领跌两市</span></td><td class="text-left">白酒板块领跌、皇台酒业单日跌超 8%，国光连锁／西安饮食／国芳集团／阳光乳业／惠发食品／良品铺子回落；海南自贸区、油气开采、乳业、旅游酒店、猪肉、煤炭开采加工跌幅居前。国内汽、柴油 12/24 24 时起每吨下调 275 元、270 元，利空炼油与油气开采。</td><td class="text-left">家用电器 <span class="color-green">−20.17 亿</span>、农林牧渔 −10.37 亿、食品饮料 −10.05 亿居净流出前列；前期防御消费进入兑现调整（规则 367 价涨钱出后的资金撤离兑现）。</td></tr>
+<tr><td><strong>算力硬件／光模块／有色钨</strong></td><td><span class="tag tag-green">内部背离</span></td><td class="text-left">「易中天」集体下跌，天孚通信跌近 4%、新易盛跌超 2%、中际旭创小幅跟跌（但主力 +5.03 亿居两市首位、回应称在手订单充裕）；有色·钨翔鹭钨业／章源钨业下挫，有色金属 −10.24 亿。</td><td class="text-left">规则 361／372 冻结期内光模块单日资金回流只作结构记录，指数层科创50 翻红不等于机构票解冻；电子／通信一级资金精确值列数据缺口。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-info"><strong>📌 题材层定性：</strong>今日为<span class="color-red">地量弱修复下的单一题材结构性行情</span>——指数全部收红、广度 52%，但成交 1.20 万亿续创年内新低、封板率仅 58.93%、昨日涨停股次日平均仅 +1.60%（获利率 59%），涨停主要靠「无卖盘」而非「抢筹」。人形机器人链是唯一形成广度与资金合力的方向（+91.01 亿、33 只封板、机械／汽车双居行业流入前二），按规则 354 登记<strong>候选主线</strong>、额度仍 0；网安量子为第二梯队、玄学分化；防御消费由「价涨钱出」转为「价跌钱出」的资金撤离。<strong>主线额度维持 0，待连续两日成组核验。</strong></div>
+<div class="section-header sh-2"><span class="icon">🎯</span> 二、个股定位：连板总数回升至 8 只但高度降至 3 板，粤宏远 A 炸板 34 次止步 5 连板，资金向机器人零部件与「东字头」集中</div>
+<div class="sub-note">连板梯队（剔 ST，财联社口径）：<strong>3 板</strong> 广东鸿图（002101，汽配／机器人，唯一三连板以上、昨日 5 只连板中唯一晋级者）；<strong>2 板</strong> 合富中国（603122）、德豪润达（002005）、恒宝股份（002104）、东信和平（002017）、东方海洋（002086）、嘉美包装（002969）、爱丽家居（603221）；<strong>非严格连板高标</strong> 铁流股份 8 天 4 板、海洋王 6 天 4 板、恒宝股份 4 天 3 板、东信和平 5 天 3 板、天融信 4 天 2 板、信雅达 4 天 2 板、宇环数控／联域股份／中重科技 4 天 2 板、日辰股份／大庆华科 3 天 2 板。连板股总数 <span class="color-red">8 只</span>（上日 5 只）、三连板及以上 1 只、连板晋级率 <span class="color-red">20%</span>（不含 ST 退市，昨日 5 只连板仅广东鸿图 1 只晋级）。含 ST 口径另有 *ST 春兴（002547）5 连板、ST 海王／ST 如意首板，与剔 ST 口径并列不统一。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:110px">定位</th><th style="width:150px">代表标的</th><th>关键读数与资金</th><th style="width:210px">生态含义</th></tr></thead>
+<tbody>
+<tr><td><strong>高换手炸板高度</strong></td><td>粤宏远 A（000573）</td><td class="text-left">机器人概念前连板龙头，盘中最高 7.43 元、反复炸板 <span class="color-green">34 次</span>，收 7.36 元／<span class="color-red">+9.04%</span> 止步 5 连板；换手率 <span class="color-red">38.06%</span>、成交 10.92 亿（远高于 21／22 日一字板时 1.44%／0.96%），龙虎榜净买 1.19 亿、机构净买 <span class="color-red">+1.64 亿</span>（4 个机构席位全买）、华泰江阴福泰路 −3007 万。12/14 以来累涨超 82%、17—23 日走出 5 连板，公司 12/23 澄清收购标金旺达机器人相关供货占收入不足 1%。</td><td class="text-left">规则 356／347／373 高换手博弈型＋澄清次日断板：机构与营业部方向背离，只作情绪温度计、不转实不建仓；断板后机器人趋势核心承接为明日关键。</td></tr>
+<tr><td><strong>新晋连板高度</strong></td><td>广东鸿图（002101，3 板）</td><td class="text-left">昨日 5 只连板中<span class="color-red">唯一晋级者</span>，3 连板报 9.69 元、近三日累涨 33.10%；主营精密铝合金压铸件，中报汽车零部件及配件收入占比 98.12%，滚动市盈率 30.15 倍，午后放量晋级成为板块最高连板标的。</td><td class="text-left">规则 373「厚度修复高度下移」：接替粤宏远 A 成为剔 ST 最高板但仅 3 板，机器人主线成色看明日能否向上打开空间＋2 板梯队扩容。</td></tr>
+<tr><td><strong>机器人 20CM 与资金抱团</strong></td><td>斯菱智驱、恒工精密、翔楼新材、光洋股份、宁波东力</td><td class="text-left">斯菱智驱（301550）20CM 涨停、主力 +3.37 亿但龙虎榜净卖 <span class="color-green">−3.43 亿</span>（财通新昌江滨西路 −2.14 亿、国泰海通杭州滨江 −1.38 亿，机构 +5602 万）；光洋股份（002708）涨停、主力 <span class="color-red">+3.65 亿</span> 居个股净流入首位（占成交 +34.8%）；宁波东力 +3.32 亿、蓝思科技 +3.55 亿、宇树科技-W +3.37 亿、三花智控获大资金 +3.75 亿、绿的谐波获大资金 +5.55 亿（股价 +13.53%）。</td><td class="text-left">资金集中涌入机器人零部件低位首板，但斯菱智驱营业部大幅派发、机构净买前三含云天励飞／恒工精密被机构净卖，板块内部分歧已现，属候选主线首日抢筹。</td></tr>
+<tr><td><strong>玄学分化与情绪负向</strong></td><td>东方海洋、九阳股份、海洋王</td><td class="text-left">东方海洋（002086）2 连板报 7.61 元、换手 43.01%、龙虎榜净买 +820 万（机构净买 <span class="color-red">+3.48 亿</span>、深股通净卖 <span class="color-green">−3.07 亿</span>），居同花顺人气榜第一；海洋王 6 天 4 板；九阳股份（002242）午后封死跌停，主力净流出 <span class="color-green">−21.24 亿</span>、龙虎榜净卖 7.7 亿占成交 14.74%，居净流出首位。</td><td class="text-left">东方海洋续强但深股通大额派发，九阳股份跌停＝前期玄学风向标负反馈，按规则 363／369 玄学端仍属看空期权、不授主线。</td></tr>
+<tr><td><strong>网安量子龙虎榜吸金</strong></td><td>东信和平、模塑科技、恒宝股份</td><td class="text-left">龙虎榜净买入前三：东信和平（002017）+1.89 亿（华泰深圳彩田路 +5867 万、深股通 +3933 万）、模塑科技（000700）+1.62 亿（开源西安西大街 +1.06 亿）、恒宝股份（002104）+1.51 亿；证通电子 −2.23 亿（国泰海通北京安贞门 −9401 万）。模塑科技涨停当日控股股东预披露减持 ≤3.00%。</td><td class="text-left">游资席位华泰深圳彩田路 +1.63 亿、国泰海通北京安贞门 +1.30 亿、国信浙江互联网 +9416 万集中网安量子；模塑科技「涨停＋减持」按规则三风险澄清处理。</td></tr>
+<tr><td><strong>机构重仓背离</strong></td><td>中际旭创、天孚通信、新易盛</td><td class="text-left">中际旭创（300308）主力净流入 <span class="color-red">+5.03 亿</span> 居两市首位却股价小幅跟跌；天孚通信跌近 4%、新易盛跌超 2%，光模块「易中天」集体走弱；公司回应称在手订单充裕、明年下半年出货新产品。</td><td class="text-left">规则 361／372 冻结期内资金逆势回流不改机构票失血格局，指数层科创50 翻红与个股层背离并列记录、不提前解冻。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-info"><strong>📌 个股层定性：</strong>连板梯队由「孤苗 5 板」切换为「8 只连板＋3 板最高」，<span class="color-red">厚度回升但高度下移</span>（规则 373），核心原因是粤宏远 A 高换手炸板止步 5 连板、广东鸿图独挑 3 板。资金主线从玄学「东字头＋羊字辈」切向机器人零部件（光洋股份／宁波东力／斯菱智驱／绿的谐波），龙虎榜机构小幅净买入 2.36 亿（25—27 只席位、净买 15 只／净卖 10 只，61 只／48 只两口径上榜并列），北向沪深股通专用席位净卖 −3.43 亿。斯菱智驱营业部净卖 −3.43 亿、九阳股份跌停 −21.24 亿、模塑科技涨停叠加减持，是需重点回避的三类个股风险。</div>
+
+<div class="section-header sh-3"><span class="icon">⚠️</span> 三、风险澄清／异动监控：面值退市与 *ST 连续跌停密集，两融「历史新高」跨年旧数据再剔除，涨停叠加减持与解禁集中</div>
+<div class="sub-note">今日风险端分四类：①面值退市与 *ST 连续跌停；②两融旧数据甄别（规则 368 第二次实证）；③解禁与控股股东减持（含「涨停＋减持」组合）；④成交地量与高位炸板。以下均为公开公告与媒体转述整理，涉及退市与立案以交易所及公司正式公告为准。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">风险类型</th><th style="width:150px">涉及标的／数据</th><th>关键事实</th><th style="width:190px">框架处置</th></tr></thead>
+<tbody>
+<tr><td><strong>面值退市强制</strong></td><td>*ST 亿晶（600537）、*ST 航图、山鹰国际（600567）</td><td class="text-left">*ST 亿晶收 0.35 元、连续 12 日低于 1 元、市值 4.14 亿连续 2 日低于 5 亿，公告明示「即使后续 8 个交易日连续涨停也将触及 20 日低于 1 元」交易类强制退市（不入整理期），重整申请未获受理；*ST 航图收盘价首次低于 1 元且市值首次低于 3 亿元，股票及可转债可能终止上市；山鹰国际收 0.64 元、连续 14 日低于 1 元，已发第六次退市风险提示，实控人吴明武因涉嫌内幕交易、短线交易被证监会立案。</td><td class="text-left">一律永久排除，不因「低价反弹／重整预期」建仓；济高发展主要银行账户被冻结，12/25 起复牌并被实施其他风险警示。</td></tr>
+<tr><td><strong>*ST 连续跌停群</strong></td><td>*ST 发展、*ST 启环、*ST 华西、福星股份、美邦服饰、荣盛发展</td><td class="text-left">*ST 发展连续 <span class="color-green">11 日</span> 跌停、*ST 启环／*ST 华西连续 10 日、*ST 亿晶连续 9 日、福星股份连续 6 日、美邦服饰／荣盛发展连续 5 日、天普股份连续 4 日、山鹰国际连续 3 日、立航科技／中公教育连续 2 日；跌停群中低价保壳困难股占多数。</td><td class="text-left">跌停 31 只按「新增／残余」拆格（规则 233），存量连续跌停不计入当日新增卖压、但构成明确风险方向。</td></tr>
+<tr><td><strong>两融旧数据甄别</strong></td><td>「两融 25416.83 亿创历史新高」整源</td><td class="text-left">上证报／证券时报当日发布「截至 12/24 两融余额 25416.83 亿、+101.20 亿、连续 4 日增加累计 +423.17 亿、占流通市值 2.59%」「融资 25247.23 亿、电子获融资净买入 23.6 亿居首」，与 12/23 整源剔除的 2025/12/23「两融 25315.63 亿」严格相差 101.20 亿，且与 2026/12/22 两市融资 21868.57 亿量级差逾 3300 亿 → <span class="color-green">判定为 2025 同月同日旧数据序列</span>。</td><td class="text-left">按<strong>规则 368</strong> 整源剔除，12/24 两融列 T＋1 数据缺口、不判杠杆方向、不以「历史新高」叙事切杠杆开关；立<strong>规则 374</strong> 固化序列连续性校验。</td></tr>
+<tr><td><strong>解禁压力</strong></td><td>新研股份、博源化工、健信超导等 9 家</td><td class="text-left">12/24 共 9 家公司限售股解禁，合计 13.18 亿股、市值 61.75 亿元；新研股份 9.35 亿股（占总股本 28.41%、解禁市值 21.31 亿，来自 2025/12/24 重整资本公积转增）、博源化工 3.33 亿股（22.14 亿）、健信超导 4353 万股（25.96%、13.79 亿）居前，另含东方海洋。</td><td class="text-left">解禁市值与个股当日涨停／资金流入交叉核对（东方海洋同日解禁＋深股通净卖 −3.07 亿），不因题材热度忽视筹码供给。</td></tr>
+<tr><td><strong>涨停叠加减持</strong></td><td>模塑科技（000700）、良品铺子、光华科技等</td><td class="text-left">模塑科技涨停当日控股股东江阴模塑集团预披露减持 ≤2754 万股（3.00%）；光华科技控股股东累计减持 610 万股（1.30%）；海辰药业股东预披露减持 ≤1.65%；东来技术出售回购股份；良品铺子三日涨幅偏离值累计达 20% 发异动公告、动态市盈率 191.34 对行业均值 20.78；减持预警雷达涉顾家家居、安集科技、芯源微等。</td><td class="text-left">「涨停＋减持预披露」组合不追高、不建仓；异动高估值标的仅作结构记录。</td></tr>
+<tr><td><strong>高换手澄清与地量</strong></td><td>粤宏远 A、九阳股份、成交 1.20 万亿</td><td class="text-left">粤宏远 A 澄清机器人供货占比不足 1% 后尾盘炸板 34 次止步 5 连板；九阳股份午后跌停；沪深两市成交 1.20 万亿刷新年内新低、封板率 58.93%、昨日涨停股次日平均仅 +1.60%（获利率 59%）。</td><td class="text-left">规则 347／356／371 高换手澄清标的不转实、地量弱修复不给仓位豁免；成交未回补前不判增量牛。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-warning"><strong>📌 风险端定性：</strong>今日无新增监管立案类集中爆发，但<span class="color-green">面值退市与 *ST 连续跌停构成最明确的负向区块</span>，且涨停叠加减持（模塑科技）、解禁（新研股份等 9 家 61.75 亿）、高换手澄清炸板（粤宏远 A）三类结构与主线候选首日并行。两融「历史新高」为跨年旧数据，<strong>杠杆端继续按数据缺口处理、不判方向</strong>；地量 1.20 万亿＋封板率 58.93%＋昨日涨停溢价 +1.60% 三格共同确认「无增量弱修复」，不因指数全红放松风控。</div>
+<div class="section-header sh-4"><span class="icon">🧠</span> 四、复盘核心逻辑框架（①题材逻辑 ②资金逻辑 ③情绪逻辑 ④情绪周期定位 ⑤规则新增 ⑥明日计划框架）</div>
+<div class="sub-title">① 题材逻辑：地量弱修复下机器人链成唯一候选主线，防御消费由价涨钱出转为资金撤离，高度换手塌陷</div>
+<div class="logic-grid">
+<div class="logic-card"><h4>地量弱修复（新规则 371）</h4><p>广度 12.8%→<span class="color-red">52%</span>、上涨 717→2943、指数全部收红，但成交 1.31→<span class="color-green">1.20 万亿</span> 续创年内新低、封板率仅 58.93%、昨日涨停股次日平均仅 +1.60%、剔 ST 最高板 5→3 板。<span class="color-red">涨停靠「无卖盘」而非「抢筹」</span>，属地量单一题材结构性强势、非全面回暖；单日方向达标不自动升档，贝塔 0 成维持（规则 352／359／366）。</p></div>
+<div class="logic-card"><h4>新载体承接≠原链解冻（新规则 372）</h4><p>银行 <span class="color-green">−9.90 亿</span>、食品饮料 −10.05 亿、家电 −20.17 亿全面撤离，而机械设备 <span class="color-red">+42.06 亿</span>、汽车 +30.57 亿、人形机器人概念 +91.01 亿承接；但前期冻结的「易中天」光模块仍集体下跌，中际旭创 +5.03 亿流入居首却股价未转强。高低切回摆须拆「新载体承接」与「原冻结链解冻」两格，不据机器人流入解冻电子／通信（规则 361／367）。</p></div>
+<div class="logic-card"><h4>候选主线首日（规则 354／369）</h4><p>机器人链 33 只封板、近 60 股涨停或涨超 10%，2 板同线广东鸿图／铁流股份／宇环数控／联域股份／中重科技 ≥3 只成组、机械设备＋汽车双居行业资金流入前二，产业催化密集（宇树 G1-D 入汽配厂、Figure 400 台机群、九部门标准指南、GB 4094 国标）。但属爆发首日，按规则 354 只登记<strong>候选主线</strong>、额度 0，须连续两日成组＋核心封板质量达标才授额度。</p></div>
+<div class="logic-card"><h4>厚度修复高度下移（新规则 373）</h4><p>连板股总数 5→<span class="color-red">8 只</span>、晋级率 9.09%→20% 修复，但粤宏远 A 盘中炸板 34 次、换手 38.06%、收 +9.04% 止步 5 连板（12/23 澄清机器人供货不足 1%），剔 ST 最高板降至 3 板（广东鸿图，昨日 5 只连板中唯一晋级者）。高度塌陷与厚度回升并存，只作结构记录、不判接力企稳（规则 356／365／370）。</p></div>
+</div>
+
+<div class="sub-title">② 资金逻辑：全市场主力小幅净流出约 10 亿，资金由防御消费切向机器人零部件，两融「历史新高」旧数据整源剔除</div>
+<div class="logic-grid">
+<div class="logic-card"><h4>全市场主力净额与结构</h4><p>全市场主力净额 <span class="color-green">−9.98 亿</span>（东财）／−7.94 亿（全市场明细）／−12.91 亿（申万合计）三口径并列不统一（规则 117 部分执行）；超大单 +35.23 亿、大单 −45.21 亿、中单 −71.18 亿、小单 +81.16 亿，净流入 2409 只／净流出 3053 只。申万一级仅机械设备 <span class="color-red">+42.06 亿</span>、汽车 +30.57 亿两行业显著净流入；净流出前列家用电器 −20.17 亿、电力设备 −17.04 亿、农林牧渔 −10.37 亿、有色金属 −10.24 亿、食品饮料 −10.05 亿、银行 −9.90 亿、国防军工 −9.74 亿、交通运输 −7.00 亿。</p></div>
+<div class="logic-card"><h4>概念端资金集中</h4><p>人形机器人主力 <span class="color-red">+91.01 亿</span>（涨幅 3.87%）、机器人概念 +54.40 亿、减速器 +34.87 亿（涨幅 5.76%），汽车电子／机器人执行器／人工智能／量子科技均超 +26 亿；净流出集中国企改革、有色金属、央企改革概念。个股净流入前列：中际旭创 +5.03 亿、摩尔线程-U +4.41 亿、宇信科技 +4.34 亿、光洋股份 +3.65 亿、蓝思科技 +3.55 亿、宇树科技-W +3.37 亿、宁波东力 +3.32 亿；净流出前列：九阳股份 <span class="color-green">−21.24 亿</span>、天孚通信、新易盛、宁德时代。</p></div>
+<div class="logic-card"><h4>龙虎榜与北向</h4><p>上榜 <span class="color-red">61 只</span>（财联／中金口径）／48 只（21 财经，24 净买／24 净卖）并列；机构席位 27 只／25 只、合计净买入约 <span class="color-red">2.36 亿</span>（净买 15 只／净卖 10 只）。净买前三东信和平 +1.89 亿、模塑科技 +1.62 亿、恒宝股份 +1.51 亿；机构净买前三粤宏远 A +1.64 亿、东方海洋 +1.46 亿、斯菱智驱 +5602 万，机构净卖前三双环传动、恒工精密、云天励飞。北向沪深股通专用席位净卖 −3.43 亿（沪股通 −1.16 亿），东方海洋深股通 −3.07 亿。游资华泰深圳彩田路 +1.63 亿、国泰海通北京安贞门 +1.30 亿、国信浙江互联网 +9416 万。</p></div>
+<div class="logic-card"><h4>两融旧数据再剔除（新规则 374）</h4><p>「截至 12/24 两融 25416.83 亿创历史新高、+101.20 亿、四连升累计 +423.17 亿、融资 25247.23 亿、电子获融资净买入 23.6 亿」恰等于上期整源剔除的 2025/12/23「两融 25315.63 亿」＋101.20 亿，且与 2026/12/22 两市融资 21868.57 亿量级差逾 3300 亿 → <span class="color-green">判定 2025 同月同日旧数据序列、整源剔除</span>。12/24 两融列 T＋1 缺口，杠杆方向未定、不加仓（规则 297／343／368）。</p></div>
+</div>
+
+<div class="sub-title">③ 情绪逻辑：闭环二✅一◐零❌，10/15 元发现第十七次印证，方向锚在二次探底次日重走 A 但不自动升档</div>
+<div class="logic-grid">
+<div class="logic-card green-card"><h4>闭环计分与命中结构</h4><p>P0 三条＝<span class="color-red">2✅（P0-1 广度 A／P0-2 防御撤离＋成长承接 B）／1◐（P0-3 算力硬件缺口）／0❌</span>；P1-1／P1-2 结构 ◐、P2-1 反向 ◐ 不计入。两条 ✅ 全是单向可证伪状态类（上涨家数＋广度、银行／食品饮料转流出＋机械／汽车转流入），唯一 ◐ 是需多格／缺口判定的复合类，与 10/15 元发现前十六次一致，<strong>第十七次印证</strong>。</p></div>
+<div class="logic-card orange-card"><h4>方向锚重走 A 与升档约束</h4><p>12/18 方向锚整体失效→12/21 重走 A→12/22—12/23 连续退潮→今日 12/24 广度 V 型反弹再次重走 A，印证「错在方向不在判据」（规则 352）。但按规则 359／371，<span class="color-red">单日极值反弹默认不续、不给仓位豁免</span>：量能 1.20 万亿续创地量、封板率 58.93%、溢价 +1.60% 三格均不支持升档，须连续两日站稳＋四项升档条件齐备。</p></div>
+<div class="logic-card purple-card"><h4>情绪温度与接力质量</h4><p>涨停 66／跌停 31 翻正（上日 32／35 倒挂）、上涨 2943／下跌 2383，情绪评级由「极冷」回「正常」；但连板晋级率仅 20%（5 只连板仅广东鸿图 1 只晋级）、封板率 58.93%、昨日涨停股获利率 59%，<span class="color-green">接力资金仍不足</span>，短线情绪属「弱修复」而非「主升」；九阳股份跌停与粤宏远 A 炸板为两大负向锚。</p></div>
+<div class="logic-card green-card"><h4>反向条目与主线状态</h4><p>P2-1 反向属性驻留 ◐ 偏 A：防御端全面撤离、玄学风向标九阳股份跌停、机器人 2 板同线成组且行业资金双正，主线状态由规则 363「主线真空双确认」松动为<strong>「机器人候选主线首日」</strong>。反向条目再次在主轴切换窗口提供最关键定性（规则 118 镜像），但因属首日、按规则 354 额度仍 0。</p></div>
+</div>
+
+<div class="sub-title">④ 情绪周期定位（历史序列 → 今日追加）</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>日期</th><th>定性</th><th>涨停／跌停</th><th>最高板</th><th>广度</th><th>成交</th><th>关键读数</th></tr></thead>
+<tbody>
+<tr><td>12/11（周五）</td><td>温和放量 · 修复确认分化</td><td><span class="signal-up">57</span>／<span class="signal-down">12</span></td><td>5 板</td><td>54.1%</td><td>1.71 万亿</td><td class="text-left">三大指数全绿；闭环 2✅／2◐</td></tr>
+<tr><td>12/14（周一）</td><td>缩量分化 · 修复停滞</td><td><span class="signal-up">50</span>／<span class="signal-down">15</span></td><td>6 板</td><td>67.0%</td><td>1.489 万亿</td><td class="text-left">量能破 1.5 万亿；闭环 3✅／1◐</td></tr>
+<tr><td>12/15（周二）</td><td>缩量退潮 · 涨跌停倒挂</td><td><span class="signal-up">41</span>／<span class="signal-down">42</span></td><td>3 板</td><td>38.4%</td><td>1.35 万亿</td><td class="text-left">高度腰斩、晋级率 6.67%；闭环 1✅／3◐</td></tr>
+<tr><td>12/16（周三）</td><td>指数分化 · 权重拉抬掩盖普跌</td><td><span class="signal-up">33</span>／<span class="signal-down">36</span></td><td>3 板</td><td>27.1%</td><td>1.40 万亿</td><td class="text-left">广度月内新低；闭环 2✅／2◐</td></tr>
+<tr><td>12/17（周四）</td><td>缩量修复 · 广度见底回升</td><td><span class="signal-up">50</span>／<span class="signal-down">24</span></td><td>4 板</td><td><span class="color-red">48.9%</span></td><td>1.35 万亿</td><td class="text-left">广度 +21.8个百分点；闭环 2✅／2◐</td></tr>
+<tr><td>12/18（周五）</td><td>缩量分化 · 见底失败一日游</td><td><span class="signal-up">50</span>／<span class="signal-down">17</span></td><td>3 板</td><td><span class="color-green">29.23%</span></td><td>1.35 万亿</td><td class="text-left">广度 −19.7个百分点；闭环 1✅／3◐</td></tr>
+<tr><td>12/21（周一）</td><td>缩量普涨 · 广度极值修复</td><td><span class="signal-up">86</span>／<span class="signal-down">19</span></td><td>4 板</td><td><span class="color-red">84.56%</span></td><td>1.36 万亿</td><td class="text-left">广度 +55.3个百分点、计算机 +104.74亿；闭环 1✅／3◐</td></tr>
+<tr><td>12/22（周二）</td><td>放量分化 · 极值回吐退潮</td><td><span class="signal-up">31</span>／<span class="signal-down">27</span></td><td>4 板</td><td><span class="color-green">19.7%</span></td><td>1.43 万亿</td><td class="text-left">广度 −64.9个百分点、电子 −206.95亿；闭环 <span class="color-red">3✅／0◐／0❌</span></td></tr>
+<tr><td>12/23（周三）</td><td>缩量普跌 · 退潮二次探底</td><td><span class="signal-up">32</span>／<span class="signal-down">35</span></td><td>5 板</td><td><span class="color-green">12.8%</span></td><td>1.31 万亿</td><td class="text-left">广度 −6.9个百分点、主力 −406.56亿、电子 −126.58亿；闭环 <span class="color-red">2✅／1◐／0❌</span></td></tr>
+<tr><td class="font-bold color-red">12/24（今日）</td><td class="font-bold color-red">地量弱修复 · 机器人主线候选爆发（广度 V 型反弹 · 防御撤离高低切 · 高度受限 · 两融旧数据再剔除）</td><td><span class="signal-up">66</span>／<span class="signal-down">31</span></td><td>3 板</td><td><span class="color-red">52%</span></td><td>1.20 万亿</td><td class="text-left">广度 <span class="color-red">+39.2个百分点</span>、人形机器人 +91.01亿、机械设备 +42.06亿、粤宏远 A 炸板；闭环 <span class="color-red">2✅／1◐／0❌</span></td></tr>
+</tbody></table></div>
+<p>周期位置：<span class="color-red">上期「缩量普跌 · 退潮二次探底」今日 V 型反弹为「地量弱修复 · 机器人主线候选爆发」——上涨 717→2943、广度 12.8%→52%（+39.2 个百分点）、涨停 32→66、跌停 35→31 翻正、成交 1.31→1.20 万亿续创年内新低、剔 ST 最高板 5→3 板、连板股 5→8</span>。与 12/21 广度极值修复（84.56%）不同，今日属<span class="color-green">「缩量弱修复＋单一题材承接」而非「增量普涨」</span>，且叠加「防御端资金撤离（银行 −9.90 亿／家电 −20.17 亿）」「粤宏远 A 高换手澄清炸板」「两融历史新高跨年旧数据再剔除」三项新形态（规则 371／372／373／374）。尾盘科创50ETF 易方达 108.9 亿、沪深300ETF 华泰柏瑞 83.35 亿放量但较前日近 200 亿回落，只记承接不判见底（规则 362）。10/15 元发现第十七次印证：两条 ✅ 全单向可证伪类、唯一 ◐ 复合缺口类。<strong>明日须看机器人链成组能否连续两日＋广度能否站稳 45%＋量能能否回补至 1.5 万亿＋权重层（沪深300／上证50）能否翻正，否则按规则 371 判「一日游」并退回防守。</strong></p>
+
+<div class="sub-title">⑤ 本期新增框架规则（四条，编号 371—374，已追加 RULES.md）</div>
+<div class="logic-grid">
+<div class="logic-card"><h4>371 · 地量弱修复（无增量）</h4><p>退潮二次探底次日广度单日 V 型反弹（≥+30 个百分点、广度 ≥45%）但量能续创地量＋封板率 ＜60%＋昨日涨停股平均溢价 ＜2%＋剔 ST 高度下移时，记「地量弱修复（无增量）」，涨停靠「无卖盘」而非「抢筹」，单日方向达标不自动升档、贝塔仍 0 成，须连续两日站稳＋量能回补＋权重层确认。判例：12/23 广度 12.8%／上涨 717 → 12/24 52%／2943（+39.2 个百分点），成交 1.31→1.20 万亿、封板率 58.93%、溢价 +1.60%、最高板 5→3 板。规则 352／359／366 的弱修复端版。</p></div>
+<div class="logic-card"><h4>372 · 新载体承接≠原冻结链解冻</h4><p>高低切回摆判据须拆「新载体承接」与「原冻结链解冻」两格：防御端转流出＋机器人／机械／汽车等成长低位方向大额净流入时仅记「新载体高低切」，不得据以解冻前期叙事成本型冻结的电子／通信机构票；原冻结链解冻须自身连续两日资金转正＋核心标的止跌。判例：银行 −9.90 亿／食品饮料 −10.05 亿／家电 −20.17 亿撤离，机械设备 +42.06 亿／汽车 +30.57 亿／人形机器人 +91.01 亿承接，但「易中天」仍跌、中际旭创 +5.03 亿流入居首却股价未转强。规则 361／367 的回摆端落地。</p></div>
+<div class="logic-card"><h4>373 · 厚度修复高度下移</h4><p>连板股总数回升＋晋级率回升但前最高标尾盘炸板、剔 ST 高度下移时，记「厚度修复高度下移」，只作结构记录、不判接力企稳、不授接力额度；高换手博弈型最高标（炸板 ≥10 次＋换手 ＞30%＋龙虎榜机构与营业部方向背离）次日按断板概率处理。判例：连板总数 5→8、晋级率 9.09%→20%，粤宏远 A 炸板 34 次、换手 38.06%、收 +9.04% 止步 5 连板（机构 +1.64 亿对营业部净卖），广东鸿图 3 板成剔 ST 最高板。规则 356／365／370 高度端补全。</p></div>
+<div class="logic-card"><h4>374 · 两融旧数据序列连续性校验</h4><p>「两融／融资余额创历史新高或整数关口突破」类数据须与上一期已剔除的跨年旧数据做差校验：若今日数值恰等于上期被剔除数值＋当日增量、且与已确认的最近两市融资量级差 ＞3000 亿，则判定同属旧数据序列、整源剔除并列数据缺口、不判杠杆方向（规则 368 第二次实证的序列连续性版）。判例：12/24「两融 25416.83 亿创历史新高、+101.20 亿」＝上期剔除的 2025/12/23「两融 25315.63 亿」＋101.20 亿，且与 2026/12/22 两市融资 21868.57 亿差逾 3300 亿，整源剔除。</p></div>
+</div>
+
+<div class="sub-title">⑥ 明日计划框架（12/25 周五）：主轴围绕「机器人成组能否连续两日、广度与量能能否站稳回补、原冻结算力链能否真解冻」展开</div>
+<div class="alert-box alert-info"><strong>框架要点：</strong>今日定性为「地量弱修复 · 机器人主线候选爆发」，按规则 371 弱修复档默认不续、按规则 354 机器人首日只记候选、按规则 372 新载体承接不解冻原链、按规则 373 厚度修复高度下移不判接力企稳、按规则 374 两融旧数据剔除、按规则 314／361 电子／通信概念端与行业端分别冻结三日（12/23—12/25）。明日清单主轴取单向可证伪状态类（规则 224），P1 为结构与资金记录、P2 为反向属性条目，均不计入命中率；预期走 A 对象按规则 224 选广度／载体类、不选高度类。升档三件套（两买盘端＋一卖压端，规则 249）须广度连续两日 ≥45%＋量能回 1.5 万亿＋沪深300 收复 4000 并站稳＋一进二 ≥25% 四项齐备才可评估，明日任一项未达一律维持 0 成。</div>
+<div class="section-header sh-5"><span class="icon">⚖️</span> 五、决策矩阵：地量弱修复＋机器人候选主线首日，全仓 0 成维持，硬锁不解除</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:130px">维度</th><th style="width:150px">当前状态</th><th>读数与动作</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-red">贝塔仓位</span></td><td><span class="signal-down">0 成（空仓）</span></td><td class="text-left">12/23 广度 12.8% 二次探底档按规则 366 未抢跑，今日 V 型反弹至 52% 但成交 1.20 万亿续创年内新低、封板率 58.93%、昨日涨停溢价 +1.60%，按<strong>规则 371「地量弱修复」单日不自动升档</strong>；升档须广度连续两日 ≥45%＋成交回 1.5 万亿＋沪深300 收复 4000 并站稳＋一进二 ≥25% 四项齐备，今日仅广度单项达标，维持 0 成。</td></tr>
+<tr><td><span class="tag tag-orange">接力仓位</span></td><td><span class="signal-down">0 成（冻结待续）</span></td><td class="text-left">连板总数 5→8、晋级率 9.09%→20% 回升，但剔 ST 最高板 5→3 板、粤宏远 A 炸板 34 次止步 5 连板、一进二官方分母缺失，按<strong>规则 373「厚度修复高度下移」</strong>不判接力企稳；解冻须连板总数继续回升＋一进二独立过 25%＋核心封板质量达标（规则 335／345／370），不由晋级率单日回升外推。</td></tr>
+<tr><td><span class="tag tag-gray">高标／主线额度</span></td><td><span class="signal-down">0／0（候选登记）</span></td><td class="text-left">粤宏远 A 高换手澄清炸板按规则 347／356／373 全禁入；机器人链 33 只封板＋机械设备 +42.06 亿／汽车 +30.57 亿＋人形机器人 +91.01 亿，成组与资金双达标，但属爆发首日，按<strong>规则 354 只登记「候选主线」、额度 0</strong>，须连续两日成组＋核心封板质量达标才授部分额度；网安量子为第二梯队、玄学分化不授额度。</td></tr>
+<tr><td><span class="tag tag-blue">防御缓冲层</span></td><td><span style="color:#999">资金撤离·除名观察</span></td><td class="text-left">银行 −9.90 亿、食品饮料 −10.05 亿、家用电器 −20.17 亿、农林牧渔 −10.37 亿全面转净流出，大消费领跌；上期「价涨钱出型避险」（规则 367）今日兑现为「价跌钱出」的资金撤离，防御回流判据转 B（高低切回摆，规则 372）；防御端只作避险配置记录、不授主线额度，须资金端转正且科技端续流出才重评。</td></tr>
+<tr><td><span class="tag tag-purple">杠杆开关</span></td><td><span style="color:#999">评估中·方向未定</span></td><td class="text-left">12/24「两融 25416.83 亿创历史新高」经核为 2025 同月同日旧数据序列、整源剔除（<strong>规则 368／374</strong>）；最近可衔接读数为 2026/12/22 两市融资 21868.57 亿（−85.67 亿），12/23—12/24 两融为 T＋1 披露、列数据缺口。不判当日杠杆方向，不以「历史新高」叙事切开关、不加仓。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-warning"><strong>📌 决策层定性：</strong>今日是「退潮二次探底 → 地量弱修复」的方向锚重走 A，但<span class="color-red">广度单项达标不构成升档，量能、封板率、溢价、高度、权重五项均未配合</span>。五维全部维持 0 成：贝塔 0（规则 371）、接力 0（规则 373）、高标 0（规则 356／347）、主线额度 0（机器人仅候选，规则 354）、杠杆开关方向未定（规则 374）。<strong>额度是上限，不是指令</strong>；在量能回补至 1.5 万亿与机器人连续两日成组之前，不因单日指数全红抢跑。</div>
+
+<div class="section-header sh-6"><span class="icon">📋</span> 六、下一交易日（12/25 周五）重点观察清单</div>
+<div class="sub-note">清单设计：主轴（广度量能／机器人成组连续性／原冻结算力链）取单向可证伪状态类（规则 224），P1 为结构与资金记录、P2 为反向属性条目，均不计入命中率。今日为地量弱修复＋机器人候选主线首日，六条清单围绕「弱修复能否转确认、机器人能否连续两日成组、原冻结算力链能否真解冻」展开，预期走 A 对象按规则 224 选广度／载体类、不选高度类。下一交易日为 12/25（周五），正常交易。</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th style="width:56px">优先级</th><th style="width:180px">明日判据</th><th style="width:360px">触发与动作</th><th style="width:200px">选取理由</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-danger">P0-1</span><br><span style="color:#999">预期走 A</span></td><td class="text-left"><strong>广度量能确认：</strong>上涨 ≥2500 且广度 ≥45% 且成交 ≥1.35 万亿 → 修复确认待续 A；上涨 ＜1500 或广度 ＜30% → 弱修复一日游 B；中间 ◐</td><td class="text-left">A：三条件同达 → 记「修复确认待续」，须叠加 P0-2 达线＋连续两日才评估贝塔 0.1 成试仓；B：上涨 ＜1500 或广度 ＜30% → 记「弱修复一日游」，贝塔维持 0 成、监控上证 3568 与 3500 降档线；中间 ◐ → 驻留。</td><td class="text-left">今日广度 52% 但成交 1.20 万亿创年内新低，按规则 371 弱修复默认不续，须广度与量能双确认、不因单日方向达标抢跑。</td></tr>
+<tr><td><span class="tag tag-danger">P0-2</span></td><td class="text-left"><strong>机器人主线成组连续性：</strong>机器人链 2 板同线 ≥3 只且机械设备或汽车单日主力净流入 ≥20 亿且剔 ST 最高板 ≥4 → 候选主线升级 A；机器人涨停家数腰斩且机械设备／汽车转净流出 → 证伪 B；其余 ◐</td><td class="text-left">A：成组＋资金＋高度三项齐备 → 记「主线候选连续两日成组」，按规则 354 授部分主线额度（仍须核心封板质量达标）；B：涨停腰斩＋资金转流出 → 记「单日脉冲证伪」，主线额度保持 0、机器人除名；其余 ◐ → 候选待续。</td><td class="text-left">今日机器人 33 只封板＋人形机器人 +91.01 亿＋机械／汽车双居前二，但属爆发首日，按规则 354／369 只记候选。</td></tr>
+<tr><td><span class="tag tag-danger">P0-3</span></td><td class="text-left"><strong>原冻结算力链真解冻：</strong>电子／通信申万一级主力净流入转正且光模块三剑客止跌翻红且科创50 续红 → 解冻评估 A；电子／通信续净流出且光模块再杀跌 → 冻结顺延 B；其余 ◐</td><td class="text-left">A：资金＋核心标的＋指数三项齐备 → 启动电子／通信概念端与行业端解冻评估（须连续两日，规则 81／372）；B：续流出＋再杀跌 → 冻结顺延至 12/26；其余 ◐ → 结构记录、维持冻结。</td><td class="text-left">今日中际旭创 +5.03 亿流入居首却股价跟跌、「易中天」集体走弱，按规则 361／372 新载体承接不解冻原链。</td></tr>
+<tr><td><span class="tag tag-blue">P1-1</span><br><span style="color:#999">结构记录</span></td><td class="text-left"><strong>权重层确认：</strong>沪深300 收复 4000 且上证50 翻红 → A；三大权重全绿或上证失守 3568 → B；其余 ◐</td><td class="text-left">A：权重翻正＋沪深300 收复 4000 → 记「权重层确认」，升档三件套补齐关键一格；B：权重全绿或上证失守 3568 → 记「权重缺席延续」、监控 3500 降档线；其余 ◐ → 结构记录。</td><td class="text-left">今日沪深300 3929.50 持平、上证50 −0.20% 收绿，上证最低 3568.09 精准守住观察位（规则 351／362），独立数据源、不计入命中率。</td></tr>
+<tr><td><span class="tag tag-blue">P1-2</span><br><span style="color:#999">结构记录</span></td><td class="text-left"><strong>接力厚度与高度：</strong>连板股总数 ≥10 且一进二 ≥25%（写死分母）且剔 ST 最高板 ≥4 → A；连板股总数 ≤5 或连板晋级率 ＜10% → B；其余 ◐</td><td class="text-left">A：厚度＋高度双升 → 记「接力厚度重建」，启动接力解冻评估；B：总数 ≤5 或晋级率 ＜10% → 记「孤苗／断裂复现」；其余 ◐ → 「厚度修复高度下移」驻留（规则 373）。</td><td class="text-left">今日连板总数 5→8、晋级率 20%，但粤宏远 A 炸板、最高板降至 3 板、一进二官方分母缺失（规则 353／373），结构记录、不计入命中率。</td></tr>
+<tr><td><span class="tag tag-gray">P2-1</span><br><span style="color:#999">反向不计入</span></td><td class="text-left"><strong>反向属性·防御回流真伪：</strong>银行或食品饮料单日主力净流入 ≥5 亿且机械设备／汽车转净流出 → A（防御真回流、高低切回摆失败）；防御续流出且成长续流入 → B（高低切延续）；驻留 ◐</td><td class="text-left">A：防御资金转正＋成长转流出 → 记「防御回流重启」，机器人候选主线失效、主线额度 0；B：防御续流出＋成长续流入 → 记「高低切延续」（规则 372）；驻留 ◐ → 计数不证伪。</td><td class="text-left">今日银行 −9.90 亿／食品饮料 −10.05 亿／家电 −20.17 亿撤离，属规则 367 价涨钱出后的资金兑现；反向属性条目、数据源独立、不计入命中率。</td></tr>
+</tbody></table></div>
+<div class="alert-box alert-info"><strong>📌 明日核心剧本：</strong>弱修复首日只看「广度与量能能否双确认＋机器人成组能否连续两日＋原冻结算力链能否真解冻」——今日广度 52%、涨停 66／跌停 31 翻正，但成交 1.20 万亿创年内新低、封板率 58.93%、溢价 +1.60%、粤宏远 A 炸板、两融旧数据剔除，<span class="color-red">切勿把「指数全部收红」当成主升启动，也勿把「机器人 91 亿流入」当成主线确立</span>。<strong>剧本甲（修复确认，待确认路径）：</strong>上涨 ≥2500＋广度 ≥45%＋成交 ≥1.35 万亿，叠加机器人成组连续两日——此时只记「修复确认待续」，贝塔仍 0 成、不抢跑，须连续两日＋四项升档条件齐备才评估 0.1 成试仓。<span class="color-red">剧本甲最易犯的错是「见广度单日反弹就建仓」——按规则 371 弱修复档默认不续，量能未回补前一律不给仓位豁免。</span><strong>剧本乙（一日游退潮，防守路径）：</strong>上涨 ＜1500 或广度 ＜30% 或机器人涨停腰斩且资金转流出——此时记「弱修复一日游」，贝塔 0 成、接力冻结、高标禁入、主线额度 0，并监控上证 3568 与 3500 降档线。<strong>剧本丙（高低切深化，观察路径）：</strong>防御端续流出＋机器人／机械／汽车续流入＋原冻结电子／通信资金转正、光模块止跌——此时记「新载体承接扩散＋原链解冻启动」，按规则 372 分别评估主线授额与科技链解冻，当日仍不授额度、须连续两日同向（规则 81）。</div>
+<div class="alert-box alert-warning"><strong>仓位纪律：</strong>贝塔 0 成（空仓；升档须广度连续两日 ≥45%＋量能回 1.5 万亿＋沪深300 收复 4000 并站稳＋一进二 ≥25% 四项齐备，今日仅广度单项达标、不抢跑，规则 371）；接力 0 成（冻结待续，解冻须连板总数继续回升＋一进二独立过 25%＋核心封板质量达标，规则 373）；高标 0（粤宏远 A 炸板 34 次、换手 38.06% 高换手博弈型＋澄清次日断板，只作结构记录，规则 347／356）；主线额度 0（机器人首日成组只记候选须连续两日，规则 354／369）；防御缓冲层资金撤离·除名观察（银行 −9.90 亿／食品饮料 −10.05 亿／家电 −20.17 亿，规则 367／372），不加仓；杠杆开关评估中·方向未定（12/24 两融历史新高系 2025 旧数据整源剔除、12/23—12/24 两融 T＋1 缺口，规则 368／374），不加仓。硬锁维持：电子／通信概念端与行业端分别冻结三日（12/23—12/25，规则 314／361／372）＋网安除名（12/22 事件证伪，本轮只记反复活跃不授额度）＋机器人三条件评估（候选首日不自动解除）＋AI 应用年底前不立项＋商业航天与大飞机事件驱动型不立项＋海南消费事件驱动不授额度＋传媒除名至年底＋煤炭除名＋玄学观测作主线真空信号＋白酒为分化载体仅作防御回流反向读数＋艾布鲁／扬帆新材／天普股份／科德教育立案处罚禁入＋百傲化学将被 ST 禁入＋美邦服饰／绿地控股／*ST 赛为面值退市风险禁入＋唯特偶警示函禁入＋华胜天成／航锦科技／中旗新材澄清证伪除名＋山鹰国际与 ST 及南卫股份永久排除＋天普股份／天阳科技／ST 洲际／金科系／万辰集团／北纬科技及东方系三只禁入＋协鑫集成／协鑫能科立案禁入＋倍轻松资金占用风险警示禁入＋华新精科监管函与高换手派发观察不建仓＋雅运股份／嘉和美康／ST 朗进／冀中能源／祥源文旅立案禁入＋*ST 晶华退市风险警示＋重大违法强制退市风险禁入＋ST 南都立案禁入＋*ST 亚士／ST 欢瑞／ST 沐邦／泛亚微透退市与异动风险禁入＋*ST 瑞茂、*ST 亿晶、*ST 美丽、*ST 东珠、*ST 正平、*ST 赛为、*ST 开元等面值与财务双边缘股一律禁入＋ST 国晟／ST 中路叠加风险警示禁入＋九阳股份／真视通重点监控名单禁入＋鼎智科技与江苏雷利（立案连带）＋安邦护卫／启明星辰／新亚制程异动风险提示禁入＋康佳 B3／三联虹普／豪威集团立案问询与警示函禁入＋新坐标／会稽山／夏厦精密／西藏旅游情绪过热提示禁入＋国光电器／首开股份／西安饮食／格尔软件／二六三／三星新材／艾布鲁风险提示与高换手博弈高度禁入＋模塑科技（涨停叠加控股股东减持预披露）禁入＋1 元面值股群（金科股份／*ST 启环／广田集团／*ST 康乐／重庆钢铁等）禁入。额度是上限，不是指令。</div>
+
+<div class="footer">
+<p><strong>数据时点：</strong>2026 年 12 月 24 日（周四）A 股收盘后，指数与成交截至 15:00，两融为交易所 T＋1 披露口径（12/24 数值于 12/25 早间公布，本表未取得；检索到的「25416.83 亿创历史新高」经核为 2025 年同月同日旧数据整源剔除，最近可衔接读数仍为 2026/12/22 两市融资余额 21868.57 亿）；下一交易日为 12 月 25 日（周五）。</p>
+<p><strong>口径说明：</strong>涨停／跌停家数含 ST 与剔 ST 并列标注、不自行统一（判定侧采用含 ST 口径：涨停 66，另交易所 69／东财 65／金融界 63／财联社剔 ST 62；跌停 31，另东财 30）；封板率 58.93%／炸板 27／炸板率 24.11%（含 ST 口径，判定侧采用）与封板率 73%／62 股涨停／23 股封板未遂（财联社剔 ST 退市）并列；广度为上涨家数占比，westock 2943 涨／2383 跌／258 平≈<span class="color-green">52.6%</span>（upRatio 记 52%，判定侧采用）；晋级率与一进二分母体系不同不可混用（连板晋级率 20% 为不含 ST 退市的 3 板以上口径，一进二官方分母未取得，规则 252／292／353／370／373）；主力资金按申万一级盘后口径判定，全市场主力净额 -9.98 亿（东财）／-7.94 亿（全市场明细）／-12.91 亿（申万合计）并列不统一（规则 117／166／304／355）；两融全市场（含融券）与两市融资（不含融券）分开记、做差链条写死并加序列连续性校验（规则 297／343／368／374）。比较符号采用全角 ＜ ＞，涨跌配色遵循 A 股习惯（涨红跌绿）。</p>
+<p><strong>非一手来源标注：</strong>成交额、涨跌家数、涨停跌停、连板梯队、龙虎榜与行业资金来自财联社、数据宝、东方财富、证券时报、Wind、21 财经、同花顺、新浪财经、腾讯新闻、上海证券报、金融界等财经媒体转述，非交易所原始数据；已按指数点位（上证 3583.72／+0.14%，前收 3578.63）与前一交易日成交额（约 1.31 万亿、13110.17 亿）对表核验，各项数据年份均为 2026 年 12 月 24 日。媒体报道口径分歧处均并列标注；检索到的「截至 12/24 两融余额 25416.83 亿创历史新高」跨年旧数据序列已整源剔除（规则 368／374）。</p>
+<p><strong>数据缺口说明：</strong>①昨日涨停股今日平均溢价算术加权值未取得（仅 +1.60%／高开率 50%／获利率 59% 单源，按规则 357 三源交叉验证不足、只作定性）；②一进二官方分母未取得（连板晋级率 20% 为 3 板以上口径，不可互代）；③12/23—12/24 两融与两市融资精确值未取得（T＋1 披露，检索到的 25416.83 亿／25247.23 亿经核为 2025 年同月同日旧数据序列整源剔除，不判方向）；④电子／通信申万一级主力净流入精确值未取得（P0-3 因此落 ◐）；⑤完整游资席位买入明细、炸板 27 只逐股明细、龙虎榜完整前 10 结构、北交所分层、ETF 分项净申赎、量化私募日频未取得；⑥面值退市股群完整清单以交易所公告为准；⑦宽基 ETF 分项净申购（非成交额）未取得。以上缺口页内均已显式声明，未凭记忆补白或编造。</p>
+<p><strong>免责声明：</strong>本表为个人复盘记录，所有数据来自公开渠道整理，不保证其准确性、完整性与时效性；文中个股、板块、点位、仓位与判据仅为逻辑推演示例，<strong>不构成任何投资建议或买卖依据</strong>。市场有风险，投资需谨慎；据此操作，风险自担。作者不对因使用本表内容所产生的任何损失承担责任。</p>
+</div>
+</div>
+</body>
+</html>
