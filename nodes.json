@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30 17:36",
-  "total": 59,
+  "generated": "2026-12-31 17:38",
+  "total": 60,
   "source": "自动化执行记忆中的资料库导入记录",
   "nodes": [
     {
@@ -297,6 +297,11 @@
       "date": "2026-12-29",
       "node_id": "1OLhLnzwKG5PmfpIF7AyWb",
       "url": "https://www.workbuddy.cn/space/d/1OLhLnzwKG5PmfpIF7AyWb"
+    },
+    {
+      "date": "2026-12-30",
+      "node_id": "J7E4LOsC1h2LryQfHcAbGF",
+      "url": "https://www.workbuddy.cn/space/d/J7E4LOsC1h2LryQfHcAbGF"
     }
   ]
 }
